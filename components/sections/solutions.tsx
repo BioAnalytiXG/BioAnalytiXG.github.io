@@ -124,7 +124,7 @@ export function Solutions() {
 
         <ScrollReveal className="mt-10 flex justify-center">
           <Link
-            href="/product"
+            href="/products"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             Explore all products

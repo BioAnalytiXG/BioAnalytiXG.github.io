@@ -64,6 +64,7 @@ vi.mock("next/headers", () => ({
 const pageMetadataByKey: Partial<Record<RouteKey, Metadata>> = {
   home: (await import("@/app/page")).metadata,
   about: (await import("@/app/about/page")).metadata,
+  products: (await import("@/app/products/page")).metadata,
   product: (await import("@/app/product/page")).metadata,
   gnosis: (await import("@/app/gnosis-ai/page")).metadata,
   beta: (await import("@/app/beta/page")).metadata,
@@ -110,7 +111,7 @@ function isRootedAbsoluteUrl(value: unknown): boolean {
 
 describe("Property 6: SEO completeness — title & description (Req 8.1)", () => {
   it("covers all routes from Requirement 1", () => {
-    expect(ALL_ROUTE_KEYS).toHaveLength(11);
+    expect(ALL_ROUTE_KEYS).toHaveLength(12);
   });
 
   // Source-of-truth check: every route (including the noindex 404) has a valid

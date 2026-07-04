@@ -72,7 +72,7 @@ export const productNav: NavItem[] = [
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Products", href: "/product", children: productNav },
+  { label: "Products", href: "/products", children: productNav },
   { label: "Press", href: "/press" },
   { label: "Careers", href: "/careers" },
 ];
@@ -181,6 +181,7 @@ export interface PageMetadata {
 export type RouteKey =
   | "home"
   | "about"
+  | "products"
   | "product"
   | "gnosis"
   | "beta"
@@ -211,6 +212,15 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
     description:
       "Learn about BioAnalytiX, the team revolutionizing radiology with clinically validated, AI-powered diagnostic technology.",
     path: "/about",
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: "website",
+    twitterCard: "summary_large_image",
+  },
+  products: {
+    title: "Our Products",
+    description:
+      "Explore the BioAnalytiX product suite: Orasis AI for AI-assisted brain CT analysis, and Gnosis AI, the study companion for university students.",
+    path: "/products",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
