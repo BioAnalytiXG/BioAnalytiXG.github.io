@@ -140,6 +140,31 @@ export const betaApplicationSchema = z.object({
     .optional(),
   /** MIME type reported by the browser, e.g. "application/pdf". */
   cvMimeType: z.string().trim().max(100).optional(),
-});
+})
+  /**
+   * Careers-only requirements. The shared form serves beta, careers, and
+   * collaboration intakes; for careers we require BOTH a message and a CV,
+   * since those are essential to reviewing an application. Beta and
+   * collaboration submissions keep these fields optional.
+   */
+  .superRefine((data, ctx) => {
+    if (data.source !== "careers") return;
+
+    if (!data.message || data.message.trim().length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["message"],
+        message: "Please tell us a bit about yourself",
+      });
+    }
+
+    if (!data.cvFileBase64 || !data.cvFileName || !data.cvMimeType) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["cvFileBase64"],
+        message: "Please attach your CV or resume",
+      });
+    }
+  });
 
 export type BetaApplicationValues = z.infer<typeof betaApplicationSchema>;

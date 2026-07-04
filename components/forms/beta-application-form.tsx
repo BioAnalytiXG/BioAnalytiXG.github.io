@@ -296,7 +296,12 @@ export function BetaApplicationForm({
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message (optional)</FormLabel>
+              <FormLabel>
+                Message{" "}
+                {source !== "careers" && (
+                  <span className="text-muted-foreground">(optional)</span>
+                )}
+              </FormLabel>
               <FormControl>
                 <Textarea
                   placeholder="Tell us a little about why you're interested."
@@ -310,12 +315,10 @@ export function BetaApplicationForm({
           )}
         />
 
-        {/* CV upload — careers only */}
+        {/* CV upload — careers only (required) */}
         {source === "careers" && (
           <FormItem>
-            <FormLabel>
-              CV / Resume <span className="text-muted-foreground">(optional)</span>
-            </FormLabel>
+            <FormLabel>CV / Resume</FormLabel>
             <FormControl>
               <input
                 type="file"
@@ -349,13 +352,18 @@ export function BetaApplicationForm({
                     form.setValue("cvFileBase64", base64);
                     form.setValue("cvFileName", file.name);
                     form.setValue("cvMimeType", file.type);
+                    // Clear the "CV required" validation error now that a valid
+                    // file is attached.
+                    form.clearErrors("cvFileBase64");
                   };
                   reader.readAsDataURL(file);
                 }}
               />
             </FormControl>
-            {cvError && (
-              <p className="text-sm font-medium text-destructive">{cvError}</p>
+            {(cvError || form.formState.errors.cvFileBase64) && (
+              <p className="text-sm font-medium text-destructive">
+                {cvError ?? form.formState.errors.cvFileBase64?.message}
+              </p>
             )}
             <FormDescription>PDF, DOC, or DOCX · max 5 MB</FormDescription>
           </FormItem>
