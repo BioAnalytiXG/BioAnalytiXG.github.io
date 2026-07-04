@@ -142,28 +142,45 @@ export const betaApplicationSchema = z.object({
   cvMimeType: z.string().trim().max(100).optional(),
 })
   /**
-   * Careers-only requirements. The shared form serves beta, careers, and
-   * collaboration intakes; for careers we require BOTH a message and a CV,
-   * since those are essential to reviewing an application. Beta and
-   * collaboration submissions keep these fields optional.
+   * Per-intake required fields. The shared form serves beta, careers, and
+   * collaboration; each needs different essentials beyond the always-required
+   * full name, email, and consent:
+   *  - careers:       message + CV (both essential to review an application)
+   *  - beta:          message (why they want access)
+   *  - collaboration: organization + message (who they are + what they propose)
+   * An unset `source` (e.g. direct API / tests) adds no extra requirements.
    */
   .superRefine((data, ctx) => {
-    if (data.source !== "careers") return;
+    const messageMissing =
+      !data.message || data.message.trim().length === 0;
 
-    if (!data.message || data.message.trim().length === 0) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["message"],
-        message: "Please tell us a bit about yourself",
-      });
-    }
+    const requireMessage = (message: string) => {
+      if (messageMissing) {
+        ctx.addIssue({ code: "custom", path: ["message"], message });
+      }
+    };
 
-    if (!data.cvFileBase64 || !data.cvFileName || !data.cvMimeType) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["cvFileBase64"],
-        message: "Please attach your CV or resume",
-      });
+    if (data.source === "careers") {
+      requireMessage("Please tell us a bit about yourself");
+
+      if (!data.cvFileBase64 || !data.cvFileName || !data.cvMimeType) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["cvFileBase64"],
+          message: "Please attach your CV or resume",
+        });
+      }
+    } else if (data.source === "beta") {
+      requireMessage("Please tell us why you'd like beta access");
+    } else if (data.source === "collaboration") {
+      if (!data.organization || data.organization.trim().length === 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["organization"],
+          message: "Please tell us which organization you represent",
+        });
+      }
+      requireMessage("Please describe the collaboration you have in mind");
     }
   });
 

@@ -256,7 +256,12 @@ export function BetaApplicationForm({
           name="organization"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Organization (optional)</FormLabel>
+              <FormLabel>
+                Organization{" "}
+                {source !== "collaboration" && (
+                  <span className="text-muted-foreground">(optional)</span>
+                )}
+              </FormLabel>
               <FormControl>
                 <Input
                   placeholder="Your company or institution"
@@ -296,12 +301,7 @@ export function BetaApplicationForm({
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>
-                Message{" "}
-                {source !== "careers" && (
-                  <span className="text-muted-foreground">(optional)</span>
-                )}
-              </FormLabel>
+              <FormLabel>Message</FormLabel>
               <FormControl>
                 <Textarea
                   placeholder="Tell us a little about why you're interested."
