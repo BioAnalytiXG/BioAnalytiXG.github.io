@@ -111,16 +111,16 @@
 }
 
 /*
- * Gnosis AI page theme override.
+ * Kipo AI page theme override.
  *
- * The `/gnosis-ai` route adopts the real Gnosis AI app palette (Vuetify light
+ * The `/kipo` route adopts the real Kipo AI app palette (Vuetify light
  * theme): teal `#4C8A99` primary, `#3D7080` hover, near-white `#FDFAFD` text on
  * primary, and the `#F6F3F8` lavender surface. Scoping the token overrides to a
  * class keeps the rest of the site on the BioAnalytiX mint brand while every
  * `--primary` / `--brand-*` based utility on this page resolves to the app
  * colors (matching the embedded dashboard preview).
  */
-.gnosis-theme {
+.kipo-theme {
   --primary: 192 34% 45%; /* #4C8A99 */
   --primary-hover: 194 35% 37%; /* #3D7080 */
   --primary-foreground: 300 20% 99%; /* #FDFAFD */

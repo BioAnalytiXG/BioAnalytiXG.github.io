@@ -12,7 +12,7 @@ import { ScrollReveal } from "@/components/motion/scroll-reveal";
  * "AI solutions for impact" — the home products section.
  *
  * Surfaces the two BioAnalytiX products as polished, side-by-side cards:
- * Orasis AI (healthcare) and Gnosis AI (education). Each card pairs concise
+ * Orasis AI (healthcare) and Kipo (education). Each card pairs concise
  * copy and a "Learn more" link with a lightweight CSS/SVG illustration, and the
  * section closes with a single "Explore all products" link.
  *
@@ -78,7 +78,7 @@ export function Solutions() {
             </article>
           </ScrollReveal>
 
-          {/* Gnosis AI — Education */}
+          {/* Kipo — Education */}
           <ScrollReveal delay={STAGGER_STEP_MS} className="h-full min-w-0">
             <article className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-8">
               <div className="flex items-start justify-between gap-4">
@@ -95,8 +95,8 @@ export function Solutions() {
                 <div className="min-w-0">
                   <div className="flex flex-col items-start gap-3">
                     <img
-                      src="/images/gnosisai-transparent.png"
-                      alt="Gnosis AI"
+                      src="/images/complete_logo.png"
+                      alt="Kipo"
                       className="h-auto w-full max-w-[11rem]"
                     />
                     <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-ink">
@@ -108,7 +108,7 @@ export function Solutions() {
                     learning, grounded in official course material.
                   </p>
                   <Link
-                    href="/gnosis-ai"
+                    href="/kipo"
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
                   >
                     Learn more
@@ -116,7 +116,7 @@ export function Solutions() {
                   </Link>
                 </div>
 
-                <GnosisVisual />
+                <KipoVisual />
               </div>
             </article>
           </ScrollReveal>
@@ -156,8 +156,8 @@ function OrasisVisual() {
   );
 }
 
-/** Document/notes illustration with a check mark (Gnosis AI). */
-function GnosisVisual() {
+/** Document/notes illustration with a check mark (Kipo). */
+function KipoVisual() {
   return (
     <div className="relative hidden h-32 w-32 shrink-0 items-center justify-center sm:flex">
       <div className="w-full rounded-lg border border-border bg-surface p-4 shadow-sm">

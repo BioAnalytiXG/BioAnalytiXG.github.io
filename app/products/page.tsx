@@ -77,10 +77,10 @@ const PRODUCTS: ProductCard[] = [
     cta: "Explore Orasis AI",
   },
   {
-    name: "Gnosis AI",
+    name: "Kipo",
     category: "Education",
     icon: GraduationCap,
-    logo: "/images/gnosisai-transparent.png",
+    logo: "/images/complete_logo.png",
     logoClassName: "h-auto w-full max-w-[11rem]",
     description:
       "An AI study companion for university students: personalized study plans, grounded explanations, quizzes, and flashcards — all rooted in official course material.",
@@ -89,8 +89,8 @@ const PRODUCTS: ProductCard[] = [
       "Explanations tied to your material",
       "Quizzes & flashcards to test recall",
     ],
-    href: "/gnosis-ai",
-    cta: "Explore Gnosis AI",
+    href: "/kipo",
+    cta: "Explore Kipo",
   },
 ];
 

@@ -58,8 +58,8 @@ export const productNav: NavItem[] = [
     description: "AI-assisted brain CT & medical imaging for radiologists.",
   },
   {
-    label: "Gnosis AI",
-    href: "/gnosis-ai",
+    label: "Kipo",
+    href: "/kipo",
     description: "AI study companion for university students.",
   },
 ];
@@ -89,7 +89,7 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
     heading: "Platform",
     items: [
       { label: "Orasis AI", href: "/product" },
-      { label: "Gnosis AI", href: "/gnosis-ai" },
+      { label: "Kipo", href: "/kipo" },
     ],
   },
   {
@@ -183,7 +183,7 @@ export type RouteKey =
   | "about"
   | "products"
   | "product"
-  | "gnosis"
+  | "kipo"
   | "beta"
   | "dataPartner"
   | "press"
@@ -219,7 +219,7 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
   products: {
     title: "Our Products",
     description:
-      "Explore the BioAnalytiX product suite: Orasis AI for AI-assisted brain CT analysis, and Gnosis AI, the study companion for university students.",
+      "Explore the BioAnalytiX product suite: Orasis AI for AI-assisted brain CT analysis, and Kipo, the study companion for university students.",
     path: "/products",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
@@ -234,19 +234,19 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
     ogType: "website",
     twitterCard: "summary_large_image",
   },
-  gnosis: {
-    title: "Gnosis AI — AI Study Companion",
+  kipo: {
+    title: "Kipo — AI Study Companion",
     description:
-      "Gnosis AI is the BioAnalytiX study companion for university students: personalized study plans, grounded explanations, quizzes, and flashcards.",
-    path: "/gnosis-ai",
+      "Kipo is the BioAnalytiX study companion for university students: personalized study plans, grounded explanations, quizzes, and flashcards.",
+    path: "/kipo",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   beta: {
-    title: "Gnosis AI Beta Access",
+    title: "Kipo Beta Access",
     description:
-      "Request beta access to Gnosis AI, the BioAnalytiX AI study companion for university students. Be first to try personalized, course-grounded learning.",
+      "Request beta access to Kipo, the BioAnalytiX AI study companion for university students. Be first to try personalized, course-grounded learning.",
     path: "/beta",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
@@ -394,7 +394,7 @@ export const pressArticles: PressArticle[] = [
       "",
       "## About BioAnalytiX",
       "",
-      "Founded in March 2024 and headquartered in Thessaloniki, Greece, BioAnalytiX builds AI products for healthcare and education. Our flagship product, **Orasis AI**, is an AI-assisted platform that helps radiologists analyze brain CT scans faster and with greater accuracy, reducing time-to-diagnosis for critical conditions. Our second product, **Gnosis AI**, is an AI study companion for university students grounded in their official course material.",
+      "Founded in March 2024 and headquartered in Thessaloniki, Greece, BioAnalytiX builds AI products for healthcare and education. Our flagship product, **Orasis AI**, is an AI-assisted platform that helps radiologists analyze brain CT scans faster and with greater accuracy, reducing time-to-diagnosis for critical conditions. Our second product, **Kipo**, is an AI study companion for university students grounded in their official course material.",
       "",
       "BioAnalytiX has previously been recognized in the Forbes Greece \u201830 Under 30\u2019 list, won first place at Ennovation 2024 and YERAME 2024, and placed second at InnoHealth 2024. The company holds strategic partnerships with the General Hospital of Larissa and ACTA Lab.",
       "",

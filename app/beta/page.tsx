@@ -12,13 +12,13 @@ import { BetaApplicationForm } from "@/components/forms/beta-application-form";
 import { absoluteUrl, routeMetadata, siteConfig } from "@/lib/site-config";
 
 /**
- * Gnosis AI beta access page (`/beta`).
+ * Kipo beta access page (`/beta`).
  *
- * The beta program is exclusive to Gnosis AI — our AI study companion for
- * university students — so this page is themed with the Gnosis teal palette
- * (`gnosis-theme`) and tells the Gnosis story rather than the Orasis / medical
+ * The beta program is exclusive to Kipo — our AI study companion for
+ * university students — so this page is themed with the Kipo teal palette
+ * (`kipo-theme`) and tells the Kipo story rather than the Orasis / medical
  * one. It hosts the shared, server-first {@link BetaApplicationForm} in the
- * `#apply` section, which the navbar "Request beta access" CTA and the Gnosis
+ * `#apply` section, which the navbar "Request beta access" CTA and the Kipo
  * AI page's "Request pilot access" buttons both point to.
  *
  * Layout follows the shared cross-page template: a light page-header band
@@ -68,7 +68,7 @@ const HIGHLIGHTS: Highlight[] = [
     icon: Sparkles,
     title: "Be first in line",
     description:
-      "Get early access to Gnosis AI and help shape the product before public launch.",
+      "Get early access to Kipo and help shape the product before public launch.",
   },
   {
     icon: BookOpen,
@@ -92,20 +92,20 @@ const HIGHLIGHTS: Highlight[] = [
 
 export default function BetaPage() {
   return (
-    <div className="gnosis-theme">
+    <div className="kipo-theme">
       {/* Page-header band */}
       <section className="border-b border-border bg-background py-16 md:py-24">
         <div className="container">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-brand-ink">
               <GraduationCap aria-hidden="true" className="size-4" />
-              Gnosis AI Beta
+              Kipo Beta
             </p>
             <h1 className="mt-5 text-foreground">
-              Join the Gnosis AI beta
+              Join the Kipo beta
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              Gnosis AI is our AI study companion for university students —
+              Kipo is our AI study companion for university students —
               personalized learning grounded in your official course material.
               Request beta access to be among the first to try it, starting with
               our Anatomy pilot.
@@ -125,7 +125,7 @@ export default function BetaPage() {
               What you get in the beta
             </h2>
             <p className="mt-4 text-lg text-muted">
-              A first look at Gnosis AI and a direct line to the team building it.
+              A first look at Kipo and a direct line to the team building it.
             </p>
           </ScrollReveal>
 
@@ -170,7 +170,7 @@ export default function BetaPage() {
             </h2>
             <p className="mt-4 text-lg text-muted">
               Share your details and what you&apos;re studying. We&apos;ll be in
-              touch as soon as the next Gnosis AI beta cohort opens up.
+              touch as soon as the next Kipo beta cohort opens up.
             </p>
           </ScrollReveal>
 
