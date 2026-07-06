@@ -137,7 +137,7 @@ export function KipoStepsBeam() {
         {/* Center: Kipo hub */}
         <div className="flex flex-col items-center gap-2">
           <div className="relative z-10 flex size-20 items-center justify-center rounded-2xl border border-border bg-card shadow-md">
-            <img src="/images/complete_logo.png" alt="Kipo" className="h-9 w-auto" />
+            <img src="/images/kipo_icon.png" alt="Kipo" className="h-9 w-auto" />
             <span ref={hubLeft} aria-hidden className="absolute left-0 top-1/2 size-0" />
             <span ref={hubRight} aria-hidden className="absolute right-0 top-1/2 size-0" />
           </div>

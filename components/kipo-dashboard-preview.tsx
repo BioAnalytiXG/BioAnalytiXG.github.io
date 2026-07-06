@@ -28,7 +28,7 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
  * (`kipo-agents/frontend`): the 264px collapsible sidebar
  * (`src/components/SidebarLayout.vue`) plus the student dashboard
  * (`src/views/DashboardView.vue`), using the app's real design tokens
- * (`src/assets/theme.css`) — teal `#4C8A99` on blush-white `#FDFAFD`, `#F6F3F8`
+ * (`src/assets/theme.css`) — teal `#84b4b4` on blush-white `#FDFAFD`, `#F6F3F8`
  * surfaces, 20px cards. The window is laid out at a fixed desktop size and
  * shrunk via a `ResizeObserver`-driven CSS `transform: scale()`, so proportions
  * match the real app at any width.
@@ -38,15 +38,15 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
  */
 
 // --- App theme tokens (theme.css, light) ---
-const TEAL = "#4C8A99";
-const TEAL_HOVER = "#5B9CA7";
+const TEAL = "#84b4b4";
+const TEAL_HOVER = "#93c1c1";
 const SURFACE = "#FDFAFD";
 const SURFACE_ALT = "#F6F3F8";
 const ON_PRIMARY = "#FDFAFD";
 const BORDER = "rgba(0,0,0,0.10)";
 const DIVIDER = "rgba(0,0,0,0.06)";
 const MUTED = "rgba(0,0,0,0.65)";
-const PRIMARY_TINT = "rgba(76,138,153,0.12)";
+const PRIMARY_TINT = "rgba(132,180,180,0.12)";
 const CARD_SHADOW = "0 8px 24px rgba(0,0,0,0.05)";
 const WARNING = "#b45309";
 const INFO = "#2196f3";
@@ -246,7 +246,7 @@ function Sidebar({ show, reduced }: { show: boolean; reduced: boolean }) {
       {/* Brand + collapse */}
       <div className="mb-3 flex items-center justify-between px-1">
         <img
-          src="/images/complete_logo.png"
+          src="/images/kipo_icon.png"
           alt="Kipo"
           className="size-9 rounded-lg object-contain"
         />
@@ -276,7 +276,7 @@ function Sidebar({ show, reduced }: { show: boolean; reduced: boolean }) {
           <span className="flex-1">Nosi</span>
           <span
             className="rounded-md px-1.5 py-0.5 text-[0.55rem] font-bold tracking-wide"
-            style={{ backgroundColor: "rgba(76,138,153,0.18)", color: TEAL }}
+            style={{ backgroundColor: "rgba(132,180,180,0.18)", color: TEAL }}
           >
             BETA
           </span>

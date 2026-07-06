@@ -80,7 +80,7 @@ const PRODUCTS: ProductCard[] = [
     name: "Kipo",
     category: "Education",
     icon: GraduationCap,
-    logo: "/images/complete_logo.png",
+    logo: "/images/complete_logo_V2.png",
     logoClassName: "h-auto w-full max-w-[11rem]",
     description:
       "An AI study companion for university students: personalized study plans, grounded explanations, quizzes, and flashcards — all rooted in official course material.",

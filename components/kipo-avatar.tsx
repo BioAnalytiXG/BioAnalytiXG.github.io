@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from "react";
  *
  * Faithful React port of the app's `KipoAvatar.vue`: a glossy teal squircle
  * whose eyes blink at natural intervals and glance around while idle, with a
- * gentle float. Pure SVG + CSS, colors hardcoded to the app's light-theme teal
- * (`#4C8A99` / `#5B9CA7`) so it matches the real product. Honors
+ * gentle float. Pure SVG + CSS, colors hardcoded to the Kipo brand teal
+ * (`#84b4b4` / `#93c1c1`) so it matches the rest of the page. Honors
  * `prefers-reduced-motion`.
  */
 export interface KipoAvatarProps {
@@ -18,7 +18,7 @@ export interface KipoAvatarProps {
 
 const css = `
 .kipo-buddy { position: relative; display: inline-flex; flex-shrink: 0; line-height: 0; }
-.kipo-buddy .body { width: 100%; height: 100%; display: block; transform-origin: 50% 60%; filter: drop-shadow(0 2px 5px rgba(76,138,153,0.35)); }
+.kipo-buddy .body { width: 100%; height: 100%; display: block; transform-origin: 50% 60%; filter: drop-shadow(0 2px 5px rgba(132,180,180,0.35)); }
 .kipo-buddy .pupil, .kipo-buddy .glint { transition: cx 0.35s ease, cy 0.35s ease, opacity 0.1s ease; }
 .kipo-buddy .lid { transition: ry 0.12s ease; }
 .kipo-buddy .smile-eyes { opacity: 0; transition: opacity 0.2s ease; }
@@ -91,8 +91,8 @@ export function KipoAvatar({ state = "idle", size = 40 }: KipoAvatarProps) {
       <svg className="body" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="kipo-body" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#5B9CA7" />
-            <stop offset="100%" stopColor="#4C8A99" />
+            <stop offset="0%" stopColor="#93c1c1" />
+            <stop offset="100%" stopColor="#84b4b4" />
           </linearGradient>
         </defs>
 

@@ -189,7 +189,7 @@ function ValueRow() {
               {/* Center mark */}
               <div className="z-10 inline-flex size-20 items-center justify-center rounded-2xl border border-border bg-card shadow-sm">
                 <img
-                  src="/images/complete_logo.png"
+                  src="/images/kipo_icon.png"
                   alt=""
                   className="h-10 w-auto"
                 />

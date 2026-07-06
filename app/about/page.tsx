@@ -521,7 +521,7 @@ function ProductsBand() {
                 <div className="min-w-0">
                   <div className="flex flex-col items-start gap-3">
                     <img
-                      src="/images/complete_logo.png"
+                      src="/images/complete_logo_V2.png"
                       alt="Kipo"
                       className="h-auto w-full max-w-[11rem]"
                     />
