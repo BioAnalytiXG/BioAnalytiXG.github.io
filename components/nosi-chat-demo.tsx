@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { GnosisAvatar } from "@/components/gnosis-avatar";
+import { KipoAvatar } from "@/components/kipo-avatar";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 /**
@@ -103,7 +103,7 @@ export function NosiChatDemo() {
             : "pointer-events-none translate-y-1 opacity-0",
         )}
       >
-        <GnosisAvatar size={24} state={nosiTyping ? "speaking" : "idle"} />
+        <KipoAvatar size={24} state={nosiTyping ? "speaking" : "idle"} />
         <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-card px-3 py-1.5 text-[0.7rem] leading-snug text-foreground shadow-sm">
           {phase === "thinking" ? (
             <TypingDots />

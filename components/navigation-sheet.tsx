@@ -23,15 +23,15 @@ import { mainNav, mainNavCta, siteConfig } from "@/lib/site-config";
  * extends the pill: same insets, rounded corners, translucent blurred surface,
  * border, and shadow. It lists the primary nav links (with Products sub-items
  * nested), a divider, and full-width pill CTAs that echo the navbar buttons — a
- * primary "Contact Us" plus, on the Gnosis AI route only, the "Request beta
+ * primary "Contact Us" plus, on the Kipo route only, the "Request beta
  * access" CTA. The trigger is an animated hamburger that morphs into an X while
  * open and toggles the panel closed. Every link is wrapped in `SheetClose` so a
  * tap navigates and dismisses the panel in one gesture.
  */
 export const NavigationSheet = () => {
   const pathname = usePathname();
-  // The beta program is exclusive to Gnosis AI (matches the desktop navbar).
-  const showBetaCta = pathname?.startsWith("/gnosis-ai") ?? false;
+  // The beta program is exclusive to Kipo (matches the desktop navbar).
+  const showBetaCta = pathname?.startsWith("/kipo") ?? false;
 
   return (
     <Sheet>

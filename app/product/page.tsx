@@ -37,7 +37,7 @@ import { routeMetadata, absoluteUrl, siteConfig } from "@/lib/site-config";
 /**
  * Orasis AI product page (`/product`).
  *
- * Mirrors the home / Gnosis AI visual language (split hero, soft ambient glows,
+ * Mirrors the home / Kipo visual language (split hero, soft ambient glows,
  * token colors, `ScrollReveal` entrances, bento-style cards) while telling the
  * Orasis AI radiology story: AI-assisted triage, detection, and structured
  * reporting for non-contrast head CT. All styling is token-only (scoped to the

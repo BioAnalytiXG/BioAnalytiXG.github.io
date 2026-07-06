@@ -145,7 +145,7 @@ const milestones: Milestone[] = [
     icon: Rocket,
     year: "Next",
     title: "Scaling impact",
-    description: "Expanding pilots and bringing Orasis AI and Gnosis AI to more people.",
+    description: "Expanding pilots and bringing Orasis AI and Kipo to more people.",
   },
 ];
 
@@ -510,7 +510,7 @@ function ProductsBand() {
             </article>
           </ScrollReveal>
 
-          {/* Gnosis AI — Education */}
+          {/* Kipo — Education */}
           <ScrollReveal delay={100} className="h-full min-w-0">
             <article className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-8">
               <span className="inline-flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -521,8 +521,8 @@ function ProductsBand() {
                 <div className="min-w-0">
                   <div className="flex flex-col items-start gap-3">
                     <img
-                      src="/images/gnosisai-transparent.png"
-                      alt="Gnosis AI"
+                      src="/images/complete_logo_V2.png"
+                      alt="Kipo"
                       className="h-auto w-full max-w-[11rem]"
                     />
                     <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-ink">
@@ -534,7 +534,7 @@ function ProductsBand() {
                     learning, grounded in official course material.
                   </p>
                   <Link
-                    href="/gnosis-ai"
+                    href="/kipo"
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
                   >
                     Learn more
@@ -542,7 +542,7 @@ function ProductsBand() {
                   </Link>
                 </div>
 
-                <GnosisVisual />
+                <KipoVisual />
               </div>
             </article>
           </ScrollReveal>
@@ -567,8 +567,8 @@ function OrasisVisual() {
   );
 }
 
-/** Document/notes illustration with a check mark (Gnosis AI). */
-function GnosisVisual() {
+/** Document/notes illustration with a check mark (Kipo). */
+function KipoVisual() {
   return (
     <div className="relative hidden h-32 w-32 shrink-0 items-center justify-center sm:flex">
       <div className="w-full rounded-lg border border-border bg-surface p-4 shadow-sm">

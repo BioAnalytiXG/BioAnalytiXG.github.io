@@ -18,17 +18,17 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { GnosisAvatar } from "@/components/gnosis-avatar";
+import { KipoAvatar } from "@/components/kipo-avatar";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 /**
- * The real Gnosis AI web app, rendered at true desktop size and scaled to fit.
+ * The real Kipo web app, rendered at true desktop size and scaled to fit.
  *
  * Faithful port of the latest frontend
- * (`gnosisai-agents/frontend`): the 264px collapsible sidebar
+ * (`kipo-agents/frontend`): the 264px collapsible sidebar
  * (`src/components/SidebarLayout.vue`) plus the student dashboard
  * (`src/views/DashboardView.vue`), using the app's real design tokens
- * (`src/assets/theme.css`) — teal `#4C8A99` on blush-white `#FDFAFD`, `#F6F3F8`
+ * (`src/assets/theme.css`) — teal `#84b4b4` on blush-white `#FDFAFD`, `#F6F3F8`
  * surfaces, 20px cards. The window is laid out at a fixed desktop size and
  * shrunk via a `ResizeObserver`-driven CSS `transform: scale()`, so proportions
  * match the real app at any width.
@@ -38,15 +38,15 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
  */
 
 // --- App theme tokens (theme.css, light) ---
-const TEAL = "#4C8A99";
-const TEAL_HOVER = "#5B9CA7";
+const TEAL = "#84b4b4";
+const TEAL_HOVER = "#93c1c1";
 const SURFACE = "#FDFAFD";
 const SURFACE_ALT = "#F6F3F8";
 const ON_PRIMARY = "#FDFAFD";
 const BORDER = "rgba(0,0,0,0.10)";
 const DIVIDER = "rgba(0,0,0,0.06)";
 const MUTED = "rgba(0,0,0,0.65)";
-const PRIMARY_TINT = "rgba(76,138,153,0.12)";
+const PRIMARY_TINT = "rgba(132,180,180,0.12)";
 const CARD_SHADOW = "0 8px 24px rgba(0,0,0,0.05)";
 const WARNING = "#b45309";
 const INFO = "#2196f3";
@@ -58,7 +58,7 @@ const DESIGN_H = 880;
 // --- Seeded demo data ---
 const NAME = "Alex";
 
-export function GnosisDashboardPreview() {
+export function KipoDashboardPreview() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.45);
   const reduced = usePrefersReducedMotion();
@@ -88,7 +88,7 @@ export function GnosisDashboardPreview() {
     <div
       ref={wrapRef}
       role="img"
-      aria-label="The Gnosis AI student dashboard app"
+      aria-label="The Kipo student dashboard app"
       className="relative w-full overflow-hidden rounded-xl border border-black/10 shadow-2xl"
       style={{ aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}
     >
@@ -125,7 +125,7 @@ function WindowChrome() {
       </div>
       <div className="mx-auto flex items-center gap-2 rounded-md bg-white px-4 py-1.5 text-xs text-black/50 shadow-sm">
         <Lock className="size-3" />
-        app.gnosisai.app
+        app.kipo.app
       </div>
     </div>
   );
@@ -246,8 +246,8 @@ function Sidebar({ show, reduced }: { show: boolean; reduced: boolean }) {
       {/* Brand + collapse */}
       <div className="mb-3 flex items-center justify-between px-1">
         <img
-          src="/images/gnosis-logo.png"
-          alt="GnosisAI"
+          src="/images/kipo_icon.png"
+          alt="Kipo"
           className="size-9 rounded-lg object-contain"
         />
         <ChevronLeft className="size-4" style={{ color: MUTED }} />
@@ -272,11 +272,11 @@ function Sidebar({ show, reduced }: { show: boolean; reduced: boolean }) {
 
         <SectionLabel>Nosi</SectionLabel>
         <div className="flex items-center gap-3 rounded-[11px] px-2.5 py-2 text-sm font-medium text-black">
-          <GnosisAvatar size={24} state="idle" />
+          <KipoAvatar size={24} state="idle" />
           <span className="flex-1">Nosi</span>
           <span
             className="rounded-md px-1.5 py-0.5 text-[0.55rem] font-bold tracking-wide"
-            style={{ backgroundColor: "rgba(76,138,153,0.18)", color: TEAL }}
+            style={{ backgroundColor: "rgba(132,180,180,0.18)", color: TEAL }}
           >
             BETA
           </span>
@@ -572,4 +572,4 @@ function DashboardContent({ show, reduced }: { show: boolean; reduced: boolean }
   );
 }
 
-export default GnosisDashboardPreview;
+export default KipoDashboardPreview;

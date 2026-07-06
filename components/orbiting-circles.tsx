@@ -58,12 +58,12 @@ export function OrbitingCircleIcons({
           aria-hidden="true"
         >
           <circle
-            className="stroke-border"
+            className="stroke-primary/60"
             cx="50%"
             cy="50%"
             r={radius}
             fill="none"
-            strokeWidth={1}
+            strokeWidth={2}
           />
         </svg>
       )}

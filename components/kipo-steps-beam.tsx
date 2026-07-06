@@ -71,9 +71,9 @@ StepNode.displayName = "StepNode";
 
 /**
  * Animated "how it works" flow: the four study steps route through clean,
- * right-angled animated beams into the Gnosis AI hub, then out to the outcome.
+ * right-angled animated beams into the Kipo hub, then out to the outcome.
  */
-export function GnosisStepsBeam() {
+export function KipoStepsBeam() {
   const containerRef = useRef<HTMLDivElement>(null);
   const step0 = useRef<HTMLSpanElement>(null);
   const step1 = useRef<HTMLSpanElement>(null);
@@ -116,7 +116,7 @@ export function GnosisStepsBeam() {
           <div className="min-w-0">
             <p className="text-sm font-semibold">Exam-ready</p>
             <p className="text-xs text-primary-foreground/80">
-              Gnosis AI turns each step into measurable progress.
+              Kipo turns each step into measurable progress.
             </p>
           </div>
         </li>
@@ -134,14 +134,14 @@ export function GnosisStepsBeam() {
           ))}
         </div>
 
-        {/* Center: Gnosis AI hub */}
+        {/* Center: Kipo hub */}
         <div className="flex flex-col items-center gap-2">
           <div className="relative z-10 flex size-20 items-center justify-center rounded-2xl border border-border bg-card shadow-md">
-            <img src="/images/gnosis-logo.png" alt="Gnosis AI" className="h-9 w-auto" />
+            <img src="/images/kipo_icon.png" alt="Kipo" className="h-9 w-auto" />
             <span ref={hubLeft} aria-hidden className="absolute left-0 top-1/2 size-0" />
             <span ref={hubRight} aria-hidden className="absolute right-0 top-1/2 size-0" />
           </div>
-          <span className="text-xs font-semibold text-foreground">Gnosis AI</span>
+          <span className="text-xs font-semibold text-foreground">Kipo</span>
         </div>
 
         {/* Right: outcome */}
@@ -184,4 +184,4 @@ export function GnosisStepsBeam() {
   );
 }
 
-export default GnosisStepsBeam;
+export default KipoStepsBeam;

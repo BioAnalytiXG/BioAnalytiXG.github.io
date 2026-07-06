@@ -56,12 +56,12 @@ export function VideoModalButton({
         <button
           type="button"
           className={cn(
-            "inline-flex items-center gap-2 rounded-lg border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-brand-ink/40 hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
             className,
           )}
         >
-          <Play aria-hidden="true" className="size-4" />
           {label}
+          <Play aria-hidden="true" className="size-4" />
         </button>
       </Dialog.Trigger>
 

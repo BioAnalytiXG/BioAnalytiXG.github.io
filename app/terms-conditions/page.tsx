@@ -126,7 +126,7 @@ export default function TermsConditionsPage() {
       <PageHeader
         eyebrow="Legal"
         title="Terms & Conditions"
-        subhead="Please read these terms carefully before using our products (Orasis AI and Gnosis AI) or joining a beta or pilot program."
+        subhead="Please read these terms carefully before using our products (Orasis AI and Kipo) or joining a beta or pilot program."
       >
         <p className="text-sm font-medium text-muted">
           Last updated: June 11, 2025
@@ -142,7 +142,7 @@ export default function TermsConditionsPage() {
                   <p>
                     BioAnalytiX products are in development and limited release.
                     Orasis AI is not certified as a medical device and is not
-                    approved for clinical use. Gnosis AI is a study aid offered
+                    approved for clinical use. Kipo is a study aid offered
                     through a university pilot. These terms apply to our beta,
                     pilot, and development activities.
                   </p>
@@ -152,7 +152,7 @@ export default function TermsConditionsPage() {
               <LegalSection id="acceptance" title="Acceptance of terms">
                 <Paragraph>
                   By accessing any BioAnalytiX product &mdash; Orasis AI or
-                  Gnosis AI &mdash; or participating in our beta or pilot
+                  Kipo &mdash; or participating in our beta or pilot
                   programs (the &ldquo;Service&rdquo;), you acknowledge that:
                 </Paragraph>
                 <List>
@@ -185,7 +185,7 @@ export default function TermsConditionsPage() {
                       use only)
                     </li>
                     <li>
-                      Students and faculty taking part in the Gnosis AI pilot
+                      Students and faculty taking part in the Kipo pilot
                     </li>
                   </List>
                 </Callout>
@@ -212,9 +212,9 @@ export default function TermsConditionsPage() {
                     </li>
                   </List>
                 </Callout>
-                <Callout icon={Info} title="Gnosis AI is a study aid">
+                <Callout icon={Info} title="Kipo is a study aid">
                   <p>
-                    Gnosis AI supports your learning using your official course
+                    Kipo supports your learning using your official course
                     material. It is not a substitute for your courses,
                     instructors, or official assessments, and its answers may
                     contain errors &mdash; always verify against your course
@@ -267,7 +267,7 @@ export default function TermsConditionsPage() {
                     information
                   </li>
                   <li>
-                    <Term>Gnosis AI:</Term> use it as a study aid and follow your
+                    <Term>Kipo:</Term> use it as a study aid and follow your
                     institution&rsquo;s academic-integrity rules; do not use it to
                     complete graded work dishonestly
                   </li>
@@ -284,7 +284,7 @@ export default function TermsConditionsPage() {
                       Represent Orasis AI as a certified medical device
                     </li>
                     <li>
-                      Use Gnosis AI to violate academic-integrity or examination
+                      Use Kipo to violate academic-integrity or examination
                       policies
                     </li>
                     <li>Charge others for access to the Service</li>
@@ -307,7 +307,7 @@ export default function TermsConditionsPage() {
                 </Callout>
                 <Callout icon={Info} title="Not academic or professional advice">
                   <p>
-                    Gnosis AI is a learning aid, not academic, professional, or
+                    Kipo is a learning aid, not academic, professional, or
                     medical advice. It does not guarantee any grade or exam
                     outcome &mdash; always rely on your official course materials
                     and instructors.
@@ -341,7 +341,7 @@ export default function TermsConditionsPage() {
                   <li>Testing and evaluating platform functionality</li>
                   <li>Providing feedback on the user experience</li>
                   <li>Academic research (with proper approval)</li>
-                  <li>Studying with Gnosis AI as a learning aid</li>
+                  <li>Studying with Kipo as a learning aid</li>
                   <li>Learning about AI in medical imaging</li>
                   <li>
                     Demonstration purposes (clearly marked as a development
@@ -353,7 +353,7 @@ export default function TermsConditionsPage() {
                   <li>Uploading real patient data or PHI to Orasis AI</li>
                   <li>Using Orasis AI for clinical diagnosis</li>
                   <li>
-                    Using Gnosis AI to cheat or violate academic-integrity
+                    Using Kipo to cheat or violate academic-integrity
                     policies
                   </li>
                   <li>Attempting to reverse engineer our algorithms</li>

@@ -10,9 +10,9 @@ import { mainNavCta } from "@/lib/site-config";
 
 const PillNavbar = () => {
   const pathname = usePathname();
-  // The beta program is exclusive to Gnosis AI, so the "Request beta access"
-  // CTA only appears on the /gnosis-ai route.
-  const showBetaCta = pathname?.startsWith("/gnosis-ai") ?? false;
+  // The beta program is exclusive to Kipo, so the "Request beta access"
+  // CTA only appears on the /kipo route.
+  const showBetaCta = pathname?.startsWith("/kipo") ?? false;
 
   return (
     <nav className="fixed inset-x-4 top-4 mx-auto h-16 max-w-screen-xl rounded-full border bg-background/90 backdrop-blur-sm shadow-sm z-[60] sm:inset-x-6 sm:top-6 sm:h-20">

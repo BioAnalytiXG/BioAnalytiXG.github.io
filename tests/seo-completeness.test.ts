@@ -66,7 +66,7 @@ const pageMetadataByKey: Partial<Record<RouteKey, Metadata>> = {
   about: (await import("@/app/about/page")).metadata,
   products: (await import("@/app/products/page")).metadata,
   product: (await import("@/app/product/page")).metadata,
-  gnosis: (await import("@/app/gnosis-ai/page")).metadata,
+  kipo: (await import("@/app/kipo/page")).metadata,
   beta: (await import("@/app/beta/page")).metadata,
   dataPartner: (await import("@/app/data-partner/page")).metadata,
   press: (await import("@/app/press/page")).metadata,

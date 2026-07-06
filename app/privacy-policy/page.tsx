@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy Policy"
-        subhead="Learn how we collect, use, and protect your data as we build our AI products for healthcare and education — Orasis AI and Gnosis AI."
+        subhead="Learn how we collect, use, and protect your data as we build our AI products for healthcare and education — Orasis AI and Kipo."
       >
         <p className="text-sm font-medium text-muted">
           Last updated: June 11, 2025
@@ -138,7 +138,7 @@ export default function PrivacyPolicyPage() {
                   &ldquo;us&rdquo;) builds AI products for healthcare and
                   education: <Term>Orasis AI</Term>, an AI assistant that helps
                   radiologists analyze brain CT scans faster and more
-                  accurately, and <Term>Gnosis AI</Term>, an AI study companion
+                  accurately, and <Term>Kipo</Term>, an AI study companion
                   for university students grounded in their official course
                   material. While several of our products are still in
                   development and piloting, we are committed to the highest
@@ -159,7 +159,7 @@ export default function PrivacyPolicyPage() {
                   </li>
                   <li>
                     Education data-protection standards, for student data via
-                    Gnosis AI &mdash; under review
+                    Kipo &mdash; under review
                   </li>
                   <li>
                     Other applicable healthcare, education, and privacy
@@ -170,7 +170,7 @@ export default function PrivacyPolicyPage() {
                   <p>
                     Our products are in development and limited release: Orasis
                     AI is in closed beta using only anonymized or synthetic
-                    medical images, and Gnosis AI is running a university pilot
+                    medical images, and Kipo is running a university pilot
                     (starting with Anatomy). Participation is voluntary and
                     consent-based. We do not process real patient data, and we
                     are not yet a commercial service.
@@ -196,7 +196,7 @@ export default function PrivacyPolicyPage() {
                     (anonymized or synthetic only)
                   </li>
                   <li>
-                    <Term>Gnosis AI pilot data:</Term> study activity and
+                    <Term>Kipo pilot data:</Term> study activity and
                     progress (e.g. quizzes taken, topics practiced) tied to your
                     official course material
                   </li>
@@ -242,7 +242,7 @@ export default function PrivacyPolicyPage() {
                     reports
                   </li>
                   <li>
-                    <Term>Student accounts (Gnosis AI):</Term> institutional
+                    <Term>Student accounts (Kipo):</Term> institutional
                     email, course enrollment, and learning progress
                   </li>
                 </List>
@@ -292,7 +292,7 @@ export default function PrivacyPolicyPage() {
                   </li>
                   <li>
                     Personalize study plans, explanations, and practice for
-                    learners (Gnosis AI)
+                    learners (Kipo)
                   </li>
                   <li>
                     Improve AI accuracy through anonymized, aggregated data
@@ -420,7 +420,7 @@ export default function PrivacyPolicyPage() {
                     medical images &mdash; never real patient data
                   </li>
                   <li>
-                    <Term>Gnosis AI:</Term> the pilot is grounded in official
+                    <Term>Kipo:</Term> the pilot is grounded in official
                     course material, and we process only the study data needed
                     to personalize learning
                   </li>

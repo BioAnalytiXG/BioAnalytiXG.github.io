@@ -18,29 +18,29 @@ import {
 } from "lucide-react";
 
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { GnosisDashboardPreview } from "@/components/gnosis-dashboard-preview";
-import { GnosisAvatar } from "@/components/gnosis-avatar";
+import { KipoDashboardPreview } from "@/components/kipo-dashboard-preview";
+import { KipoAvatar } from "@/components/kipo-avatar";
 import { NosiChatDemo } from "@/components/nosi-chat-demo";
 import { FlashcardsDemo } from "@/components/flashcards-demo";
 import { DashboardMiniDemo } from "@/components/dashboard-mini-demo";
 import { QuizDemo } from "@/components/quiz-demo";
 import { OrbitingCircleIcons } from "@/components/orbiting-circles";
-import { GnosisStepsBeam } from "@/components/gnosis-steps-beam";
+import { KipoStepsBeam } from "@/components/kipo-steps-beam";
 import { VideoModalButton } from "@/components/video-modal-button";
 import { routeMetadata, absoluteUrl, siteConfig } from "@/lib/site-config";
 
 /**
- * Gnosis AI product page (`/gnosis-ai`).
+ * Kipo product page (`/kipo`).
  *
  * Mirrors the home-page visual language (split hero, soft ambient glows, token
- * colors, `ScrollReveal` entrances, bento-style cards) while telling the Gnosis
+ * colors, `ScrollReveal` entrances, bento-style cards) while telling the Kipo
  * AI education story: an AI study companion for university students built on
  * official course material. All styling is token-only (no color literals) and
  * the device mock is a lightweight CSS/HTML render of the app dashboard, so the
  * page needs no bitmap screenshot asset.
  */
 
-const meta = routeMetadata.gnosis;
+const meta = routeMetadata.kipo;
 
 export const metadata: Metadata = {
   title: meta.title,
@@ -64,10 +64,10 @@ export const metadata: Metadata = {
 
 const PILOT_HREF = "/beta";
 
-export default function GnosisAiPage() {
+export default function KipoAiPage() {
   return (
-    <main className="gnosis-theme">
-      <GnosisHero />
+    <main className="kipo-theme">
+      <KipoHero />
       <ValueRow />
       <HowItWorks />
       <CapabilityCards />
@@ -81,7 +81,7 @@ export default function GnosisAiPage() {
 /* Hero                                                                       */
 /* -------------------------------------------------------------------------- */
 
-function GnosisHero() {
+function KipoHero() {
   return (
     <section className="relative overflow-hidden">
       {/* Soft ambient background glows (matches the home hero) */}
@@ -119,9 +119,9 @@ function GnosisHero() {
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <VideoModalButton
-                src="/images/GnosisAI-ProductReveal.mp4"
+                src="/images/Kipo-ProductReveal.mp4"
                 label="See how it works"
-                title="Gnosis AI product reveal"
+                title="Kipo product reveal"
                 className="w-full justify-center sm:w-auto"
               />
             </div>
@@ -129,7 +129,7 @@ function GnosisHero() {
 
           {/* Visual column */}
           <ScrollReveal delay={120} className="min-w-0">
-            <GnosisDashboardPreview />
+            <KipoDashboardPreview />
           </ScrollReveal>
         </div>
       </div>
@@ -180,7 +180,7 @@ function ValueRow() {
     <section className="border-y border-border bg-background py-16 md:py-24">
       <div className="container">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Orbiting value icons around the Gnosis AI mark */}
+          {/* Orbiting value icons around the Kipo mark */}
           <ScrollReveal className="min-w-0">
             <div
               aria-hidden="true"
@@ -189,7 +189,7 @@ function ValueRow() {
               {/* Center mark */}
               <div className="z-10 inline-flex size-20 items-center justify-center rounded-2xl border border-border bg-card shadow-sm">
                 <img
-                  src="/images/gnosis-logo.png"
+                  src="/images/kipo_icon.png"
                   alt=""
                   className="h-10 w-auto"
                 />
@@ -276,7 +276,7 @@ function HowItWorks() {
         </ScrollReveal>
 
         <ScrollReveal delay={120} className="mt-14">
-          <GnosisStepsBeam />
+          <KipoStepsBeam />
         </ScrollReveal>
       </div>
     </section>
@@ -310,7 +310,7 @@ const CAPABILITIES: Capability[] = [
     title: "AI Tutor (Nosi)",
     description: "Get instant, accurate answers with step-by-step explanations.",
     cta: "Chat with Nosi",
-    headerNode: <GnosisAvatar size={44} state="idle" />,
+    headerNode: <KipoAvatar size={44} state="idle" />,
     mock: <NosiChatDemo />,
   },
   {
@@ -410,7 +410,7 @@ function BuiltOnBand() {
               Built on your faculty&apos;s official material
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-              Gnosis AI is trained exclusively on each course&apos;s approved
+              Kipo is trained exclusively on each course&apos;s approved
               resources — so every answer stays accurate, relevant, and aligned
               to what your faculty actually teaches.
             </p>
@@ -538,7 +538,7 @@ function PilotCta() {
         <ScrollReveal>
           <div className="rounded-xl bg-primary px-6 py-16 text-center shadow-md md:px-16 md:py-20">
             <h2 className="mx-auto max-w-3xl text-balance text-primary-foreground">
-              Bring Gnosis AI to your university
+              Bring Kipo to your university
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Request pilot access for your faculty or cohort and help shape the
