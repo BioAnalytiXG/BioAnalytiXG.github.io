@@ -1,16 +1,23 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { mainNav } from "@/lib/site-config";
+import { mainNav, mainNavCta } from "@/lib/site-config";
 import { Brand } from "./editorial/brand";
 import { AnimatedMark } from "./editorial/animated-mark";
+import { SignalIcon } from "./editorial/signal-icon";
+
+const links = [...mainNav, { href: mainNavCta.href, label: "Contact" }];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   useEffect(() => {
     if (!open) return;
     function outside(e: Event) {
@@ -52,22 +59,30 @@ export default function Navbar() {
         ref={trigger}
         aria-expanded={open}
         aria-controls="nav"
-        aria-label="Menu"
+        type="button"
         className="menu"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((value) => !value)}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M3 12h18 M12 3v18" />
-        </svg>
+        {open ? "Close" : "Menu"}
+        <SignalIcon open={open} />
       </button>
-      <nav id="nav" aria-label="Main" className={open ? "open" : undefined}>
-        {mainNav.map(({ label, href }) => (
+      <nav id="nav" aria-label="Main" inert={!open}>
+        {links.map(({ label, href }, index) => (
           <Link
             key={href}
             href={href}
+            style={
+              {
+                "--delay": `${index * 30}ms`,
+                "--reverse-delay": `${(links.length - index - 1) * 30}ms`,
+              } as CSSProperties
+            }
             aria-current={pathname === href ? "page" : undefined}
           >
             {label}
+            <svg aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13 13 3M4 3h9v9" />
+            </svg>
           </Link>
         ))}
       </nav>

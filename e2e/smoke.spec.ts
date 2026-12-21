@@ -189,6 +189,8 @@ test.describe("navigation", () => {
       expect(Math.abs(Math.hypot(x - 62, y - 56) - 40)).toBeLessThan(1);
     }
     expect(frames.slice(4)).toEqual([frames[0], frames[0], frames[0]]);
+    await header.getByRole("button", { name: "Menu" }).click();
+    expect(await mark.evaluate((svg: SVGSVGElement) => svg.animationsPaused())).toBe(true);
     await header.getByRole("link", { name: "Careers" }).click();
     await expect(page).toHaveURL(/\/careers$/);
     await expect
@@ -202,6 +204,7 @@ test.describe("navigation", () => {
   test("navbar link routes to a standalone page", async ({ page }) => {
     await page.goto("/");
 
+    await page.getByRole("button", { name: "Menu" }).click();
     const primaryNav = page.getByRole("navigation", { name: "Main" });
     await primaryNav
       .getByRole("link", { name: "Our team", exact: true })
