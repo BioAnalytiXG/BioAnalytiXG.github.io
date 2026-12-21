@@ -33,7 +33,7 @@ export default function Hero() {
           {/* Copy column */}
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
-              AI for healthcare
+              Radiology AI · Thessaloniki, Greece
             </p>
 
             <h1 className="mt-5 max-w-xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl">

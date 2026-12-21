@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   Handshake,
   Database,
@@ -48,21 +49,21 @@ interface Highlight {
 const HIGHLIGHTS: Highlight[] = [
   {
     icon: Stethoscope,
-    title: "Co-development",
+    title: "Case priority",
     description:
-      "Shape the features, findings, and reporting so Orasis AI fits how your radiologists read.",
+      "Which details should a radiologist see before opening a flagged head CT scan?",
   },
   {
     icon: Database,
-    title: "Workflow feedback",
+    title: "Reporting",
     description:
-      "Walk us through how your team prioritizes cases and communicates findings.",
+      "Show us how your department organizes findings and impressions in a typical report.",
   },
   {
     icon: FlaskConical,
     title: "Prototype review",
     description:
-      "Review concept screens and tell us what would make them more useful.",
+      "Review a sample scan with and without a highlight. Tell us when the overlay gets in the way.",
   },
   {
     icon: ShieldCheck,
@@ -85,14 +86,17 @@ export default function DataPartnerPage() {
               Hospital partnerships
             </p>
             <h1 className="mt-5 text-foreground">
-              Help shape Orasis AI for brain CT review
+              Help design AI tools for head CT review
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              We invite hospitals and radiology departments that review non-contrast head CT scans to help design Orasis AI. The platform is in development and unavailable for clinical use.
+              BioAnalytiX invites hospital radiology and IT teams to review Orasis AI prototypes and shape how the software fits their workflow.
+              Orasis AI is in development and unavailable for clinical use.
             </p>
             <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-muted">
               <Building2 aria-hidden="true" className="size-4 text-brand-ink" />
-              Already collaborating with the General Hospital of Larissa
+              <Link href="/press/releases/partnership-renewal" className="underline underline-offset-4">
+                Our collaboration with the General Hospital of Larissa
+              </Link>
             </p>
             <div className="mt-6">
               <a href="#apply" className="font-semibold text-brand-ink underline underline-offset-4">Contact the partnerships team</a>
@@ -109,10 +113,13 @@ export default function DataPartnerPage() {
         <div className="container">
           <ScrollReveal className="mx-auto max-w-2xl text-center">
             <h2 id="partner-highlights-heading" className="text-foreground">
-              What a partnership looks like
+              What can your radiology team contribute?
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Radiologists and hospital IT teams can speak directly with our developers about how scans move from the worklist to the final report.
+              Start with our{" "}
+              <Link href="/product#how-it-works" className="font-medium text-brand-ink underline underline-offset-4">
+                non-contrast head CT workflow
+              </Link>. Tell our developers where it differs from a typical shift in your department. You can use a fictional example.
             </p>
           </ScrollReveal>
 

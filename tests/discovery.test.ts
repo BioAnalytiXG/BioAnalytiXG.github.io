@@ -1,16 +1,28 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aiReferrer, trackWithConsent } from "@/lib/analytics";
 import { company, orasis, overview } from "@/lib/discovery";
-import { absoluteUrl, routeMetadata } from "@/lib/site-config";
+import { absoluteUrl, pressArticles, routeMetadata } from "@/lib/site-config";
 import sitemap from "@/app/sitemap";
 
 describe("Search and AI discovery", () => {
   it("uses the production host and only known modification dates", () => {
     for (const { url, lastModified } of sitemap()) {
       expect(new URL(url).origin).toBe("https://www.bioanalytix.info");
-      if (lastModified) expect(url).toContain("/press/releases/");
+      const release = pressArticles.find(a => url === absoluteUrl("/press/releases/" + a.slug));
+      if (release) {
+        expect(lastModified).toEqual(new Date(release.updated ?? release.date));
+      } else if (lastModified) {
+        expect(lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
       expect(url).not.toBe(absoluteUrl("/products"));
     }
+  });
+
+  it("connects the workflow and hospital collaboration to the public overview", () => {
+    const summary = overview(false);
+    expect(summary).toContain(absoluteUrl("/product#how-it-works"));
+    expect(summary).toContain(absoluteUrl("/press/releases/partnership-renewal"));
+    expect(sitemap().find(entry => entry.url === orasis.url)?.lastModified).toBeTruthy();
   });
 
   it("shares the product, development status and partnership links", () => {

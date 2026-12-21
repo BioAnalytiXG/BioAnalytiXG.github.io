@@ -124,6 +124,7 @@ export function ArticleData({
           headline: article.title,
           description: article.excerpt,
           datePublished: article.date,
+          dateModified: article.updated,
           image: absoluteUrl(image),
           author: publisher,
           publisher,

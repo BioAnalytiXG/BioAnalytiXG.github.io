@@ -6,7 +6,17 @@ import {
   indexableRouteKeys,
   pressArticles,
   routeMetadata,
+  type RouteKey,
 } from "@/lib/site-config";
+
+// Editorial dates only. A deployment alone doesn't change a page's content.
+const edited: Partial<Record<RouteKey, string>> = {
+  home: "2026-12-21",
+  about: "2026-12-21",
+  product: "2026-12-21",
+  dataPartner: "2026-12-21",
+  press: "2026-12-21",
+};
 
 /**
  * XML sitemap (served at /sitemap.xml).
@@ -23,14 +33,13 @@ import {
  * individual releases sit at the default content priority.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Omit lastModified unless a reliable editorial date exists.
-
   // Base routes from the shared metadata source.
   const baseEntries: MetadataRoute.Sitemap = indexableRouteKeys.map((key) => {
     const { path } = routeMetadata[key];
     const isHome = path === "/";
     return {
       url: absoluteUrl(path),
+      lastModified: edited[key],
       changeFrequency: isHome ? "weekly" : "monthly",
       priority: isHome ? 1 : 0.7,
     };
@@ -42,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/press/coverage",
   ].map((path) => ({
     url: absoluteUrl(path),
+    lastModified: "2026-12-21",
     changeFrequency: "weekly",
     priority: 0.6,
   }));
@@ -49,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // One entry per press release, dated by the article.
   const releaseEntries: MetadataRoute.Sitemap = pressArticles.map((article) => ({
     url: absoluteUrl(`/press/releases/${article.slug}`),
-    lastModified: new Date(article.date),
+    lastModified: new Date(article.updated ?? article.date),
     changeFrequency: "yearly",
     priority: 0.5,
   }));

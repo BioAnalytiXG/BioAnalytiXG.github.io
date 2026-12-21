@@ -38,6 +38,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       publishedTime: article.date,
+      modifiedTime: article.updated,
       images: [`/share/${article.slug}`],
       siteName: siteConfig.name,
       title: article.title,

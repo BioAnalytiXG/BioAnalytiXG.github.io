@@ -189,13 +189,11 @@ function AboutHero() {
               About BioAnalytiX
             </p>
             <h1 className="mt-5 max-w-xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl">
-              AI solutions
-              <br />
-              with <span className="text-primary">purpose.</span>
+              Building radiology AI in <span className="text-primary">Greece.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              BioAnalytiX is a medical imaging software company based in Thessaloniki, Greece.
-              We’re developing Orasis AI with hospital radiologists to support non-contrast head CT review.
+              BioAnalytiX is a medical imaging AI startup based in Thessaloniki.
+              We’re developing Orasis AI with radiologists at the General Hospital of Larissa to support non-contrast head CT review.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -531,10 +529,11 @@ function StoryTimeline() {
             How BioAnalytiX began
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            BioAnalytiX was founded by engineers, scientists, and healthcare
-            professionals who believe AI can — and should — make a real
-            difference. We pair deep technical expertise with clinical insight to
-            build solutions you can trust.
+            Our team came together in 2024 to build software for radiologists.
+            In 2025, we renewed our{" "}
+            <Link href="/press/releases/partnership-renewal" className="font-medium text-brand-ink underline underline-offset-4">
+              partnership with the General Hospital of Larissa
+            </Link>. Today, we’re working on how to show a possible finding alongside the original CT images.
           </p>
         </ScrollReveal>
 

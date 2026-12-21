@@ -17,7 +17,7 @@ export function Solutions() {
           </p>
           <h2 className="mt-3 text-foreground">Orasis AI for brain CT review</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Our focus is triage, image review, and structured reporting for radiologists.
+            See how a radiologist could move from a flagged scan on the worklist to a draft report.
           </p>
         </ScrollReveal>
 
@@ -51,11 +51,17 @@ export function Solutions() {
                     The platform is not yet available for clinical use.
                   </p>
                   <Link
-                    href="/product"
+                    href="/product#how-it-works"
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
                   >
-                    Explore Orasis AI
+                    Preview the head CT workflow
                     <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                  <Link
+                    href="/data-partner"
+                    className="mt-3 block w-fit text-sm font-semibold text-brand-ink underline underline-offset-4"
+                  >
+                    How hospitals can help design Orasis AI
                   </Link>
                 </div>
 

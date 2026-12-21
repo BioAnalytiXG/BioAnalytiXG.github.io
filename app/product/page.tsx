@@ -272,6 +272,11 @@ function HowItWorks() {
           <h2 className="mt-3 text-foreground">
             A preview of the proposed workflow
           </h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            Follow a non-contrast head CT scan from the worklist to a draft report.
+            In this example, a radiologist checks a possible finding against the
+            original images and decides what belongs in the final impression.
+          </p>
         </ScrollReveal>
 
         <ScrollReveal delay={120} className="mt-14">
@@ -581,7 +586,7 @@ function ProductFaq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 bg-background py-16 md:py-24">
       <div className="container max-w-3xl">
-        <h2 id="faq-title" className="mb-8 text-foreground">Questions about Orasis AI</h2>
+        <h2 id="faq-title" className="mb-8 text-foreground">Questions about AI for head CT review</h2>
         <div className="divide-y border-y">
           {productQuestions.map(({ question, answer }) => (
             <details key={question} className="group py-5">

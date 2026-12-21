@@ -126,7 +126,7 @@ export interface SiteConfig {
   social: NavItem[];
 }
 
-export const companySummary = "BioAnalytiX is a Greek medical imaging AI company developing Orasis AI for non-contrast head CT review with the General Hospital of Larissa.";
+export const companySummary = "BioAnalytiX is a Greek radiology AI startup developing Orasis AI for non-contrast head CT review with the General Hospital of Larissa.";
 
 export const siteConfig: SiteConfig = {
   name: "BioAnalytiX",
@@ -200,7 +200,7 @@ export type RouteKey =
  */
 export const routeMetadata: Record<RouteKey, PageMetadata> = {
   home: {
-    title: "BioAnalytiX — AI for Brain CT & Radiology",
+    title: "BioAnalytiX | Radiology AI for Head CT Review",
     description: companySummary,
     path: "/",
     ogImage: "/share/home",
@@ -208,16 +208,16 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
     twitterCard: "summary_large_image",
   },
   about: {
-    title: "About Our Medical Imaging AI Team",
+    title: "Radiology AI Startup in Thessaloniki, Greece",
     description:
-      "Meet the BioAnalytiX founders and engineering team developing Orasis AI for radiology in Thessaloniki, Greece.",
+      "Meet the team behind BioAnalytiX, a Greek medical imaging AI startup developing Orasis AI with radiologists at the General Hospital of Larissa.",
     path: "/about",
     ogImage: "/share/about",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   product: {
-    title: "Orasis AI — AI-Assisted Brain CT Review",
+    title: "Orasis AI for Non-Contrast Head CT Review",
     description:
       "Orasis AI is in development for non-contrast head CT review, triage and structured reporting. It is not available for clinical use.",
     path: "/product",
@@ -226,9 +226,9 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
     twitterCard: "summary_large_image",
   },
   dataPartner: {
-    title: "Hospital Partnerships for Orasis AI",
+    title: "Hospital Partnerships in Radiology AI",
     description:
-      "Hospitals and radiology teams can work with BioAnalytiX on Orasis AI. Share workflow needs and help shape tools for brain CT review.",
+      "Help design AI tools for head CT review. Hospital radiology and IT teams can review Orasis AI prototypes and discuss worklists and reporting with BioAnalytiX.",
     path: "/data-partner",
     ogImage: "/share/dataPartner",
     ogType: "website",
@@ -312,6 +312,8 @@ export interface PressArticle {
   title: string;
   /** ISO 8601 date (YYYY-MM-DD). */
   date: string;
+  /** Last substantive edit, independent of the original publication date. */
+  updated?: string;
   /** Human-readable date label as shown on the legacy site. */
   dateLabel: string;
   category: "Company News" | "Press Coverage" | "Awards" | "Research";
@@ -384,10 +386,17 @@ export const pressArticles: PressArticle[] = [
     title:
       "Strategic Partnership with General Hospital of Larissa Renewed and Expanded",
     date: "2025-11-21",
+    updated: "2026-12-21",
     dateLabel: "November 21, 2025",
     category: "Company News",
     excerpt:
-      "BioAnalytiX announces the renewal and expansion of our strategic partnership with the General Hospital of Larissa, marking another milestone in advancing medical diagnostics and healthcare innovation.",
+      "BioAnalytiX and the radiology department at the General Hospital of Larissa renewed their collaboration on artificial intelligence in medical imaging.",
+    sources: [
+      {
+        label: "ERT News",
+        href: "https://www.ertnews.gr/perifereiakoi-stathmoi/larisa/geniko-nosokomeio-larisas-mnimonio-synergasias-gia-xrisi-texnitis-noimosynis-stin-iatriki-apeikonisi/",
+      },
+    ],
     featured: true,
     body: [
       "We are proud to announce the renewal and expansion of our strategic partnership with the General Hospital of Larissa, a collaboration that continues to drive innovation in medical diagnostics and healthcare technology.",

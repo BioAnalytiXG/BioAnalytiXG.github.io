@@ -41,6 +41,16 @@ export const productQuestions = [
       "The initial scope is non-contrast head CT. The previews show how a radiologist might review possible hemorrhage, mass effect and midline shift.",
   },
   {
+    question: "How could AI help prioritize non-contrast head CT scans?",
+    answer:
+      "In the Orasis AI prototype, a possible hemorrhage could flag a scan for earlier review in the worklist. The radiologist would open the study, compare the highlighted area with the original images and decide whether to report a finding.",
+  },
+  {
+    question: "What would a structured head CT report include?",
+    answer:
+      "The proposed report separates findings from the impression. For example, a radiologist could check a suggested finding against the scan, edit or remove it, then write the final impression. The draft is a preview and cannot be used for patient care.",
+  },
+  {
     question: "Can hospitals use Orasis AI for patient care?",
     answer:
       "No. Orasis AI is still at the minimum viable product (MVP) stage. The screens on this page are concept previews and cannot be used for diagnosis or treatment.",
@@ -63,7 +73,7 @@ export const productQuestions = [
   {
     question: "How can a hospital get involved?",
     answer:
-      "Use the hospital partnership form to introduce your radiology department and describe your workflow. BioAnalytiX will follow up by email to discuss product feedback.",
+      "Hospital radiology and IT teams can help design Orasis AI by reviewing prototypes and explaining how they prioritize scans or draft reports. Describe your workflow in the partnership form without including any patient information.",
   },
 ];
 
@@ -90,9 +100,11 @@ export const orasis = {
 export function overview(full: boolean) {
   const links = [
     ["Company and team", "/about"],
-    ["Orasis AI", "/product"],
+    ["Orasis AI for non-contrast head CT review", "/product"],
+    ["Proposed workflow for radiologists", "/product#how-it-works"],
     ["Frequently asked questions", "/product#faq"],
     ["Hospital partnerships", "/data-partner"],
+    ["General Hospital of Larissa collaboration and coverage", "/press/releases/partnership-renewal"],
     ["Partnership form", "/data-partner#apply"],
     ["Press releases", "/press/releases"],
     ["Independent coverage", "/press/coverage"],

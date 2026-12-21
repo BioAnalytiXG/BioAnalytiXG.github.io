@@ -83,8 +83,10 @@ for (const url of urls) {
       : required[pathname] || "BreadcrumbList";
   assert(types.includes(expected), pathname + " missing " + expected);
   if (pathname === "/") assert(types.includes("WebSite"));
-  if (pathname === "/product")
-    assert(doc.querySelectorAll("#faq details").length >= 8);
+  if (pathname === "/product") {
+    assert(doc.querySelector("#how-it-works"));
+    assert(doc.querySelectorAll("#faq details").length >= 10);
+  }
   if (pathname === "/data-partner") assert(doc.querySelector("#apply form"));
   assert.doesNotMatch(doc.body.textContent, /\bkipo\b/i);
   if (
@@ -110,6 +112,10 @@ for (const path of images) {
   assert.equal(bytes.toString("ascii", 1, 4), "PNG", path);
   assert.equal(bytes.readUInt32BE(16), 1200, path);
   assert.equal(bytes.readUInt32BE(20), 630, path);
+}
+for (const path of ["/kipo", "/beta"]) {
+  const retired = await fetch(new URL(path, base), { redirect: "manual" });
+  assert([404, 410].includes(retired.status), path + " must remain retired");
 }
 const alias = await fetch(new URL("/products", base), { redirect: "manual" });
 assert.equal(alias.status, 308);
