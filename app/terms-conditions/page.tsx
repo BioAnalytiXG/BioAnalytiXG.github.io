@@ -126,7 +126,7 @@ export default function TermsConditionsPage() {
       <PageHeader
         eyebrow="Legal"
         title="Terms & Conditions"
-        subhead="Please read these terms carefully before using our products (Orasis AI and Kipo) or joining a beta or pilot program."
+        subhead="Please read these terms carefully before using Orasis AI or joining a beta or pilot program."
       >
         <p className="text-sm font-medium text-muted">
           Last updated: June 11, 2025
@@ -142,8 +142,7 @@ export default function TermsConditionsPage() {
                   <p>
                     BioAnalytiX products are in development and limited release.
                     Orasis AI is not certified as a medical device and is not
-                    approved for clinical use. Kipo is a study aid offered
-                    through a university pilot. These terms apply to our beta,
+                    approved for clinical use. These terms apply to our beta,
                     pilot, and development activities.
                   </p>
                 </Callout>
@@ -151,8 +150,7 @@ export default function TermsConditionsPage() {
 
               <LegalSection id="acceptance" title="Acceptance of terms">
                 <Paragraph>
-                  By accessing any BioAnalytiX product &mdash; Orasis AI or
-                  Kipo &mdash; or participating in our beta or pilot
+                  By accessing Orasis AI or participating in our beta or pilot
                   programs (the &ldquo;Service&rdquo;), you acknowledge that:
                 </Paragraph>
                 <List>
@@ -184,9 +182,6 @@ export default function TermsConditionsPage() {
                       Healthcare professionals evaluating Orasis AI (non-clinical
                       use only)
                     </li>
-                    <li>
-                      Students and faculty taking part in the Kipo pilot
-                    </li>
                   </List>
                 </Callout>
               </LegalSection>
@@ -211,15 +206,6 @@ export default function TermsConditionsPage() {
                       Results are experimental and should not be relied upon
                     </li>
                   </List>
-                </Callout>
-                <Callout icon={Info} title="Kipo is a study aid">
-                  <p>
-                    Kipo supports your learning using your official course
-                    material. It is not a substitute for your courses,
-                    instructors, or official assessments, and its answers may
-                    contain errors &mdash; always verify against your course
-                    materials.
-                  </p>
                 </Callout>
                 <SubHeading>Current platform status</SubHeading>
                 <List>
@@ -266,11 +252,6 @@ export default function TermsConditionsPage() {
                     &mdash; never upload real patient data or identifiable health
                     information
                   </li>
-                  <li>
-                    <Term>Kipo:</Term> use it as a study aid and follow your
-                    institution&rsquo;s academic-integrity rules; do not use it to
-                    complete graded work dishonestly
-                  </li>
                   <li>Provide constructive feedback through designated channels</li>
                   <li>Report bugs, errors, and security concerns promptly</li>
                   <li>Maintain confidentiality about unreleased features</li>
@@ -282,10 +263,6 @@ export default function TermsConditionsPage() {
                     <li>Make clinical decisions based on Orasis AI output</li>
                     <li>
                       Represent Orasis AI as a certified medical device
-                    </li>
-                    <li>
-                      Use Kipo to violate academic-integrity or examination
-                      policies
                     </li>
                     <li>Charge others for access to the Service</li>
                   </List>
@@ -303,14 +280,6 @@ export default function TermsConditionsPage() {
                     including AI-generated analysis, is for informational and
                     testing purposes only. Always seek the advice of qualified
                     healthcare providers for medical decisions.
-                  </p>
-                </Callout>
-                <Callout icon={Info} title="Not academic or professional advice">
-                  <p>
-                    Kipo is a learning aid, not academic, professional, or
-                    medical advice. It does not guarantee any grade or exam
-                    outcome &mdash; always rely on your official course materials
-                    and instructors.
                   </p>
                 </Callout>
                 <SubHeading>No warranties</SubHeading>
@@ -341,7 +310,6 @@ export default function TermsConditionsPage() {
                   <li>Testing and evaluating platform functionality</li>
                   <li>Providing feedback on the user experience</li>
                   <li>Academic research (with proper approval)</li>
-                  <li>Studying with Kipo as a learning aid</li>
                   <li>Learning about AI in medical imaging</li>
                   <li>
                     Demonstration purposes (clearly marked as a development
@@ -352,10 +320,6 @@ export default function TermsConditionsPage() {
                 <List>
                   <li>Uploading real patient data or PHI to Orasis AI</li>
                   <li>Using Orasis AI for clinical diagnosis</li>
-                  <li>
-                    Using Kipo to cheat or violate academic-integrity
-                    policies
-                  </li>
                   <li>Attempting to reverse engineer our algorithms</li>
                   <li>
                     Sharing login credentials or creating unauthorized accounts
@@ -415,12 +379,11 @@ export default function TermsConditionsPage() {
                 <Callout
                   icon={AlertTriangle}
                   variant="warning"
-                  title="No liability for medical or academic outcomes"
+                  title="No liability for medical outcomes"
                 >
                   <p>
                     Under no circumstances shall BioAnalytiX be liable for any
-                    medical outcomes, misdiagnosis, health-related damages, or
-                    academic and exam outcomes arising from use of these
+                    medical outcomes, misdiagnosis, or health-related damages arising from use of our
                     development products.
                   </p>
                 </Callout>

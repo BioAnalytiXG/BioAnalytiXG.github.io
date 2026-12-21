@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Brain,
-  GraduationCap,
   HeartPulse,
   type LucideIcon,
 } from "lucide-react";
@@ -13,11 +12,6 @@ import { absoluteUrl, routeMetadata, siteConfig } from "@/lib/site-config";
 
 /**
  * Products overview page (`/products`).
- *
- * BioAnalytiX ships more than one product, so the navbar "Products" link and
- * the home hero "Our Products" CTA land here — a single overview that presents
- * both products and routes to each detail page — rather than on the Orasis-only
- * `/product` page.
  *
  * Follows the shared cross-page template: a light page-header band, token-only
  * styling, the `max-w-7xl` container, the `py-16 md:py-24` rhythm, lucide
@@ -76,22 +70,6 @@ const PRODUCTS: ProductCard[] = [
     href: "/product",
     cta: "Explore Orasis AI",
   },
-  {
-    name: "Kipo",
-    category: "Education",
-    icon: GraduationCap,
-    logo: "/images/complete_logo_V2.png",
-    logoClassName: "h-auto w-full max-w-[11rem]",
-    description:
-      "An AI study companion for university students: personalized study plans, grounded explanations, quizzes, and flashcards — all rooted in official course material.",
-    highlights: [
-      "Personalized, course-grounded learning",
-      "Explanations tied to your material",
-      "Quizzes & flashcards to test recall",
-    ],
-    href: "/kipo",
-    cta: "Explore Kipo",
-  },
 ];
 
 const STAGGER_STEP_MS = 100;
@@ -104,15 +82,13 @@ export default function ProductsPage() {
         <div className="container">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.08em] text-primary">
-              Our products
+              Our product
             </p>
             <h1 className="mt-4 text-foreground">
-              Two AI platforms, one vision
+              AI for medical imaging
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              BioAnalytiX builds trustworthy AI for healthcare and education.
-              Explore each product below to see how we help professionals and
-              learners make faster, smarter, more confident decisions.
+              BioAnalytiX builds trustworthy AI for healthcare.
             </p>
           </ScrollReveal>
         </div>
@@ -128,7 +104,7 @@ export default function ProductsPage() {
             BioAnalytiX products
           </h2>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="mx-auto max-w-3xl">
             {PRODUCTS.map((product, index) => {
               const Icon = product.icon;
               return (

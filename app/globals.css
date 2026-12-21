@@ -111,25 +111,6 @@
 }
 
 /*
- * Kipo AI page theme override.
- *
- * The `/kipo` route adopts the Kipo brand palette: a soft teal `#84b4b4`
- * primary with a slightly darker hover, near-white text on primary, and the
- * `#F6F3F8` lavender surface. Scoping the token overrides to a class keeps the
- * rest of the site on the BioAnalytiX mint brand while every `--primary` /
- * `--brand-*` based utility on this page resolves to the Kipo palette.
- */
-.kipo-theme {
-  --primary: 180 24% 61%; /* #84b4b4 */
-  --primary-hover: 180 24% 51%; /* darker #84b4b4 for hover/active */
-  --primary-foreground: 300 20% 99%; /* #FDFAFD */
-  --brand-soft: 276 27% 96%; /* #F6F3F8 lavender mist */
-  --brand-ink: 180 30% 32%; /* deep teal (same hue) for accent text/icons */
-  --ring: 180 24% 61%;
-  --accent: 180 24% 61%;
-}
-
-/*
  * Orasis AI page theme override.
  *
  * The Orasis AI product route (`/product`) adopts the clinical radiology look

@@ -57,11 +57,6 @@ export const productNav: NavItem[] = [
     href: "/product",
     description: "AI-assisted brain CT & medical imaging for radiologists.",
   },
-  {
-    label: "Kipo",
-    href: "/kipo",
-    description: "AI study companion for university students.",
-  },
 ];
 
 /**
@@ -79,8 +74,8 @@ export const mainNav: NavItem[] = [
 
 /** The single primary CTA in the navbar / mobile drawer. */
 export const mainNavCta: NavCta = {
-  label: "Request beta access",
-  href: "/beta",
+  label: "Contact Us",
+  href: "/#contact",
 };
 
 /** Footer link groups (legal links are surfaced separately, see `legalNav`). */
@@ -89,7 +84,6 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
     heading: "Platform",
     items: [
       { label: "Orasis AI", href: "/product" },
-      { label: "Kipo", href: "/kipo" },
     ],
   },
   {
@@ -183,8 +177,6 @@ export type RouteKey =
   | "about"
   | "products"
   | "product"
-  | "kipo"
-  | "beta"
   | "dataPartner"
   | "press"
   | "careers"
@@ -219,7 +211,7 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
   products: {
     title: "Our Products",
     description:
-      "Explore the BioAnalytiX product suite: Orasis AI for AI-assisted brain CT analysis, and Kipo, the study companion for university students.",
+      "Explore Orasis AI, the BioAnalytiX platform for AI-assisted brain CT analysis, triage, and structured reporting.",
     path: "/products",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
@@ -230,24 +222,6 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
     description:
       "Discover Orasis AI, the BioAnalytiX platform for fast, accurate AI-assisted analysis of brain CT scans and medical imaging.",
     path: "/product",
-    ogImage: DEFAULT_OG_IMAGE,
-    ogType: "website",
-    twitterCard: "summary_large_image",
-  },
-  kipo: {
-    title: "Kipo — AI Study Companion",
-    description:
-      "Kipo is the BioAnalytiX study companion for university students: personalized study plans, grounded explanations, quizzes, and flashcards.",
-    path: "/kipo",
-    ogImage: DEFAULT_OG_IMAGE,
-    ogType: "website",
-    twitterCard: "summary_large_image",
-  },
-  beta: {
-    title: "Kipo Beta Access",
-    description:
-      "Request beta access to Kipo, the BioAnalytiX AI study companion for university students. Be first to try personalized, course-grounded learning.",
-    path: "/beta",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
@@ -273,7 +247,7 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
   careers: {
     title: "Careers",
     description:
-      "Join BioAnalytiX and help build the future of AI for healthcare and education. Explore our team and talent pool.",
+      "Join BioAnalytiX and help build the future of AI for healthcare. Explore our team and talent pool.",
     path: "/careers",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
@@ -291,7 +265,7 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
   terms: {
     title: "Terms & Conditions",
     description:
-      "Review the BioAnalytiX terms and conditions governing your use of our website and our AI products for healthcare and education.",
+      "Review the BioAnalytiX terms and conditions governing your use of our website and our AI products for healthcare.",
     path: "/terms-conditions",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",
@@ -394,7 +368,7 @@ export const pressArticles: PressArticle[] = [
       "",
       "## About BioAnalytiX",
       "",
-      "Founded in March 2024 and headquartered in Thessaloniki, Greece, BioAnalytiX builds AI products for healthcare and education. Our flagship product, **Orasis AI**, is an AI-assisted platform that helps radiologists analyze brain CT scans faster and with greater accuracy, reducing time-to-diagnosis for critical conditions. Our second product, **Kipo**, is an AI study companion for university students grounded in their official course material.",
+      "Founded in March 2024 and headquartered in Thessaloniki, Greece, BioAnalytiX builds AI products for healthcare. Our flagship product, **Orasis AI**, is an AI-assisted platform that helps radiologists analyze brain CT scans faster and with greater accuracy, reducing time-to-diagnosis for critical conditions.",
       "",
       "BioAnalytiX has previously been recognized in the Forbes Greece \u201830 Under 30\u2019 list, won first place at Ennovation 2024 and YERAME 2024, and placed second at InnoHealth 2024. The company holds strategic partnerships with the General Hospital of Larissa and ACTA Lab.",
       "",

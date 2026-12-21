@@ -35,7 +35,7 @@ const FROM_NAME = "BioAnalytiX";
  *
  *   - contact        → info@bioanalytix.info
  *   - careers        → careers@bioanalytix.info
- *   - beta (Kipo)  → beta@bioanalytix.info
+ *   - beta  → beta@bioanalytix.info
  *   - collaboration  → partnerships@bioanalytix.info
  */
 const FORM_MAILBOX: Record<"contact" | SubmissionSource, string> = {
@@ -321,16 +321,10 @@ export async function sendContactEmail(
               <p style="margin:0 0 16px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#5a687c;">While you wait, explore our work</p>
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:32px;">
                 <tr>
-                  <td width="50%" style="padding-right:8px;vertical-align:top;">
+                  <td width="100%" style="vertical-align:top;">
                     <a href="https://www.bioanalytix.info/product" style="display:block;text-decoration:none;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;transition:border-color 0.2s;">
                       <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:#0f172a;">Orasis AI</p>
                       <p style="margin:0;font-size:12px;color:#5a687c;line-height:1.4;">AI-powered brain CT analysis for radiologists</p>
-                    </a>
-                  </td>
-                  <td width="50%" style="padding-left:8px;vertical-align:top;">
-                    <a href="https://www.bioanalytix.info/kipo" style="display:block;text-decoration:none;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;">
-                      <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:#0f172a;">Kipo</p>
-                      <p style="margin:0;font-size:12px;color:#5a687c;line-height:1.4;">AI study companion for university students</p>
                     </a>
                   </td>
                 </tr>
@@ -408,15 +402,15 @@ const SOURCE_COPY: Record<
   beta: {
     subject: "We received your beta access request — BioAnalytiX",
     heroTitle: "Beta request received.",
-    heroSub: "Thanks for your interest in Kipo. We'll review your request and be in touch soon.",
+    heroSub: "Thanks for your interest in BioAnalytiX. We'll review your request and be in touch soon.",
     checkTitle: "You're on the list",
     checkBody:
       "Our team will review your application and reach out when we're ready to onboard new beta users. We'll keep you posted on our progress.",
     nextStepTitle: "What happens next?",
     nextStepBody:
       "We're reviewing all beta requests personally. Once accepted, you'll receive access instructions and onboarding details by email.",
-    ctaLabel: "Learn more about Kipo →",
-    ctaHref: "https://www.bioanalytix.info/kipo",
+    ctaLabel: "Explore BioAnalytiX →",
+    ctaHref: "https://www.bioanalytix.info/",
   },
   careers: {
     subject: "We received your application — BioAnalytiX",

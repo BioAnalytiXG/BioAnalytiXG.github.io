@@ -7,10 +7,8 @@ import {
   Award,
   Brain,
   Building2,
-  CheckCircle2,
   Compass,
   FlaskConical,
-  GraduationCap,
   Handshake,
   HeartHandshake,
   Newspaper,
@@ -31,7 +29,7 @@ import { routeMetadata, absoluteUrl, siteConfig } from "@/lib/site-config";
  *
  * Rebuilt to follow the marketing reference layout: a split intro hero with a
  * vector "AI" scene, an "Our mission" band with supporting principles, the
- * "Two AI platforms. One vision." product pair, an "Our numbers" impact strip,
+ * "AI for medical imaging" product section, an "Our numbers" impact strip,
  * a horizontal "Built on research. Driven by people." story timeline, an
  * elevated team gallery (the legacy photos + descriptions, made far more
  * polished), and a closing conversion band. All styling is token-only — no
@@ -104,7 +102,6 @@ interface Stat {
 const stats: Stat[] = [
   { icon: Award, value: "5+", label: "Awards & honors, incl. Forbes 30 Under 30" },
   { icon: Building2, value: "3", label: "Clinical & academic partners" },
-  { icon: GraduationCap, value: "1", label: "University pilot underway" },
   { icon: ShieldCheck, value: "99%+", label: "Focus on data privacy & security" },
 ];
 
@@ -121,7 +118,7 @@ const milestones: Milestone[] = [
     icon: Sparkles,
     year: "2024",
     title: "Founded with a vision",
-    description: "BioAnalytiX is born to bring trustworthy AI to healthcare and education.",
+    description: "BioAnalytiX is born to bring trustworthy AI to healthcare.",
   },
   {
     icon: Award,
@@ -145,7 +142,7 @@ const milestones: Milestone[] = [
     icon: Rocket,
     year: "Next",
     title: "Scaling impact",
-    description: "Expanding pilots and bringing Orasis AI and Kipo to more people.",
+    description: "Expanding pilots and bringing Orasis AI to more people.",
   },
 ];
 
@@ -256,7 +253,7 @@ function AboutHero() {
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
               BioAnalytiX is a research-driven AI company building trustworthy
-              solutions for healthcare and education. Our mission is to turn
+              solutions for healthcare. Our mission is to turn
               complex medical data into clear insights that improve outcomes and
               empower the people behind every diagnosis.
             </p>
@@ -414,7 +411,7 @@ function MissionBand() {
                   continuously, and earns trust.
                 </h2>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                  We build AI that makes healthcare and education more
+                  We build AI that makes healthcare more
                   efficient, accurate, and accessible — giving professionals
                   the tools to make faster, more confident decisions and
                   improving outcomes for the people who matter most.
@@ -453,7 +450,7 @@ function MissionBand() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Products band — "Two AI platforms. One vision."                            */
+/* Products band — "AI for medical imaging"                            */
 /* -------------------------------------------------------------------------- */
 
 function ProductsBand() {
@@ -462,17 +459,15 @@ function ProductsBand() {
       <div className="container">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
-            Our products
+            Our product
           </p>
-          <h2 className="mt-3 text-foreground">Two AI platforms. One vision.</h2>
+          <h2 className="mt-3 text-foreground">AI for medical imaging</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Our products tackle real-world challenges across healthcare and
-            education — built to deliver measurable impact wherever they're
-            deployed.
+            Orasis AI helps radiologists prioritize and review brain CT scans.
           </p>
         </ScrollReveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="mx-auto mt-12 max-w-3xl">
           {/* Orasis AI — Healthcare */}
           <ScrollReveal className="h-full min-w-0">
             <article className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-8">
@@ -509,43 +504,6 @@ function ProductsBand() {
               </div>
             </article>
           </ScrollReveal>
-
-          {/* Kipo — Education */}
-          <ScrollReveal delay={100} className="h-full min-w-0">
-            <article className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-8">
-              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <GraduationCap aria-hidden="true" className="size-6" strokeWidth={1.75} />
-              </span>
-
-              <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-[1fr_auto]">
-                <div className="min-w-0">
-                  <div className="flex flex-col items-start gap-3">
-                    <img
-                      src="/images/complete_logo_V2.png"
-                      alt="Kipo"
-                      className="h-auto w-full max-w-[11rem]"
-                    />
-                    <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-ink">
-                      Education
-                    </span>
-                  </div>
-                  <p className="mt-3 text-base leading-relaxed text-muted">
-                    AI study companion for university students. Personalized
-                    learning, grounded in official course material.
-                  </p>
-                  <Link
-                    href="/kipo"
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
-                  >
-                    Learn more
-                    <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
-                </div>
-
-                <KipoVisual />
-              </div>
-            </article>
-          </ScrollReveal>
         </div>
       </div>
     </section>
@@ -563,25 +521,6 @@ function OrasisVisual() {
       <div aria-hidden className="absolute inset-6 rounded-full bg-primary/15 blur-xl" />
       <Brain aria-hidden="true" className="relative size-20 text-slate-300" strokeWidth={1} />
       <span className="absolute size-2.5 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.25)]" />
-    </div>
-  );
-}
-
-/** Document/notes illustration with a check mark (Kipo). */
-function KipoVisual() {
-  return (
-    <div className="relative hidden h-32 w-32 shrink-0 items-center justify-center sm:flex">
-      <div className="w-full rounded-lg border border-border bg-surface p-4 shadow-sm">
-        <div className="space-y-2.5">
-          <div className="h-2 w-2/3 rounded-full bg-border" />
-          <div className="h-2 w-full rounded-full bg-border" />
-          <div className="h-2 w-full rounded-full bg-border" />
-          <div className="h-2 w-1/2 rounded-full bg-primary/40" />
-        </div>
-        <div className="mt-4 flex justify-end">
-          <CheckCircle2 aria-hidden="true" className="size-5 text-primary" />
-        </div>
-      </div>
     </div>
   );
 }
@@ -607,7 +546,7 @@ function NumbersBand() {
           </ScrollReveal>
 
           <ScrollReveal delay={120}>
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3">
               {stats.map((stat) => {
                 const Icon = stat.icon;
                 return (

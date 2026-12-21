@@ -39,7 +39,7 @@ export default function PressReleasesPage() {
       eyebrow="Press releases"
       titleLead="All press"
       titleAccent="releases."
-      subtitle="Announcements, partnerships, awards, and milestones from our work bringing AI into healthcare and education."
+      subtitle="Announcements, partnerships, awards, and milestones from our work bringing AI into healthcare."
       items={getReleaseItems()}
       emptyLabel="No releases match your filters."
     />

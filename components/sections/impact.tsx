@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   Building2,
-  Boxes,
   ShieldCheck,
   Rocket,
   type LucideIcon,
@@ -13,7 +12,7 @@ import MarqueeAwards from "@/components/marquee-awards";
 /**
  * "Our impact" section.
  *
- * A two-part band on the `--surface` canvas: a left intro paired with three
+ * A two-part band on the `--surface` canvas: a left intro paired with two
  * headline stats, then a full-width "partner with us" CTA card. Matches the
  * reference design's measurable-impact layout.
  *
@@ -33,11 +32,6 @@ const stats: Stat[] = [
     value: "3",
     label: "Clinical & academic partners collaborating with us",
     Icon: Building2,
-  },
-  {
-    value: "1",
-    label: "University pilot in progress",
-    Icon: Boxes,
   },
   {
     value: "99%+",
@@ -69,7 +63,7 @@ export function Impact() {
 
           {/* Stats */}
           <ScrollReveal delay={120} className="min-w-0">
-            <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+            <dl className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               {stats.map((stat) => (
                 <div key={stat.value}>
                   <stat.Icon

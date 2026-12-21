@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy Policy"
-        subhead="Learn how we collect, use, and protect your data as we build our AI products for healthcare and education — Orasis AI and Kipo."
+        subhead="Learn how we collect, use, and protect your data as we build Orasis AI."
       >
         <p className="text-sm font-medium text-muted">
           Last updated: June 11, 2025
@@ -135,12 +135,9 @@ export default function PrivacyPolicyPage() {
               <LegalSection id="overview" title="Overview">
                 <Paragraph>
                   BioAnalytiX (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or
-                  &ldquo;us&rdquo;) builds AI products for healthcare and
-                  education: <Term>Orasis AI</Term>, an AI assistant that helps
+                  &ldquo;us&rdquo;) builds <Term>Orasis AI</Term>, an AI assistant that helps
                   radiologists analyze brain CT scans faster and more
-                  accurately, and <Term>Kipo</Term>, an AI study companion
-                  for university students grounded in their official course
-                  material. While several of our products are still in
+                  accurately. While Orasis AI is still in
                   development and piloting, we are committed to the highest
                   standards of data protection and privacy from the outset.
                 </Paragraph>
@@ -158,11 +155,7 @@ export default function PrivacyPolicyPage() {
                     for healthcare data via Orasis AI &mdash; planned
                   </li>
                   <li>
-                    Education data-protection standards, for student data via
-                    Kipo &mdash; under review
-                  </li>
-                  <li>
-                    Other applicable healthcare, education, and privacy
+                    Other applicable healthcare and privacy
                     regulations &mdash; under review
                   </li>
                 </List>
@@ -170,8 +163,7 @@ export default function PrivacyPolicyPage() {
                   <p>
                     Our products are in development and limited release: Orasis
                     AI is in closed beta using only anonymized or synthetic
-                    medical images, and Kipo is running a university pilot
-                    (starting with Anatomy). Participation is voluntary and
+                    medical images. Participation is voluntary and
                     consent-based. We do not process real patient data, and we
                     are not yet a commercial service.
                   </p>
@@ -194,11 +186,6 @@ export default function PrivacyPolicyPage() {
                   <li>
                     <Term>Orasis AI test data:</Term> sample medical images
                     (anonymized or synthetic only)
-                  </li>
-                  <li>
-                    <Term>Kipo pilot data:</Term> study activity and
-                    progress (e.g. quizzes taken, topics practiced) tied to your
-                    official course material
                   </li>
                   <li>
                     <Term>Feedback:</Term> bug reports, feature suggestions, and
@@ -240,10 +227,6 @@ export default function PrivacyPolicyPage() {
                   <li>
                     <Term>Diagnostic data:</Term> AI-generated analysis and
                     reports
-                  </li>
-                  <li>
-                    <Term>Student accounts (Kipo):</Term> institutional
-                    email, course enrollment, and learning progress
                   </li>
                 </List>
 
@@ -289,10 +272,6 @@ export default function PrivacyPolicyPage() {
                   <li>
                     Process medical images and generate diagnostic reports
                     (Orasis AI)
-                  </li>
-                  <li>
-                    Personalize study plans, explanations, and practice for
-                    learners (Kipo)
                   </li>
                   <li>
                     Improve AI accuracy through anonymized, aggregated data
@@ -418,11 +397,6 @@ export default function PrivacyPolicyPage() {
                   <li>
                     <Term>Orasis AI:</Term> we use only anonymized or synthetic
                     medical images &mdash; never real patient data
-                  </li>
-                  <li>
-                    <Term>Kipo:</Term> the pilot is grounded in official
-                    course material, and we process only the study data needed
-                    to personalize learning
                   </li>
                   <li>
                     <Term>Confidentiality:</Term> unreleased features are

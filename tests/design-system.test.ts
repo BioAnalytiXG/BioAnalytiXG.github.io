@@ -192,7 +192,7 @@ describe("Property 8: Design-system consistency — no ad-hoc color literals (Re
   //
   //  • Decorative vector art / SVG scenes (gradients, stop colors, sparkles).
   //  • Faithful product mockups that must reproduce an EXTERNAL product's exact
-  //    palette (the Kipo app teal, the Orasis radiology viewer), so the
+  //    palette (the Orasis radiology viewer), so the
   //    on-page preview matches the real product.
   //  • Generic third-party / shadcn primitives that accept arbitrary color
   //    props (charts, particles, animated beam) and default to literals.
@@ -202,12 +202,10 @@ describe("Property 8: Design-system consistency — no ad-hoc color literals (Re
   const EXEMPT_FILES = new Set<string>([
     // Decorative SVG illustrations / backgrounds
     "background-pattern.tsx",
-    "kipo-avatar.tsx",
     "hero-illustration.tsx",
     "press-hero-illustration.tsx",
     "press/coverage-hero-illustration.tsx",
     // Faithful product mockups (reproduce external product palettes)
-    "kipo-dashboard-preview.tsx",
     "orasis-capability-demos.tsx",
     "orasis-dashboard-preview.tsx",
     "orasis-process-flow.tsx",

@@ -76,19 +76,19 @@ const VALUES: ValueCard[] = [
     icon: Rocket,
     title: "Cutting-edge technology",
     description:
-      "Work with the latest AI/ML technologies and contribute to groundbreaking innovations across healthcare and education.",
+      "Work with the latest AI/ML technologies and contribute to groundbreaking innovations across healthcare.",
   },
   {
     icon: HeartPulse,
     title: "Meaningful impact",
     description:
-      "Your work directly improves outcomes for patients, clinicians, and learners around the world.",
+      "Your work directly improves outcomes for patients and clinicians around the world.",
   },
   {
     icon: Users,
     title: "Diverse team",
     description:
-      "Collaborate with talented professionals from medical, education, technology, and research backgrounds.",
+      "Collaborate with talented professionals from medical, technology, and research backgrounds.",
   },
   {
     icon: GraduationCap,
@@ -144,8 +144,7 @@ export default function CareersPage() {
               Shape the future of AI
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              We&apos;re a mission-driven team transforming healthcare and
-              education with AI. Join our talent pool to be the first to hear
+              We&apos;re a mission-driven team transforming healthcare with AI. Join our talent pool to be the first to hear
               when we start hiring.
             </p>
           </ScrollReveal>
@@ -170,7 +169,7 @@ export default function CareersPage() {
             </h2>
             <p className="mt-4 text-lg text-muted">
               Join a team that pairs deep domain expertise with engineering
-              rigor to bring trustworthy AI to healthcare and education.
+              rigor to bring trustworthy AI to healthcare.
             </p>
           </ScrollReveal>
 
@@ -284,8 +283,7 @@ export default function CareersPage() {
                 Be part of something revolutionary
               </h2>
               <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-                Your expertise could help bring AI-powered tools to clinicians,
-                students, and learners everywhere. Have a question before
+                Your expertise could help bring AI-powered tools to clinicians everywhere. Have a question before
                 applying? We&apos;d love to hear from you.
               </p>
 

@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 /** Mission highlights paired with the narrative copy. */
 const missionPoints = [
   "AI that augments human expertise — never replaces it.",
-  "Faster, more accurate decisions across healthcare and education.",
+  "Faster, more accurate decisions across healthcare.",
   "Built for real-world workflows and teams of every size.",
 ] as const;
 
@@ -39,7 +39,7 @@ export function AboutSection() {
               Our mission
             </p>
             <h2 className="mt-4 text-foreground">
-              Building AI that makes healthcare and education smarter
+              Building AI that makes healthcare smarter
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
               BioAnalytiX builds AI that gives professionals the clarity to act

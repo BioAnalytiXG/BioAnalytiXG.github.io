@@ -66,8 +66,6 @@ const pageMetadataByKey: Partial<Record<RouteKey, Metadata>> = {
   about: (await import("@/app/about/page")).metadata,
   products: (await import("@/app/products/page")).metadata,
   product: (await import("@/app/product/page")).metadata,
-  kipo: (await import("@/app/kipo/page")).metadata,
-  beta: (await import("@/app/beta/page")).metadata,
   dataPartner: (await import("@/app/data-partner/page")).metadata,
   press: (await import("@/app/press/page")).metadata,
   careers: (await import("@/app/careers/page")).metadata,
@@ -110,8 +108,11 @@ function isRootedAbsoluteUrl(value: unknown): boolean {
 }
 
 describe("Property 6: SEO completeness — title & description (Req 8.1)", () => {
-  it("covers all routes from Requirement 1", () => {
-    expect(ALL_ROUTE_KEYS).toHaveLength(12);
+  it("covers every current page and excludes retired product routes", () => {
+    expect(ALL_ROUTE_KEYS).toHaveLength(10);
+    for (const { path } of Object.values(routeMetadata)) {
+      expect(["/kipo", "/beta"]).not.toContain(path);
+    }
   });
 
   // Source-of-truth check: every route (including the noindex 404) has a valid

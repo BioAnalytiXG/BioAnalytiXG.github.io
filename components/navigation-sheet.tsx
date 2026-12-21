@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { ArrowUpRight } from "lucide-react";
 
@@ -21,18 +20,9 @@ import { mainNav, mainNavCta, siteConfig } from "@/lib/site-config";
  * Drops down from just below the floating pill navbar (no duplicated logo or
  * close button — the pill stays visible above it) as a panel that visually
  * extends the pill: same insets, rounded corners, translucent blurred surface,
- * border, and shadow. It lists the primary nav links (with Products sub-items
- * nested), a divider, and full-width pill CTAs that echo the navbar buttons — a
- * primary "Contact Us" plus, on the Kipo route only, the "Request beta
- * access" CTA. The trigger is an animated hamburger that morphs into an X while
- * open and toggles the panel closed. Every link is wrapped in `SheetClose` so a
- * tap navigates and dismisses the panel in one gesture.
+ * border, and shadow. It lists the primary nav links and a contact button.
  */
 export const NavigationSheet = () => {
-  const pathname = usePathname();
-  // The beta program is exclusive to Kipo (matches the desktop navbar).
-  const showBetaCta = pathname?.startsWith("/kipo") ?? false;
-
   return (
     <Sheet>
       <VisuallyHidden>
@@ -105,20 +95,12 @@ export const NavigationSheet = () => {
 
         {/* Divider + pill CTAs */}
         <div className="space-y-3 border-t border-border px-5 py-6 sm:px-6">
-          {showBetaCta ? (
-            <SheetClose asChild>
-              <PillCta href={mainNavCta.href} variant="primary">
-                {mainNavCta.label}
-              </PillCta>
-            </SheetClose>
-          ) : null}
-
           <SheetClose asChild>
             <PillCta
-              href="/#contact"
-              variant={showBetaCta ? "secondary" : "primary"}
+              href={mainNavCta.href}
+              variant="primary"
             >
-              Contact Us
+              {mainNavCta.label}
             </PillCta>
           </SheetClose>
 

@@ -10,7 +10,7 @@ import MarqueePartners from "@/components/marquee-partners";
  * Home hero (split layout).
  *
  * Left column carries the brand positioning copy — an eyebrow, a bold display
- * headline with a teal "see deeper." accent, supporting lead, two CTAs, and a
+ * headline with a teal "sees deeper." accent, supporting lead, two CTAs, and a
  * low-key "trusted by" partner strip. The right column renders {@link HeroVisual},
  * a lightweight CSS/SVG mock of the Orasis AI workspace with a floating
  * "clinically validated" card, so the section needs no bitmap asset.
@@ -33,25 +33,24 @@ export default function Hero() {
           {/* Copy column */}
           <ScrollReveal className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
-              AI for healthcare &amp; education
+              AI for healthcare
             </p>
 
             <h1 className="mt-5 max-w-xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl">
-              Intelligent AI products that{" "}
-              <span className="text-primary">see deeper.</span>
+              Medical imaging AI that{" "}
+              <span className="text-primary">sees deeper.</span>
             </h1>
 
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              BioAnalytiX builds advanced AI solutions that empower professionals
-              and learners to make faster, smarter, and more confident decisions.
+              Orasis AI helps radiologists prioritize brain CT scans, review findings, and prepare structured reports.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
-                href="/products"
+                href="/product"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Our Products
+                Explore Orasis AI
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link

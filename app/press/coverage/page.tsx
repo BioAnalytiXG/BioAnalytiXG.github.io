@@ -14,14 +14,14 @@ import { absoluteUrl, siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Press Coverage",
   description:
-    "Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare and education — filterable by category, type, and date.",
+    "Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare — filterable by category, type, and date.",
   alternates: { canonical: absoluteUrl("/press/coverage") },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     title: "Press Coverage",
     description:
-      "Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare and education.",
+      "Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare.",
     url: absoluteUrl("/press/coverage"),
   },
   twitter: {
@@ -39,7 +39,7 @@ export default function PressCoveragePage() {
       eyebrow="Press coverage"
       titleLead="All press"
       titleAccent="coverage."
-      subtitle="Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare and education."
+      subtitle="Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare."
       items={getCoverageItems()}
       emptyLabel="No coverage matches your filters."
     />
