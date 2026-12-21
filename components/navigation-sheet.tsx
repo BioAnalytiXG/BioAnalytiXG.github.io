@@ -148,7 +148,7 @@ const PillCta = ({
       className={cn(
         "group flex items-center gap-3 rounded-full py-3 pl-6 pr-2.5 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         isPrimary
-          ? "bg-primary text-primary-foreground hover:bg-primary-hover"
+          ? "btn-filled"
           : "bg-brand-soft text-brand-ink hover:bg-brand-soft/80",
       )}
       {...props}

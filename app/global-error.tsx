@@ -52,7 +52,7 @@ export default function GlobalError({
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-8 text-sm font-semibold text-primary-foreground shadow transition-colors hover:bg-primary-hover"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-md btn-filled px-8 text-sm font-semibold shadow transition-colors"
               >
                 Try again
               </button>

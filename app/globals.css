@@ -23,24 +23,24 @@
 
 :root {
   /* Base / surfaces */
-  --background: 0 0% 94%; /* #F0F0F0 page canvas */
-  --surface: 210 20% 98%; /* #F8FAFC subtle section / card alt background */
-  --foreground: 222 47% 11%; /* #0F172A near-black slate for primary text */
+  --background: 144 21.74% 95.49%; /* #F1F6F3 soft sage */
+  --surface: 146.67 23.08% 92.35%; /* #E7F0EB alternate sections */
+  --foreground: 222.22 47.37% 11.18%; /* #0F172A slate */
   --muted: 215 16% 42%; /* #5A687C secondary/supporting text — darkened from slate-500 to clear WCAG AA 4.5:1 contrast on light surfaces */
   --border: 214 32% 91%; /* #E2E8F0 hairline borders / dividers */
   --input: 214 32% 91%;
   --ring: 162 58% 30%; /* focus ring = deep brand green (#1F7A5A-ish) — ~5.3:1 on white so focus indicators clear WCAG 3:1 non-text contrast */
 
-  /* Deep teal for readable links and controls. Keep the mint accent for highlights. */
+  /* Deep teal for text, icons and focus indicators on light surfaces. */
   --primary: 162 58% 28%;
-  --primary-foreground: 0 0% 100%;
+  --primary-foreground: 120 25% 98.43%;
   --primary-hover: 162 58% 23%;
 
   /* Brand support tokens */
   --brand-soft: 157.24 64.44% 91.18%; /* #DAF7EC (exact) pale mint tint */
   --brand-ink: 162 58% 27%; /* deep green for accent text/icons on light bg */
 
-  /* Supporting accent — mint green for highlights, data viz, secondary CTAs */
+  /* Mint button fill with dark green text. */
   --accent: 160.74 44.75% 64.51%; /* #7CCDB3 */
   --accent-foreground: 165 60% 13%;
 
@@ -52,15 +52,15 @@
   --radius: 0.75rem;
 
   /* shadcn surface + text pairs (derived from brand tokens above) */
-  --card: 0 0% 100%; /* = --background */
-  --card-foreground: 222 47% 11%; /* = --foreground */
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --card: 120 25% 98.43%; /* #FAFCFA */
+  --card-foreground: 222.22 47.37% 11.18%;
+  --popover: 120 25% 98.43%;
+  --popover-foreground: 222.22 47.37% 11.18%;
   --muted-foreground: 215 16% 42%; /* = --muted (secondary text, AA-contrast) */
 
   /* primary / secondary / accent (secondary = neutral surface chip) */
-  --secondary: 210 20% 98%; /* = --surface, used by secondary buttons/badges */
-  --secondary-foreground: 222 47% 11%;
+  --secondary: 146.67 23.08% 92.35%; /* = --surface, used by secondary buttons/badges */
+  --secondary-foreground: 222.22 47.37% 11.18%;
 
   /* destructive maps to the --error semantic token */
   --destructive: 0 84% 60%; /* = --error */
@@ -127,9 +127,19 @@
   --primary-hover: 200 56% 20%; /* lighter navy-teal for hover/active */
   --primary-foreground: 0 0% 100%; /* white text on the dark CTA */
   --brand-soft: 190 42% 94%; /* #E8F4F6 pale clinical teal tint */
-  --brand-ink: 190 54% 34%; /* #277E92 medical teal for accent text/icons */
+  --brand-ink: 190 54% 33.5%; /* Maintain text contrast on the sage section background. */
   --ring: 190 54% 40%;
   --accent: 190 54% 42%;
+}
+
+@layer components {
+  .btn-filled {
+    @apply bg-accent text-accent-foreground hover:bg-accent/80;
+  }
+
+  .orasis-theme .btn-filled {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover;
+  }
 }
 
 /*

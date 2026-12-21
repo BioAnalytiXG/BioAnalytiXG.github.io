@@ -141,6 +141,9 @@ describe("Property 8: Design-system consistency — AA contrast (Req 12.5, 12.6)
     { label: "foreground on background", fg: "--foreground", bg: "--background" },
     { label: "muted text on background", fg: "--muted", bg: "--background" },
     { label: "foreground on surface", fg: "--foreground", bg: "--surface" },
+    { label: "muted text on surface", fg: "--muted", bg: "--surface" },
+    { label: "green links on surface", fg: "--primary", bg: "--surface" },
+    { label: "brand text on surface", fg: "--brand-ink", bg: "--surface" },
     { label: "primary-foreground on primary", fg: "--primary-foreground", bg: "--primary" },
     { label: "card-foreground on card", fg: "--card-foreground", bg: "--card" },
     {

@@ -199,7 +199,7 @@ function AboutHero() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="#story"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 rounded-lg btn-filled px-6 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Our story
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -636,7 +636,7 @@ function TeamCard({ member }: { member: TeamMember }) {
             href={member.linkedin}
             target="_blank"
             rel="noreferrer noopener"
-            className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-brand-ink shadow-sm backdrop-blur transition-all hover:bg-white hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-full bg-card/90 text-brand-ink shadow-sm backdrop-blur transition-all hover:bg-card hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <LinkedInGlyph className="size-4" />
             <span className="sr-only">{member.name} on LinkedIn</span>
@@ -730,7 +730,7 @@ function ClosingCta() {
 
             <Link
               href="/data-partner"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:w-auto"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg btn-filled px-6 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:w-auto"
             >
               Partner with us
               <ArrowUpRight aria-hidden="true" className="size-4" />

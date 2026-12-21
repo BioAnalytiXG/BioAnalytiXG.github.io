@@ -112,7 +112,7 @@ function PressHero() {
             <div className="mt-9">
               <Link
                 href="/#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 rounded-lg btn-filled px-6 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Contact press team
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -157,7 +157,7 @@ function LatestReleases() {
                           href={`/press/releases/${article.slug}`}
                           className="group flex items-center gap-4 border-b border-border py-4 transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                         >
-                          <span className="inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white text-primary">
+                          <span className="inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card text-primary">
                             {img ? (
                               <Image src={img} width={56} height={56} alt="" className="h-full w-full object-cover object-center" />
                             ) : (
