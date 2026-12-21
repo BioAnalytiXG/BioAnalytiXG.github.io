@@ -1,3 +1,5 @@
+import { readPreference } from "./cookie-preference";
+
 /**
  * Google Analytics (gtag) wrapper.
  *
@@ -15,6 +17,7 @@
 
 /** The Google Analytics measurement ID used across the site. */
 export const GA_MEASUREMENT_ID = "G-J5QG3LXERQ";
+export const GA_DISABLED = `ga-disable-${GA_MEASUREMENT_ID}` as const;
 
 /**
  * The `gtag` command function injected by the Google Analytics script.
@@ -24,6 +27,7 @@ type GtagFn = (...args: unknown[]) => void;
 
 declare global {
   interface Window {
+    [GA_DISABLED]?: boolean;
     gtag?: GtagFn;
     dataLayer?: unknown[];
   }
@@ -35,7 +39,12 @@ declare global {
  * unavailable, allowing callers to no-op safely.
  */
 function isGtagAvailable(): boolean {
-  return typeof window !== "undefined" && typeof window.gtag === "function";
+  return (
+    typeof window !== "undefined" &&
+    typeof window.gtag === "function" &&
+    !window[GA_DISABLED] &&
+    readPreference()?.choice === "granted"
+  );
 }
 
 /**
@@ -73,10 +82,14 @@ export function trackEvent(
     return;
   }
 
-  window.gtag!("event", name, params);
+  try {
+    window.gtag!("event", name, params);
+  } catch {
+    // Analytics failures must not interrupt a form confirmation.
+  }
 }
 
-export const CONSENT_KEY = "ba-cookie-consent";
+export const trackWithConsent = trackEvent;
 
 // Only send provider names from a fixed list. Never forward a prompt or URL.
 export function aiReferrer(referrer: string): string | undefined {
@@ -96,14 +109,5 @@ export function aiReferrer(referrer: string): string | undefined {
     )?.[1];
   } catch {
     return;
-  }
-}
-
-// GA may remain loaded after consent is withdrawn.
-export function trackWithConsent(name: string, params: Record<string, unknown>) {
-  try {
-    if (localStorage.getItem(CONSENT_KEY) === "granted") trackEvent(name, params);
-  } catch {
-    // Tracking must never interfere with a form confirmation.
   }
 }

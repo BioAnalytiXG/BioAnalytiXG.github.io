@@ -14,15 +14,16 @@ export function LegalSection({ id, title, children }: SectionProps) {
 export function LegalPage({
   title,
   subhead,
+  updated = "June 11, 2025",
   children,
-}: Content & { title: string; subhead: string }) {
+}: Content & { title: string; subhead: string; updated?: string }) {
   return (
     <>
       <section className="wash intro">
         <Dot>Legal</Dot>
         <h1>{title}.</h1>
         <p>{subhead}</p>
-        <small>Last updated June 11, 2025</small>
+        <small>Last updated {updated}</small>
       </section>
       <section className="reading pad law">
         <aside className="contents">

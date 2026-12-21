@@ -55,8 +55,8 @@ describe("Consent and attribution", () => {
     const getItem = vi
       .fn()
       .mockReturnValueOnce(null)
-      .mockReturnValueOnce("granted")
-      .mockReturnValueOnce("denied");
+      .mockReturnValueOnce(JSON.stringify({ choice: "granted", chosenAt: Date.now() }))
+      .mockReturnValueOnce(JSON.stringify({ choice: "denied", chosenAt: Date.now() }));
     vi.stubGlobal("localStorage", { getItem });
     for (let i = 0; i < 3; i++)
       trackWithConsent("generate_lead", { form_type: "contact" });

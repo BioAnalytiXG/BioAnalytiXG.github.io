@@ -16,6 +16,7 @@ const edited: Partial<Record<RouteKey, string>> = {
   product: "2026-12-21",
   dataPartner: "2026-12-21",
   press: "2026-12-21",
+  privacy: "2026-12-22",
 };
 
 /**

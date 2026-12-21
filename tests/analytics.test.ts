@@ -9,13 +9,18 @@
  * - When `window.gtag` is a callable function, page views and events are
  *   forwarded with the correct arguments (Requirements 9.2, 9.3).
  */
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { savePreference } from "@/lib/cookie-preference";
 import {
   GA_MEASUREMENT_ID,
   trackEvent,
   trackPageView,
 } from "@/lib/analytics";
+
+import { stubPreferenceStorage } from "./preference-storage";
+
+beforeEach(stubPreferenceStorage);
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -62,7 +67,18 @@ describe("analytics wrapper", () => {
     });
   });
 
+  it("blocks direct calls with missing or withdrawn permission", () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("gtag", gtag);
+    trackPageView("/");
+    savePreference("denied");
+    trackEvent("cta_click");
+    expect(gtag).not.toHaveBeenCalled();
+  });
+
   describe("when window.gtag is available (Requirements 9.2, 9.3)", () => {
+    beforeEach(() => savePreference("granted"));
+
     it("trackPageView forwards a config call with page_path", () => {
       const gtag = vi.fn();
       (window as { gtag?: unknown }).gtag = gtag;

@@ -1,90 +1,143 @@
 "use client";
 
-import * as React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
-
-import { Button } from "@/components/ui/button";
 import { useReportWebVitals } from "next/web-vitals";
+
 import {
   aiReferrer,
-  CONSENT_KEY,
+  GA_DISABLED,
   GA_MEASUREMENT_ID,
   trackWithConsent,
 } from "@/lib/analytics";
+import {
+  CONSENT_KEY,
+  readPreference,
+  savePreference,
+  type Consent,
+} from "@/lib/cookie-preference";
+import styles from "./cookie-consent.module.css";
 
-/** Custom event other UI (e.g. a footer link) dispatches to re-open the banner. */
 export const COOKIE_SETTINGS_EVENT = "ba:cookie-settings";
 
-type Consent = "granted" | "denied";
-
-/**
- * Cookie consent + Google Analytics gating (GDPR / ePrivacy).
- *
- * Google Analytics is NOT loaded — and no analytics cookies are set — until the
- * visitor explicitly accepts. The choice is stored in `localStorage` so it
- * persists across visits, and it can be changed at any time (the footer
- * "Cookie settings" control dispatches {@link COOKIE_SETTINGS_EVENT} to reopen
- * the banner). Declining keeps GA unloaded and clears any GA cookies.
- */
 export function CookieConsent() {
-  const [consent, setConsent] = React.useState<Consent | null>(null);
-  const [open, setOpen] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
+  const [allowed, setAllowed] = useState(false);
+  const [open, setOpen] = useState(false);
+  const banner = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const blocked = useRef(false);
 
-  React.useEffect(() => {
-    setMounted(true);
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem(CONSENT_KEY);
-    } catch {
-      /* storage unavailable — show the banner */
+  const sync = useCallback(() => {
+    const preference = readPreference();
+    const granted = preference?.choice === "granted";
+    // Removing <Script> alone leaves automatic page views and scroll events active.
+    window[GA_DISABLED] = !granted || blocked.current;
+    if (!granted) {
+      if (window.gtag && !blocked.current) {
+        // GA can flush batches queued before opt-out even with ga-disable set.
+        // Tighten this document's policy to keep those requests on the device.
+        const policy = document.createElement("meta");
+        policy.httpEquiv = "Content-Security-Policy";
+        policy.content = "connect-src 'self'; img-src 'self' data: blob:";
+        document.head.append(policy);
+        blocked.current = true;
+      }
+      clearGaCookies();
     }
-    if (stored === "granted" || stored === "denied") {
-      setConsent(stored);
-    } else {
-      setOpen(true);
-    }
+    setAllowed(granted && !blocked.current);
+    if (!preference || !opener.current) setOpen(!preference);
 
-    const reopen = () => setOpen(true);
-    window.addEventListener(COOKIE_SETTINGS_EVENT, reopen);
-    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen);
+    window.clearTimeout(timer.current);
+    if (preference) {
+      // A browser timeout cannot span six months. Recheck in bounded steps.
+      timer.current = window.setTimeout(
+        sync,
+        Math.min(preference.expiresAt - Date.now(), 2_147_483_647),
+      );
+    }
   }, []);
 
-  const choose = (value: Consent) => {
-    try {
-      localStorage.setItem(CONSENT_KEY, value);
-    } catch {
-      /* ignore */
-    }
-    setConsent(value);
-    setOpen(false);
-    if (value === "denied") clearGaCookies();
-    else window.gtag?.("consent", "update", { analytics_storage: "granted" });
-  };
+  useEffect(() => {
+    sync();
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CONSENT_KEY || event.key === null) {
+        opener.current = null;
+        sync();
+      }
+    };
+    const reopen = () => {
+      opener.current = document.activeElement as HTMLElement;
+      setOpen(true);
+      requestAnimationFrame(() =>
+        banner.current?.focus({ preventScroll: true }),
+      );
+    };
+    window.addEventListener(COOKIE_SETTINGS_EVENT, reopen);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearTimeout(timer.current);
+      window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [sync]);
 
-  // Avoid hydration mismatch: render nothing until mounted + storage is read.
-  if (!mounted) return null;
+  function choose(choice: Consent) {
+    savePreference(choice);
+    sync();
+    setOpen(false);
+    opener.current?.focus({ preventScroll: true });
+    opener.current = null;
+    // A CSP can only be relaxed in a fresh document. On an open form, defer
+    // reactivation to the next load rather than losing a visitor's work.
+    if (choice === "granted" && blocked.current && !document.forms.length) {
+      window.location.reload();
+    }
+  }
 
   return (
     <>
-      {consent === "granted" ? <GaScripts /> : null}
-      {open ? (
-        <ConsentBanner
-          onAccept={() => choose("granted")}
-          onDecline={() => choose("denied")}
-        />
-      ) : null}
+      {allowed && <Analytics />}
+      {open && (
+        <div
+          ref={banner}
+          role="dialog"
+          aria-label="Cookie consent"
+          aria-describedby="cookie-description"
+          tabIndex={-1}
+          className={styles.banner}
+        >
+          <div className={styles.label}>Cookie preferences</div>
+          <p id="cookie-description">
+            With your permission, we use Google Analytics cookies to see which
+            pages people visit and how the site performs.{" "}
+            <Link href="/privacy-policy#cookies">Privacy policy</Link>
+          </p>
+          <div className={styles.actions}>
+            <button type="button" onClick={() => choose("denied")}>
+              Decline
+            </button>
+            <button type="button" onClick={() => choose("granted")}>
+              Accept
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }
 
-/** Loads GA only when consent is granted, with IP anonymization and no ad signals. */
 const reportVitals: Parameters<typeof useReportWebVitals>[0] = ({
   name,
   value,
   rating,
 }) => {
+  if (document.getElementById("cookie-description")) return;
   if (name === "LCP" || name === "INP" || name === "CLS") {
     trackWithConsent("web_vital", {
       metric_name: name,
@@ -94,92 +147,66 @@ const reportVitals: Parameters<typeof useReportWebVitals>[0] = ({
   }
 };
 
-function GaScripts() {
-  useReportWebVitals(reportVitals);
+function startAnalytics() {
+  // Consent may have changed while the external script was downloading.
+  const preference = readPreference();
+  if (window[GA_DISABLED] || preference?.choice !== "granted") return;
+
+  window.dataLayer ??= [];
+  window.gtag ??= function () {
+    // Google expects an Arguments object in the data layer.
+    window.dataLayer!.push(arguments);
+  };
+  window.gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted",
+  });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_expires: Math.max(
+      1,
+      Math.floor((preference.expiresAt - Date.now()) / 1000),
+    ),
+    cookie_update: false,
+  });
   const provider = aiReferrer(document.referrer);
+  if (provider) trackWithConsent("ai_referral", { provider });
+}
+
+function Analytics() {
+  useReportWebVitals(reportVitals);
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga-gtag-config" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('consent', 'default', {
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            analytics_storage: 'granted'
-          });
-          gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });
-          ${provider ? `gtag('event', 'ai_referral', { provider: '${provider}' });` : ""}
-        `}
-      </Script>
-    </>
+    <Script
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+      strategy="afterInteractive"
+      onReady={startAnalytics}
+    />
   );
 }
 
-/** Remove GA cookies when consent is declined/withdrawn. */
 function clearGaCookies() {
-  if (typeof document === "undefined") return;
-  const expired = "Thu, 01 Jan 1970 00:00:00 GMT";
   const host = window.location.hostname;
-  const domains = [host, `.${host}`, `.${host.split(".").slice(-2).join(".")}`];
-  for (const raw of document.cookie.split(";")) {
-    const name = raw.split("=")[0]?.trim() ?? "";
-    if (name.startsWith("_ga") || name === "_gid" || name === "_gat") {
-      document.cookie = `${name}=; expires=${expired}; path=/`;
-      for (const d of domains) {
-        document.cookie = `${name}=; expires=${expired}; path=/; domain=${d}`;
-      }
+  const domains = [host, host.split(".").slice(-2).join(".")];
+  let cookies: string;
+  try {
+    cookies = document.cookie;
+  } catch {
+    // Browsers that block all storage can also deny cookie access.
+    return;
+  }
+  for (const raw of cookies.split(";")) {
+    const name = raw.split("=")[0].trim();
+    if (!/^(_ga(?:_\w+)?|_gid|_gat(?:_\w+)?)$/.test(name)) continue;
+    const removal = `${name}=; Max-Age=0; Path=/`;
+    document.cookie = removal;
+    for (const domain of domains) {
+      document.cookie = `${removal}; Domain=${domain}`;
     }
   }
-  if (typeof window.gtag === "function") {
-    window.gtag("consent", "update", { analytics_storage: "denied" });
-  }
-}
-
-function ConsentBanner({
-  onAccept,
-  onDecline,
-}: {
-  onAccept: () => void;
-  onDecline: () => void;
-}) {
-  return (
-    <div
-      role="dialog"
-      aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 z-[70] w-[calc(100%-2rem)] max-w-sm rounded-xl border border-border bg-card/95 p-5 text-foreground shadow-lg backdrop-blur-md"
-    >
-      <p className="text-sm leading-relaxed">
-        We use optional analytics cookies to understand how visitors use the
-        site.{" "}
-        <Link href="/privacy-policy" className="underline underline-offset-4">
-          Privacy policy
-        </Link>
-      </p>
-      <div className="mt-4 flex gap-3">
-        <Button
-          variant="outline"
-          className="flex-1 rounded-md border-foreground bg-transparent"
-          onClick={onDecline}
-        >
-          Decline
-        </Button>
-        <Button
-          className="flex-1 rounded-md bg-foreground text-background hover:bg-primary"
-          onClick={onAccept}
-        >
-          Accept
-        </Button>
-      </div>
-    </div>
-  );
 }
 
 export default CookieConsent;

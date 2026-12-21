@@ -124,8 +124,7 @@ export default function RootLayout({
 
         {/*
           Google Analytics is consent-gated: it loads only after the visitor
-          accepts analytics cookies via the banner (Requirement 9.1 preserved,
-          GDPR/ePrivacy compliant). See components/cookie-consent.tsx.
+          accepts analytics cookies via the banner. See components/cookie-consent.tsx.
         */}
         <CookieConsent />
       </body>

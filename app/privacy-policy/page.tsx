@@ -8,6 +8,7 @@ export default function PrivacyPolicyPage() {
       <Breadcrumbs trail={[["Privacy policy", "/privacy-policy"]]} />
       <LegalPage
         title="Privacy Policy"
+        updated="December 22, 2026"
         subhead="Learn how we collect, use, and protect your data as we build Orasis AI."
       >
         <Callout title="Development phase notice">
@@ -87,8 +88,8 @@ export default function PrivacyPolicyPage() {
               contacting us
             </li>
             <li>
-              <strong>Basic analytics:</strong> page views and browser type
-              (anonymized)
+              <strong>Basic analytics:</strong> page views and browser type,
+              only with your permission
             </li>
           </ul>
 
@@ -112,17 +113,49 @@ export default function PrivacyPolicyPage() {
               reports
             </li>
           </ul>
+        </LegalSection>
 
-          <h3>Cookies and tracking</h3>
+        <LegalSection id="cookies" title="Cookies and tracking">
           <p>
-            We use essential cookies that are necessary for the site to
-            function. We also use Google Analytics to understand how visitors
-            use the site &mdash; these analytics cookies are{" "}
-            <strong>only set after you give consent</strong> via our cookie
-            banner, and we enable IP anonymization. We do not use marketing or
-            advertising cookies. You can accept, decline, or change your choice
-            at any time using the &ldquo;Cookie settings&rdquo; link in the
-            footer.
+            BioAnalytiX controls how this website uses cookies. You can use
+            the site without analytics. We do not use advertising cookies.
+          </p>
+          <h3>Your choice</h3>
+          <p>
+            We save your choice and the date in your browser’s local storage
+            under <code>ba-cookie-consent</code>. This lets us remember either
+            answer for six months. When that period ends, or if you clear your
+            site data, we ask again before enabling analytics.
+          </p>
+          <h3>Optional Google Analytics cookies</h3>
+          <p>
+            If you accept, Google Analytics receives information about pages
+            visited, referral sources, browser and device type, site performance
+            and actions such as form submissions. We use this information to
+            understand how people find and use the website. Google Analytics
+            sets two cookies on our domain.
+          </p>
+          <ul>
+            <li>
+              <code>_ga</code> helps distinguish one browser from another.
+            </li>
+            <li>
+              <code>_ga_J5QG3LXERQ</code> keeps track of which visits and
+              actions belong to the same session.
+            </li>
+          </ul>
+          <p>
+            Both cookies expire within six months of your decision. Your
+            browser may remove them sooner. Visiting the site
+            again does not renew your permission.
+          </p>
+          <h3>Changing your choice</h3>
+          <p>
+            Open <strong>Cookie settings</strong> in the footer at any time.
+            Choose <strong>Decline</strong> to stop analytics and remove the
+            analytics cookies across open tabs in this browser. This does
+            not erase data already collected. If you accept again, analytics
+            may resume on the next page load.
           </p>
         </LegalSection>
 
