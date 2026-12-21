@@ -1,0 +1,44 @@
+name: Website discovery checks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 7 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  public-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check:seo
+
+  citation-samples:
+    if: vars.DISCOVERY_MODEL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-citations.mjs
+        env:
+          DISCOVERY_MODEL: ${{ vars.DISCOVERY_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: citation-samples
+          path: citation-samples.json
+          retention-days: 65

@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -88,7 +89,7 @@ const VALUES: ValueCard[] = [
     icon: Users,
     title: "Diverse team",
     description:
-      "Collaborate with talented professionals from medical, technology, and research backgrounds.",
+      "Collaborate with talented professionals from medical and engineering backgrounds.",
   },
   {
     icon: GraduationCap,
@@ -133,6 +134,7 @@ const STAGGER_STEP_MS = 80;
 export default function CareersPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Careers", "/careers"]]} />
       {/* Page-header band */}
       <section className="border-b border-border bg-background py-16 md:py-24">
         <div className="container">

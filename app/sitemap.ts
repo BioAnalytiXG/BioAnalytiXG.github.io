@@ -1,3 +1,4 @@
+import { teamMembers } from "@/lib/team";
 import type { MetadataRoute } from "next";
 
 import {
@@ -22,7 +23,7 @@ import {
  * individual releases sit at the default content priority.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  // Omit lastModified unless a reliable editorial date exists.
 
   // Base routes from the shared metadata source.
   const baseEntries: MetadataRoute.Sitemap = indexableRouteKeys.map((key) => {
@@ -30,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const isHome = path === "/";
     return {
       url: absoluteUrl(path),
-      lastModified,
       changeFrequency: isHome ? "weekly" : "monthly",
       priority: isHome ? 1 : 0.7,
     };
@@ -42,7 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/press/coverage",
   ].map((path) => ({
     url: absoluteUrl(path),
-    lastModified,
     changeFrequency: "weekly",
     priority: 0.6,
   }));
@@ -55,5 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...baseEntries, ...pressListingEntries, ...releaseEntries];
+  const profiles = teamMembers.map(({ slug }) => ({ url: absoluteUrl(`/about/${slug}`) }));
+  return [...baseEntries, ...profiles, ...pressListingEntries, ...releaseEntries];
 }

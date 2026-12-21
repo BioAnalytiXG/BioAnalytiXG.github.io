@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,9 +15,9 @@ export function Solutions() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
             Our product
           </p>
-          <h2 className="mt-3 text-foreground">AI solutions for impact</h2>
+          <h2 className="mt-3 text-foreground">Orasis AI for brain CT review</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Orasis AI helps radiologists prioritize and review brain CT scans.
+            Our focus is triage, image review, and structured reporting for radiologists.
           </p>
         </ScrollReveal>
 
@@ -33,7 +34,10 @@ export function Solutions() {
               <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-[1fr_auto]">
                 <div className="min-w-0">
                   <div className="flex flex-col items-start gap-3">
-                    <img
+                    <Image
+                      width={1194}
+                      height={209}
+                      sizes="256px"
                       src="/images/orasisai-transparent.png"
                       alt="Orasis AI"
                       className="h-auto w-full max-w-[16rem] brightness-0"
@@ -43,14 +47,14 @@ export function Solutions() {
                     </span>
                   </div>
                   <p className="mt-3 text-base leading-relaxed text-muted">
-                    AI-powered support for radiologists. Faster, more accurate
-                    brain CT analysis with seamless workflow integration.
+                    We’re developing Orasis AI with the General Hospital of Larissa.
+                    The platform is not yet available for clinical use.
                   </p>
                   <Link
                     href="/product"
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
                   >
-                    Learn more
+                    Explore Orasis AI
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
                 </div>

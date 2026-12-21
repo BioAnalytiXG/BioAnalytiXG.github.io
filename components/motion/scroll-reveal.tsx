@@ -55,6 +55,7 @@ function MotionReveal({
 
   return (
     <motion.div
+      data-scroll-reveal=""
       ref={ref}
       className={className}
       initial={{ opacity: 0, y: resolvedOffset }}

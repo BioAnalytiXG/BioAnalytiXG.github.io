@@ -1,5 +1,6 @@
 "use client";
 
+import { trackWithConsent } from "@/lib/analytics";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -172,6 +173,11 @@ export function BetaApplicationForm({
       );
 
       if (outcome.status === "success") {
+        if (!values.company) {
+          trackWithConsent(source === "careers" ? "job_interest" : "generate_lead", {
+            form_type: source,
+          });
+        }
         setResult({ status: "success" });
         setCvError(null);
         form.reset();
@@ -183,7 +189,7 @@ export function BetaApplicationForm({
         });
       }
     },
-    [form, submissionStrategy],
+    [form, submissionStrategy, source],
   );
 
   if (result?.status === "success") {
@@ -207,7 +213,15 @@ export function BetaApplicationForm({
 
   return (
     <Form {...form}>
+      <noscript>
+        <p>
+          Email <a className="font-semibold underline" href="mailto:info@bioanalytix.info">info@bioanalytix.info</a> to contact our team.
+          Please leave out patient information.
+        </p>
+      </noscript>
       <form
+        data-interactive=""
+        method="post"
         onSubmit={form.handleSubmit(onValid)}
         className={cn("space-y-6", className)}
         noValidate
@@ -304,7 +318,9 @@ export function BetaApplicationForm({
               <FormLabel>Message</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Tell us a little about why you're interested."
+                  placeholder={source === "collaboration"
+                    ? "What would your team like to improve about head CT review?"
+                    : "Tell us a little about why you're interested."}
                   disabled={isPending}
                   {...field}
                   value={field.value ?? ""}

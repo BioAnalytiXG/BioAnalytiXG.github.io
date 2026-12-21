@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AlertTriangle, HardHat, Info } from "lucide-react";
@@ -123,6 +124,7 @@ function Callout({
 export default function TermsConditionsPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Terms and conditions", "/terms-conditions"]]} />
       <PageHeader
         eyebrow="Legal"
         title="Terms & Conditions"

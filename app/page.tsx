@@ -1,3 +1,4 @@
+import { CompanyData } from "@/components/structured-data";
 import type { Metadata } from "next";
 
 import Hero from "@/components/hero";
@@ -12,7 +13,7 @@ import { absoluteUrl, routeMetadata, siteConfig } from "@/lib/site-config";
  * Derived from the shared `routeMetadata.home` config so the title (<= 60),
  * description (50–160), canonical, Open Graph, and Twitter card stay in sync
  * with the single source of truth. The canonical and Open Graph `url` are
- * resolved to absolute URLs rooted at `https://bioanalytix.info` via
+ * resolved to absolute URLs rooted at `https://www.bioanalytix.info` via
  * {@link absoluteUrl}, and the single Open Graph image declares its 1200x630
  * dimensions. This page-level export merges over the layout default.
  */
@@ -52,6 +53,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <CompanyData />
       <Hero />
       <Solutions />
       <Impact />

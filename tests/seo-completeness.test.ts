@@ -14,7 +14,7 @@
  *      page modules actually export.
  *
  *  (2) Canonical (Req 8.2) — every indexable route exports an `alternates.
- *      canonical` that is an absolute URL rooted at `https://bioanalytix.info`.
+ *      canonical` that is an absolute URL rooted at `https://www.bioanalytix.info`.
  *
  *  (3) Open Graph / Twitter (Req 8.3) — every indexable route exports Open
  *      Graph metadata with a non-empty title, non-empty description, absolute
@@ -42,6 +42,7 @@ import {
   routeMetadata,
   type RouteKey,
 } from "@/lib/site-config";
+import { teamMembers } from "@/lib/team";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
@@ -64,7 +65,6 @@ vi.mock("next/headers", () => ({
 const pageMetadataByKey: Partial<Record<RouteKey, Metadata>> = {
   home: (await import("@/app/page")).metadata,
   about: (await import("@/app/about/page")).metadata,
-  products: (await import("@/app/products/page")).metadata,
   product: (await import("@/app/product/page")).metadata,
   dataPartner: (await import("@/app/data-partner/page")).metadata,
   press: (await import("@/app/press/page")).metadata,
@@ -109,9 +109,9 @@ function isRootedAbsoluteUrl(value: unknown): boolean {
 
 describe("Property 6: SEO completeness — title & description (Req 8.1)", () => {
   it("covers every current page and excludes retired product routes", () => {
-    expect(ALL_ROUTE_KEYS).toHaveLength(10);
+    expect(ALL_ROUTE_KEYS).toHaveLength(9);
     for (const { path } of Object.values(routeMetadata)) {
-      expect(["/kipo", "/beta"]).not.toContain(path);
+      expect(["/kipo", "/beta", "/products"]).not.toContain(path);
     }
   });
 
@@ -226,6 +226,7 @@ describe("Property 6: SEO completeness — sitemap & robots (Req 8.4, 8.5)", () 
   const pressListingPaths = ["/press/releases", "/press/coverage"];
   const expectedSitemapUrls = [
     ...indexableRouteKeys.map((key) => absoluteUrl(routeMetadata[key].path)),
+    ...teamMembers.map(({ slug }) => absoluteUrl(`/about/${slug}`)),
     ...pressListingPaths.map((path) => absoluteUrl(path)),
     ...pressArticles.map((article) =>
       absoluteUrl(`/press/releases/${article.slug}`),

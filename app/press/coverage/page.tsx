@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 
 import { PressListing } from "@/components/press/press-listing";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/press/coverage") },
   openGraph: {
     type: "website",
+    images: ["/share/press"],
     siteName: siteConfig.name,
     title: "Press Coverage",
     description:
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/share/press"],
     title: "Press Coverage",
     description:
       "Articles, interviews, and features about BioAnalytiX and our work in AI.",
@@ -34,14 +37,17 @@ export const metadata: Metadata = {
 
 export default function PressCoveragePage() {
   return (
-    <PressListing
-      crumb="Coverage"
-      eyebrow="Press coverage"
-      titleLead="All press"
-      titleAccent="coverage."
-      subtitle="Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare."
-      items={getCoverageItems()}
-      emptyLabel="No coverage matches your filters."
-    />
+    <>
+      <Breadcrumbs trail={[["Press", "/press"], ["Press coverage", "/press/coverage"]]} />
+      <PressListing
+        crumb="Coverage"
+        eyebrow="Press coverage"
+        titleLead="All press"
+        titleAccent="coverage."
+        subtitle="Articles, interviews, and features about BioAnalytiX and our work in AI for healthcare."
+        items={getCoverageItems()}
+        emptyLabel="No coverage matches your filters."
+      />
+    </>
   );
 }

@@ -1,62 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
-/**
- * Reads the current value of the reduced-motion media query.
- * Returns `false` during SSR / when `matchMedia` is unavailable so the
- * first client render matches the server-rendered (motion-allowed) markup.
- */
-function getInitialPreference(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return false;
+function subscribe(notify: () => void) {
+  const media = window.matchMedia?.(QUERY);
+  if (!media) return () => {};
+  if (media.addEventListener) {
+    media.addEventListener("change", notify);
+    return () => media.removeEventListener("change", notify);
   }
-  return window.matchMedia(QUERY).matches;
+  media.addListener(notify);
+  return () => media.removeListener(notify);
 }
 
-/**
- * Shared `prefers-reduced-motion` detector.
- *
- * This is the single source of truth other motion components consume. It
- * subscribes to the media query's `change` event so that when a visitor
- * toggles their OS reduced-motion setting mid-session, consumers re-render
- * with the new value well within 1000ms and without a page reload
- * (Requirement 10.5).
- *
- * @returns `true` when the visitor has requested reduced motion.
- */
+const getSnapshot = () => window.matchMedia?.(QUERY).matches ?? false;
+// Hydrate the same markup served by Next before applying the device preference.
+const getServerSnapshot = () => false;
+
 export function usePrefersReducedMotion(): boolean {
-  const [prefersReducedMotion, setPrefersReducedMotion] =
-    useState<boolean>(getInitialPreference);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return;
-    }
-
-    const mediaQueryList = window.matchMedia(QUERY);
-
-    // Sync immediately in case the preference changed between the initial
-    // (SSR-safe) render and effect execution.
-    setPrefersReducedMotion(mediaQueryList.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-
-    // Modern browsers expose addEventListener; older Safari uses addListener.
-    if (typeof mediaQueryList.addEventListener === "function") {
-      mediaQueryList.addEventListener("change", handleChange);
-      return () => mediaQueryList.removeEventListener("change", handleChange);
-    }
-
-    mediaQueryList.addListener(handleChange);
-    return () => mediaQueryList.removeListener(handleChange);
-  }, []);
-
-  return prefersReducedMotion;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 export default usePrefersReducedMotion;

@@ -17,13 +17,13 @@
  */
 
 /** Absolute production origin. All canonical URLs are rooted here. */
-export const SITE_URL = "https://bioanalytix.info" as const;
+export const SITE_URL = "https://www.bioanalytix.info" as const;
 
 /** Google Analytics measurement id (preserved from the legacy site). */
 export const GA_MEASUREMENT_ID = "G-J5QG3LXERQ" as const;
 
 /** Default Open Graph / Twitter share image (>= 1200x630; asset migrated in a later task). */
-export const DEFAULT_OG_IMAGE = "/images/og-default.png" as const;
+export const DEFAULT_OG_IMAGE = "/share/home" as const;
 
 // ---------------------------------------------------------------------------
 // Navigation
@@ -67,7 +67,7 @@ export const productNav: NavItem[] = [
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Products", href: "/products", children: productNav },
+  { label: "Products", href: "/product", children: productNav },
   { label: "Press", href: "/press" },
   { label: "Careers", href: "/careers" },
 ];
@@ -126,12 +126,13 @@ export interface SiteConfig {
   social: NavItem[];
 }
 
+export const companySummary = "BioAnalytiX is a Greek medical imaging AI company developing Orasis AI for non-contrast head CT review with the General Hospital of Larissa.";
+
 export const siteConfig: SiteConfig = {
   name: "BioAnalytiX",
   shortName: "BioAnalytiX",
   titleTemplate: "%s | BioAnalytiX",
-  description:
-    "AI-powered medical imaging diagnostics that help radiologists detect anomalies faster and with greater accuracy.",
+  description: companySummary,
   url: SITE_URL,
   logoSrc: "/images/bioanalytix.PNG",
   bannerSrc: "/images/bioanalytix.PNG",
@@ -155,8 +156,9 @@ export const partners = [
   {
     name: "General Hospital of Larissa",
     image: "/images/partners/general-hospital-larissa.jpg",
+    width: 512, height: 400,
   },
-  { name: "ACTA Lab", image: "/images/partners/acta-lab.png" },
+  { name: "ACTA Lab", image: "/images/partners/acta-lab.png", width: 600, height: 500 },
 ] as const;
 
 // ---------------------------------------------------------------------------
@@ -183,7 +185,6 @@ export interface PageMetadata {
 export type RouteKey =
   | "home"
   | "about"
-  | "products"
   | "product"
   | "dataPartner"
   | "press"
@@ -199,65 +200,55 @@ export type RouteKey =
  */
 export const routeMetadata: Record<RouteKey, PageMetadata> = {
   home: {
-    title: "AI-Powered Medical Diagnostics",
-    description:
-      "BioAnalytiX builds AI-powered medical imaging diagnostics that help radiologists detect anomalies faster and more accurately.",
+    title: "BioAnalytiX — AI for Brain CT & Radiology",
+    description: companySummary,
     path: "/",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: "/share/home",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   about: {
-    title: "About",
+    title: "About Our Medical Imaging AI Team",
     description:
-      "Learn about BioAnalytiX, the team revolutionizing radiology with clinically validated, AI-powered diagnostic technology.",
+      "Meet the BioAnalytiX founders and engineering team developing Orasis AI for radiology in Thessaloniki, Greece.",
     path: "/about",
-    ogImage: DEFAULT_OG_IMAGE,
-    ogType: "website",
-    twitterCard: "summary_large_image",
-  },
-  products: {
-    title: "Our Products",
-    description:
-      "Explore Orasis AI, the BioAnalytiX platform for AI-assisted brain CT analysis, triage, and structured reporting.",
-    path: "/products",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: "/share/about",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   product: {
-    title: "Orasis AI for brain CT review",
+    title: "Orasis AI — AI-Assisted Brain CT Review",
     description:
-      "AI-assisted triage, detection, and reporting for non-contrast head CT. In development with the General Hospital of Larissa.",
+      "Orasis AI is in development for non-contrast head CT review, triage and structured reporting. It is not available for clinical use.",
     path: "/product",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: "/share/product",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   dataPartner: {
-    title: "Orasis AI — Clinical Data Partnership",
+    title: "Hospital Partnerships for Orasis AI",
     description:
-      "Partner with BioAnalytiX to build Orasis AI. Contribute anonymized brain CT data and radiology expertise, and get first access to the clinical pilot.",
+      "Hospitals and radiology teams can work with BioAnalytiX on Orasis AI. Share workflow needs and help shape tools for brain CT review.",
     path: "/data-partner",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: "/share/dataPartner",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   press: {
-    title: "Press & News",
+    title: "News, Awards & Partnerships",
     description:
-      "Latest news, press coverage, awards, and announcements from BioAnalytiX as we advance AI-powered medical diagnostics.",
+      "Read BioAnalytiX announcements, independent press coverage, awards and updates on hospital partnerships.",
     path: "/press",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: "/share/press",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   careers: {
-    title: "Careers",
+    title: "Careers in Medical Imaging AI",
     description:
-      "Join BioAnalytiX and help build the future of AI for healthcare. Explore our team and talent pool.",
+      "Meet the team building Orasis AI and join the BioAnalytiX talent pool for future roles in medical imaging software.",
     path: "/careers",
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: "/share/careers",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
@@ -384,7 +375,7 @@ export const pressArticles: PressArticle[] = [
       "",
       "**Media Contact:**",
       "Email: info@bioanalytix.info",
-      "Website: https://bioanalytix.info",
+      "Website: https://www.bioanalytix.info",
       "LinkedIn: https://www.linkedin.com/company/bioanalytixinc/",
     ].join("\n"),
   },
@@ -483,7 +474,7 @@ export const pressArticles: PressArticle[] = [
     dateLabel: "May 2025",
     category: "Company News",
     excerpt:
-      "Announcing our collaboration with ACTA Lab to advance medical-imaging AI through shared infrastructure, datasets, and peer-reviewed research.",
+      "BioAnalytiX announced a partnership with ACTA Lab to support the development of AI software for medical imaging.",
     body: [
       "BioAnalytiX is excited to announce a strategic partnership with ACTA Lab, a leading research institution in medical imaging and artificial intelligence. This collaboration marks a pivotal step in advancing our AI-powered diagnostic solutions.",
       "",

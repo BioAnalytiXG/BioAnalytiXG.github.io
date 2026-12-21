@@ -1,4 +1,6 @@
+import { ArticleData, Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -35,6 +37,8 @@ export async function generateMetadata({
     alternates: { canonical: url },
     openGraph: {
       type: "article",
+      publishedTime: article.date,
+      images: [`/share/${article.slug}`],
       siteName: siteConfig.name,
       title: article.title,
       description: article.excerpt,
@@ -42,6 +46,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      images: [`/share/${article.slug}`],
       title: article.title,
       description: article.excerpt,
     },
@@ -210,6 +215,8 @@ export default async function PressReleasePage({
 
   return (
     <>
+      <Breadcrumbs trail={[["Press", "/press"], ["Releases", "/press/releases"], [article.title, `/press/releases/${article.slug}`]]} />
+      <ArticleData article={article} image={image ?? `/share/${article.slug}`} />
       <article className="py-16 md:py-24">
         <div className="container">
           <div className="mx-auto max-w-3xl">
@@ -233,8 +240,10 @@ export default async function PressReleasePage({
             <p className="mt-6 text-xl leading-relaxed text-muted">{article.excerpt}</p>
 
             {image ? (
-              <div className="mt-8 overflow-hidden rounded-xl border border-border aspect-[4/3]">
-                <img
+              <div className="mt-8 relative overflow-hidden rounded-xl border border-border aspect-[4/3]">
+                <Image
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
                   src={image}
                   alt={article.title}
                   className="w-full h-full object-cover object-center"
@@ -242,6 +251,11 @@ export default async function PressReleasePage({
               </div>
             ) : null}
 
+            <aside className="mt-6 rounded-xl bg-surface p-4 text-sm leading-relaxed">
+              This announcement reflects plans at the time of publication.{" "}
+              <Link href="/product#development" className="font-semibold text-brand-ink underline">Orasis AI is in development</Link>
+              {" "}and is not available for clinical use.
+            </aside>
             <div className="mt-8 border-t border-border pt-8">{renderBody(article.body)}</div>
 
             {article.sources && article.sources.length > 0 ? (

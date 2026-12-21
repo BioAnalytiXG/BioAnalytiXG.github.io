@@ -123,6 +123,7 @@ describe("Property 5: Idempotent submit", () => {
         try {
           fillField(/full name/i, "Ada Lovelace");
           fillField(/email/i, "ada@example.com");
+          fillField(/message/i, "I would like to try the prototype.");
           fireEvent.click(screen.getByRole("checkbox"));
 
           const button = screen.getByRole("button", {

@@ -1,3 +1,5 @@
+import { ProductData, Breadcrumbs } from "@/components/structured-data";
+import { productQuestions } from "@/lib/discovery";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -72,7 +74,9 @@ const COLLAB_HREF = "/data-partner";
 
 export default function ProductPage() {
   return (
-    <main className="orasis-theme">
+    <div className="orasis-theme">
+      <Breadcrumbs trail={[["Orasis AI", "/product"]]} />
+      <ProductData />
       <DevelopmentNotice />
       <OrasisHero />
       <ValueRow />
@@ -80,8 +84,9 @@ export default function ProductPage() {
       <CapabilityCards />
       <StatusBand />
       <BuiltForBand />
+      <ProductFaq />
       <ClosingCta />
-    </main>
+    </div>
   );
 }
 
@@ -119,7 +124,7 @@ function OrasisHero() {
       <div className="container py-16 md:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Copy column */}
-          <ScrollReveal className="min-w-0">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
                 <Activity aria-hidden="true" className="size-4" />
@@ -162,15 +167,15 @@ function OrasisHero() {
               <Building2 aria-hidden="true" className="size-4 text-brand-ink" />
               In collaboration with the General Hospital of Larissa
             </p>
-          </ScrollReveal>
+          </div>
 
           {/* Visual column */}
-          <ScrollReveal delay={120} className="min-w-0">
+          <div className="min-w-0">
             <OrasisDashboardPreview />
             <p className="mt-4 text-center text-xs text-muted">
               Concept preview — interface in active development. Not for clinical use.
             </p>
-          </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>
@@ -211,7 +216,7 @@ const VALUE_ITEMS: ValueItem[] = [
   {
     icon: Lock,
     title: "Privacy-first",
-    description: "Research focuses on de-identified studies.",
+    description: "Our design calls for de-identified studies.",
   },
   {
     icon: Workflow,
@@ -224,6 +229,7 @@ function ValueRow() {
   return (
     <section className="border-y border-border bg-background py-14 md:py-16">
       <div className="container">
+        <h2 className="sr-only">Orasis AI design goals</h2>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
           {VALUE_ITEMS.map((item, index) => {
             const Icon = item.icon;
@@ -375,7 +381,7 @@ const STATUS_CARDS: { icon: LucideIcon; title: string; description: string }[] =
 
 function StatusBand() {
   return (
-    <section id="research" className="scroll-mt-32 bg-surface py-16 md:py-24">
+    <section id="development" className="scroll-mt-32 bg-surface py-16 md:py-24">
       <div className="container">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-ink">
@@ -387,8 +393,7 @@ function StatusBand() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
             We&apos;re building Orasis AI in close collaboration with the General
-            Hospital of Larissa, validating each feature with practicing
-            radiologists in real clinical workflows. The entire platform is under
+            Hospital of Larissa, gathering feedback from radiologists on their workflows. The entire platform is under
             active development — everything shown here is a work in progress and
             not yet cleared for clinical use.
           </p>
@@ -424,10 +429,10 @@ function StatusBand() {
 /* -------------------------------------------------------------------------- */
 
 const TEAM_FEATURES: { icon: LucideIcon; label: string }[] = [
-  { icon: Network, label: "PACS & RIS integration" },
+  { icon: Network, label: "Planned PACS & RIS integration" },
   { icon: ScanSearch, label: "Non-contrast head CT focus" },
   { icon: ClipboardList, label: "Structured reports" },
-  { icon: ShieldCheck, label: "Security & compliance" },
+  { icon: ShieldCheck, label: "Data privacy by design" },
 ];
 
 function BuiltForBand() {
@@ -446,7 +451,7 @@ function BuiltForBand() {
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
                     Designed to integrate into real-world hospital workflows.
-                    Optimized for non-contrast head CT interpretation and
+                    Our focus is non-contrast head CT interpretation and
                     structured radiology reporting.
                   </p>
                   <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-[0.7rem] font-semibold text-brand-ink">
@@ -551,11 +556,10 @@ function ClosingCta() {
               Advancing brain CT care with Orasis AI
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
-              Support faster decisions. Improve confidence. Enhance patient care.
+              Help shape how radiologists review scans and draft reports.
             </p>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
-              We collaborate with radiology teams to develop and validate Orasis AI,
-              with partners first in line for the clinical pilot.
+              Talk to our team about your department’s workflow and the tools you need for head CT review.
             </p>
             <div className="mt-9 flex justify-center">
               <Link
@@ -568,6 +572,31 @@ function ClosingCta() {
             </div>
           </div>
         </ScrollReveal>
+      </div>
+    </section>
+  );
+}
+
+function ProductFaq() {
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 bg-background py-16 md:py-24">
+      <div className="container max-w-3xl">
+        <h2 id="faq-title" className="mb-8 text-foreground">Questions about Orasis AI</h2>
+        <div className="divide-y border-y">
+          {productQuestions.map(({ question, answer }) => (
+            <details key={question} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-sm text-lg font-semibold focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                {question}
+                <ChevronRight className="size-5 shrink-0 text-brand-ink group-open:rotate-90" aria-hidden="true" />
+              </summary>
+              <p className="mt-3 leading-relaxed text-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-5 font-semibold text-brand-ink underline underline-offset-4">
+          <Link href="/data-partner#apply">Hospital partnership form</Link>
+          <Link href="/terms-conditions#development-status">Development status and limitations</Link>
+        </div>
       </div>
     </section>
   );

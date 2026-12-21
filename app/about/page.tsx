@@ -1,3 +1,5 @@
+import { TeamData, Breadcrumbs } from "@/components/structured-data";
+import { teamGroups, type TeamMember } from "@/lib/team";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  CalendarDays,
   Brain,
   Building2,
   Compass,
@@ -30,7 +33,7 @@ import { routeMetadata, absoluteUrl, partners, siteConfig } from "@/lib/site-con
  * Rebuilt to follow the marketing reference layout: a split intro hero with a
  * vector "AI" scene, an "Our mission" band with supporting principles, the
  * "AI for medical imaging" product section, an "Our numbers" impact strip,
- * a horizontal "Built on research. Driven by people." story timeline, an
+ * a horizontal "How BioAnalytiX began" story timeline, an
  * elevated team gallery (the legacy photos + descriptions, made far more
  * polished), and a closing conversion band. All styling is token-only — no
  * hard-coded color literals — icons come from `lucide-react`, imagery is
@@ -77,8 +80,8 @@ interface Principle {
 const principles: Principle[] = [
   {
     icon: FlaskConical,
-    title: "Scientific rigor",
-    description: "A research-first, clinically validated approach to every model we ship.",
+    title: "Product development",
+    description: "We design Orasis AI with input from hospital radiologists.",
   },
   {
     icon: ShieldCheck,
@@ -102,7 +105,7 @@ interface Stat {
 const stats: Stat[] = [
   { icon: Award, value: "5+", label: "Awards & honors, incl. Forbes 30 Under 30" },
   { icon: Building2, value: String(partners.length), label: "Clinical & academic partners" },
-  { icon: ShieldCheck, value: "99%+", label: "Focus on data privacy & security" },
+  { icon: CalendarDays, value: "2024", label: "Year founded" },
 ];
 
 /** Milestones for the horizontal story timeline. */
@@ -142,70 +145,7 @@ const milestones: Milestone[] = [
     icon: Rocket,
     year: "Next",
     title: "Scaling impact",
-    description: "Expanding pilots and bringing Orasis AI to more people.",
-  },
-];
-
-/** Team members, grouped by category, derived from the legacy About Us page. */
-interface TeamMember {
-  name: string;
-  role: string;
-  bio: string;
-  image: string;
-  /** Short expertise tags surfaced on the card. */
-  expertise: string[];
-  linkedin?: string;
-}
-
-interface TeamGroup {
-  heading: string;
-  description: string;
-  members: TeamMember[];
-}
-
-const teamGroups: TeamGroup[] = [
-  {
-    heading: "Co-founders",
-    description: "Medicine, AI, and engineering — under one mission.",
-    members: [
-      {
-        name: "Christos Tsoutsas",
-        role: "Co-Founder & AI Engineer",
-        bio: "Digital Systems graduate specializing in artificial intelligence and machine learning. Leads the development of the AI algorithms that power our diagnostic solutions, with deep expertise in neural networks and medical imaging analysis.",
-        image: "/images/team/christos-tsoutsas.jpg",
-        expertise: ["Machine Learning", "Neural Networks", "Medical Imaging"],
-        linkedin: "https://www.linkedin.com/in/christos-tsoutsas/",
-      },
-      {
-        name: "Nikolas Papageorgiou",
-        role: "Co-Founder & Medical Expert",
-        bio: "Medical student passionate about integrating clinical expertise with innovative technology. Provides the medical insight that guides our product development, ensuring our solutions meet real-world clinical needs and the highest standards of accuracy.",
-        image: "/images/team/nikolas-papageorgiou.jpg",
-        expertise: ["Clinical Insight", "Medical Validation", "Radiology"],
-        linkedin: "https://www.linkedin.com/in/nikolas-papageorgiou-b1ba1025b/",
-      },
-      {
-        name: "Pantelis Tsirigotis",
-        role: "Co-Founder & Software Engineer",
-        bio: "Software engineer at Pfizer with extensive experience in enterprise IT systems. Oversees our software architecture and ensures the reliability, scalability, and security of our platform, bringing best practices from the pharmaceutical industry.",
-        image: "/images/team/pantelis-tsirigotis.jpg",
-        expertise: ["Software Architecture", "Enterprise Systems", "Security"],
-        linkedin: "https://www.linkedin.com/in/pantelis-tsirigotis/",
-      },
-    ],
-  },
-  {
-    heading: "Technology team",
-    description: "The builders extending what our platform can do.",
-    members: [
-      {
-        name: "Christos Leptokaropoulos",
-        role: "Core Team Member",
-        bio: "Talented contributor to our AI development efforts, bringing fresh perspectives and enthusiasm to our technical team.",
-        image: "/images/team/christos-leptokaropoulos.jpg",
-        expertise: ["AI Development", "Research"],
-      },
-    ],
+    description: "Refining the Orasis AI prototype with radiology teams.",
   },
 ];
 
@@ -215,7 +155,9 @@ const teamGroups: TeamGroup[] = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <>
+      <Breadcrumbs trail={[["About", "/about"]]} />
+      <TeamData />
       <AboutHero />
       <MissionBand />
       <ProductsBand />
@@ -223,7 +165,7 @@ export default function AboutPage() {
       <StoryTimeline />
       <TeamGallery />
       <ClosingCta />
-    </main>
+    </>
   );
 }
 
@@ -252,10 +194,8 @@ function AboutHero() {
               with <span className="text-primary">purpose.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              BioAnalytiX is a research-driven AI company building trustworthy
-              solutions for healthcare. Our mission is to turn
-              complex medical data into clear insights that improve outcomes and
-              empower the people behind every diagnosis.
+              BioAnalytiX is a medical imaging software company based in Thessaloniki, Greece.
+              We’re developing Orasis AI with hospital radiologists to support non-contrast head CT review.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -463,7 +403,7 @@ function ProductsBand() {
           </p>
           <h2 className="mt-3 text-foreground">AI for medical imaging</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Orasis AI helps radiologists prioritize and review brain CT scans.
+            Orasis AI is designed to help radiologists prioritize and review non-contrast head CT scans.
           </p>
         </ScrollReveal>
 
@@ -478,7 +418,10 @@ function ProductsBand() {
               <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-[1fr_auto]">
                 <div className="min-w-0">
                   <div className="flex flex-col items-start gap-3">
-                    <img
+                    <Image
+                      width={1194}
+                      height={209}
+                      sizes="256px"
                       src="/images/orasisai-transparent.png"
                       alt="Orasis AI"
                       className="h-auto w-full max-w-[16rem] brightness-0"
@@ -488,14 +431,14 @@ function ProductsBand() {
                     </span>
                   </div>
                   <p className="mt-3 text-base leading-relaxed text-muted">
-                    AI-powered support for radiologists. Faster, more accurate
-                    brain CT analysis with seamless workflow integration.
+                    We’re developing Orasis AI with the General Hospital of Larissa.
+                    The platform is not yet available for clinical use.
                   </p>
                   <Link
                     href="/product"
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
                   >
-                    Learn more
+                    Explore Orasis AI
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
                 </div>
@@ -540,8 +483,7 @@ function NumbersBand() {
             </p>
             <h2 className="mt-3 text-foreground">Making an impact together</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
-              Early traction that shows what trustworthy, research-driven AI can
-              do in the real world.
+              Our partnerships and milestones since we started building software for radiology teams.
             </p>
           </ScrollReveal>
 
@@ -574,7 +516,7 @@ function NumbersBand() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Story timeline — "Built on research. Driven by people."                    */
+/* Story timeline — "How BioAnalytiX began"                    */
 /* -------------------------------------------------------------------------- */
 
 function StoryTimeline() {
@@ -586,7 +528,7 @@ function StoryTimeline() {
             Our story
           </p>
           <h2 className="mt-3 text-foreground">
-            Built on research. Driven by people.
+            How BioAnalytiX began
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
             BioAnalytiX was founded by engineers, scientists, and healthcare
@@ -681,7 +623,9 @@ function TeamCard({ member }: { member: TeamMember }) {
             className="block h-0.5 w-8 origin-left rounded-full bg-primary transition-all duration-300 group-hover:w-12"
           />
           <h4 className="mt-3 font-display text-xl font-bold leading-tight tracking-[-0.02em] text-white drop-shadow-sm">
-            {member.name}
+            <Link href={`/about/${member.slug}`} className="hover:underline focus-visible:underline underline-offset-4">
+              {member.name}
+            </Link>
           </h4>
           <p className="mt-1.5 text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-primary">
             {member.role}
@@ -780,14 +724,13 @@ function ClosingCta() {
                   The future is intelligent — and human.
                 </h2>
                 <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">
-                  We partner with institutions, educators, and innovators who
-                  want to help shape what comes next.
+                  We welcome hospitals and radiology teams interested in shaping Orasis AI.
                 </p>
               </div>
             </div>
 
             <Link
-              href="/#contact"
+              href="/data-partner"
               className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:w-auto"
             >
               Partner with us

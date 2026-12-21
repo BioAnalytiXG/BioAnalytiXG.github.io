@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   Building2,
-  ShieldCheck,
+  CalendarDays,
   Rocket,
   type LucideIcon,
 } from "lucide-react";
@@ -35,9 +35,9 @@ const stats: Stat[] = [
     Icon: Building2,
   },
   {
-    value: "99%+",
-    label: "Focus on security and data privacy",
-    Icon: ShieldCheck,
+    value: "2024",
+    label: "Year BioAnalytiX was founded",
+    Icon: CalendarDays,
   },
 ];
 
@@ -52,13 +52,12 @@ export function Impact() {
               Our impact
             </p>
             <h2 className="mt-3 text-foreground">
-              Real results.
+              Our story
               <br />
-              Measurable impact.
+              so far.
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
-              We combine cutting-edge research with practical applications that
-              improve outcomes.
+              We work with the General Hospital of Larissa and ACTA Lab on medical imaging AI.
             </p>
           </ScrollReveal>
 
@@ -92,6 +91,11 @@ export function Impact() {
           <div className="mt-6">
             <MarqueeAwards />
           </div>
+          <div className="mt-6 text-center">
+            <Link href="/press/coverage" className="text-sm font-semibold text-brand-ink underline underline-offset-4">
+              Read independent coverage
+            </Link>
+          </div>
         </ScrollReveal>
 
         {/* Partner CTA card */}
@@ -111,7 +115,7 @@ export function Impact() {
             </div>
 
             <Link
-              href="/#contact"
+              href="/data-partner"
               className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:w-auto"
             >
               Partner with us

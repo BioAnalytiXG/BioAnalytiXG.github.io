@@ -105,6 +105,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      ...[
+        { source: "/", resource: "/company.json" },
+        { source: "/product", resource: "/orasis-ai.json" },
+      ].map(({ source, resource }) => ({
+        source,
+        headers: [{ key: "Link", value: `<${resource}>; rel="describedby"; type="application/json"` }],
+      })),
     ];
   },
 
@@ -119,6 +126,8 @@ const nextConfig: NextConfig = {
   // All redirects are permanent (HTTP 308) to preserve SEO link equity.
   async redirects() {
     return [
+      { source: "/products", destination: "/product", permanent: true },
+
       // About Us — rebuilt route differs from legacy path.
       { source: "/About_us", destination: "/about", permanent: true },
       { source: "/About_us.html", destination: "/about", permanent: true },

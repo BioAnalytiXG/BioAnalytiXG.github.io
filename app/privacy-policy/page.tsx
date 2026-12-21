@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { HardHat, Info, Lock } from "lucide-react";
@@ -107,6 +108,7 @@ function Callout({
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Privacy policy", "/privacy-policy"]]} />
       <PageHeader
         eyebrow="Legal"
         title="Privacy Policy"
@@ -135,10 +137,9 @@ export default function PrivacyPolicyPage() {
               <LegalSection id="overview" title="Overview">
                 <Paragraph>
                   BioAnalytiX (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or
-                  &ldquo;us&rdquo;) builds <Term>Orasis AI</Term>, an AI assistant that helps
-                  radiologists analyze brain CT scans faster and more
-                  accurately. While Orasis AI is still in
-                  development and piloting, we are committed to the highest
+                  &ldquo;us&rdquo;) is developing <Term>Orasis AI</Term> to support
+                  radiologists reviewing non-contrast head CT scans. While Orasis
+                  AI is in development, we are committed to the highest
                   standards of data protection and privacy from the outset.
                 </Paragraph>
                 <Paragraph>

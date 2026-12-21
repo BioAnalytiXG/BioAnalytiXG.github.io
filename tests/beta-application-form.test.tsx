@@ -55,6 +55,7 @@ function fillField(label: RegExp, value: string) {
 function fillValid() {
   fillField(/full name/i, "Ada Lovelace");
   fillField(/email/i, "ada@example.com");
+  fillField(/message/i, "I would like to try the prototype.");
   fireEvent.click(screen.getByRole("checkbox"));
 }
 
@@ -113,6 +114,7 @@ describe("BetaApplicationForm", () => {
 
     fillField(/full name/i, "Grace Hopper");
     fillField(/email/i, "grace@example.com");
+    fillField(/message/i, "I would like to try the prototype.");
     fireEvent.click(screen.getByRole("checkbox"));
 
     fireEvent.click(screen.getByRole("button", { name: /submit application/i }));

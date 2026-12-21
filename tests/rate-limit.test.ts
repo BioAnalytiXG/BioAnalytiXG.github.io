@@ -137,7 +137,7 @@ describe("createRateLimiter — result shape exposes no limit details (Requireme
     expect(Object.keys(denied)).toEqual(["allowed"]);
 
     // Defensively assert none of the leak-prone fields are present.
-    const leaked = denied as Record<string, unknown>;
+    const leaked: Record<string, unknown> = { ...denied };
     expect(leaked.limit).toBeUndefined();
     expect(leaked.max).toBeUndefined();
     expect(leaked.remaining).toBeUndefined();

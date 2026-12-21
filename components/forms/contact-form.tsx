@@ -1,5 +1,6 @@
 "use client";
 
+import { trackWithConsent } from "@/lib/analytics";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -130,6 +131,7 @@ export function ContactForm({ strategy, className }: ContactFormProps) {
       );
 
       if (outcome.status === "success") {
+        if (!values.company) trackWithConsent("generate_lead", { form_type: "contact" });
         setResult({ status: "success" });
         form.reset();
       } else {
@@ -164,7 +166,15 @@ export function ContactForm({ strategy, className }: ContactFormProps) {
 
   return (
     <Form {...form}>
+      <noscript>
+        <p>
+          Email <a className="font-semibold underline" href="mailto:info@bioanalytix.info">info@bioanalytix.info</a> to contact our team.
+          Please leave out patient information.
+        </p>
+      </noscript>
       <form
+        data-interactive=""
+        method="post"
         onSubmit={form.handleSubmit(onValid)}
         className={cn("space-y-6", className)}
         noValidate

@@ -40,8 +40,11 @@ vi.mock("next/headers", () => ({
 // The contact action delivers via Resend (`@/lib/email`) and the beta action
 // persists a CSV row via Vercel Blob (`@/lib/submissions-store`). Both are
 // mocked so delivery/persistence is observable without external services.
+vi.mock("@/lib/cv-upload", () => ({ uploadCvToBlob: vi.fn() }));
 vi.mock("@/lib/email", () => ({
   sendContactEmail: mocked.sendContactEmail,
+  sendBetaConfirmationEmail: vi.fn(async () => true),
+  sendBetaNotificationEmail: vi.fn(async () => true),
 }));
 vi.mock("@/lib/submissions-store", () => ({
   appendBetaSubmission: mocked.appendBetaSubmission,

@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -73,6 +75,7 @@ const OUTLETS = getPressOutlets();
 export default function PressPage() {
   return (
     <>
+      <Breadcrumbs trail={[["Press", "/press"]]} />
       <PressHero />
       <LatestReleases />
       <CoverageStrip />
@@ -104,7 +107,7 @@ function PressHero() {
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
               Stay up to date with our latest announcements, product updates,
-              research milestones, and media coverage.
+              partnerships, and media coverage.
             </p>
             <div className="mt-9">
               <Link
@@ -156,7 +159,7 @@ function LatestReleases() {
                         >
                           <span className="inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white text-primary">
                             {img ? (
-                              <img src={img} alt="" className="h-full w-full object-cover object-center" />
+                              <Image src={img} width={56} height={56} alt="" className="h-full w-full object-cover object-center" />
                             ) : (
                               <Icon aria-hidden className="size-5" strokeWidth={1.75} />
                             )}

@@ -6,10 +6,9 @@ import Script from "next/script";
 import { Cookie } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { useReportWebVitals } from "next/web-vitals";
+import { aiReferrer, CONSENT_KEY, GA_MEASUREMENT_ID, trackWithConsent } from "@/lib/analytics";
 
-/** localStorage key holding the visitor's analytics choice. */
-const CONSENT_KEY = "ba-cookie-consent";
 /** Custom event other UI (e.g. a footer link) dispatches to re-open the banner. */
 export const COOKIE_SETTINGS_EVENT = "ba:cookie-settings";
 
@@ -57,6 +56,7 @@ export function CookieConsent() {
     setConsent(value);
     setOpen(false);
     if (value === "denied") clearGaCookies();
+    else window.gtag?.("consent", "update", { analytics_storage: "granted" });
   };
 
   // Avoid hydration mismatch: render nothing until mounted + storage is read.
@@ -76,7 +76,19 @@ export function CookieConsent() {
 }
 
 /** Loads GA only when consent is granted, with IP anonymization and no ad signals. */
+const reportVitals: Parameters<typeof useReportWebVitals>[0] = ({ name, value, rating }) => {
+  if (name === "LCP" || name === "INP" || name === "CLS") {
+    trackWithConsent("web_vital", {
+      metric_name: name,
+      metric_rating: rating,
+      metric_value: value,
+    });
+  }
+};
+
 function GaScripts() {
+  useReportWebVitals(reportVitals);
+  const provider = aiReferrer(document.referrer);
   return (
     <>
       <Script
@@ -96,6 +108,7 @@ function GaScripts() {
             analytics_storage: 'granted'
           });
           gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });
+          ${provider ? `gtag('event', 'ai_referral', { provider: '${provider}' });` : ""}
         `}
       </Script>
     </>

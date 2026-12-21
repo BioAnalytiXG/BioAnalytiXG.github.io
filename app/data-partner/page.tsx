@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 import {
   Handshake,
@@ -12,22 +13,6 @@ import {
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { BetaApplicationForm } from "@/components/forms/beta-application-form";
 import { absoluteUrl, routeMetadata, siteConfig } from "@/lib/site-config";
-
-/**
- * Orasis AI clinical-data partnership page (`/data-partner`).
- *
- * Orasis AI is still in MVP development, so we can't run a clinical pilot yet.
- * Instead, this page invites hospitals and radiology departments to collaborate
- * by contributing anonymized non-contrast head-CT data and clinical expertise
- * that help us build and validate the models — with data partners first in line
- * for the pilot once the software is ready.
- *
- * It mirrors the shared cross-page template (light header band, a short
- * highlight row, then the application form) and reuses the server-first
- * {@link BetaApplicationForm} in the `#apply` section, which the Orasis AI
- * "Become a data partner" CTAs point to. Themed with the Orasis palette
- * (`orasis-theme`). The navbar and footer come from the root layout.
- */
 
 const meta = routeMetadata.dataPartner;
 
@@ -69,48 +54,49 @@ const HIGHLIGHTS: Highlight[] = [
   },
   {
     icon: Database,
-    title: "Real-world validation",
+    title: "Workflow feedback",
     description:
-      "Strengthen accuracy by validating Orasis AI on de-identified head CT from your institution.",
+      "Walk us through how your team prioritizes cases and communicates findings.",
   },
   {
     icon: FlaskConical,
-    title: "Priority pilot access",
+    title: "Prototype review",
     description:
-      "Partners are first to deploy Orasis AI in clinical practice once it's ready.",
+      "Review concept screens and tell us what would make them more useful.",
   },
   {
     icon: ShieldCheck,
-    title: "Secure & compliant",
+    title: "Data privacy",
     description:
-      "Data is de-identified and processed to strict privacy and regulatory standards.",
+      "We can discuss your data policies without exchanging patient information.",
   },
 ];
 
 export default function DataPartnerPage() {
   return (
     <div className="orasis-theme">
+      <Breadcrumbs trail={[["Hospital partnerships", "/data-partner"]]} />
       {/* Page-header band */}
       <section className="border-b border-border bg-background py-16 md:py-24">
         <div className="container">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-brand-ink">
               <Handshake aria-hidden="true" className="size-4" />
-              Clinical research collaboration
+              Hospital partnerships
             </p>
             <h1 className="mt-5 text-foreground">
-              Building clinically validated brain CT AI, together
+              Help shape Orasis AI for brain CT review
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">
-              BioAnalytiX collaborates with hospitals and radiology departments to
-              develop and validate Orasis AI on real-world non-contrast head CT.
-              Partners help define the product, contribute to the research, and
-              gain priority access to the clinical pilot.
+              We invite hospitals and radiology departments that review non-contrast head CT scans to help design Orasis AI. The platform is in development and unavailable for clinical use.
             </p>
             <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-muted">
               <Building2 aria-hidden="true" className="size-4 text-brand-ink" />
               Already collaborating with the General Hospital of Larissa
             </p>
+            <div className="mt-6">
+              <a href="#apply" className="font-semibold text-brand-ink underline underline-offset-4">Contact the partnerships team</a>
+            </div>
           </ScrollReveal>
         </div>
       </section>
@@ -126,8 +112,7 @@ export default function DataPartnerPage() {
               What a partnership looks like
             </h2>
             <p className="mt-4 text-lg text-muted">
-              A research-grade collaboration with shared goals, clinical insight,
-              and a direct line to the team building Orasis AI.
+              Radiologists and hospital IT teams can speak directly with our developers about how scans move from the worklist to the final report.
             </p>
           </ScrollReveal>
 
@@ -160,7 +145,7 @@ export default function DataPartnerPage() {
       <section
         id="apply"
         aria-labelledby="partner-apply-heading"
-        className="scroll-mt-24 bg-background py-16 md:py-24"
+        className="scroll-mt-36 bg-background py-16 md:py-24"
       >
         <div className="container">
           <ScrollReveal className="mx-auto max-w-2xl text-center">
@@ -171,8 +156,8 @@ export default function DataPartnerPage() {
               Let&apos;s talk
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Tell us about your institution and our team will follow up to scope
-              a collaboration that fits your department.
+              Share your institution and workflow needs. We’ll follow up by email to discuss next steps.
+              Please leave out patient information and scan data.
             </p>
           </ScrollReveal>
 

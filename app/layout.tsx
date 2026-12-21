@@ -53,12 +53,13 @@ export const metadata: Metadata = {
     template: siteConfig.titleTemplate,
   },
   description: siteConfig.description,
-  applicationName: siteConfig.name,
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
   },
+  applicationName: siteConfig.name,
   alternates: {
     canonical: "/",
   },
@@ -97,6 +98,14 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${manropeDisplay.variable}`}
     >
+      <head>
+        <noscript>
+          <style>{`
+            [data-scroll-reveal] { opacity: 1 !important; transform: none !important }
+            form[data-interactive] { display: none }
+          `}</style>
+        </noscript>
+      </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         <PillNavbar />
         <main id="main-content" className="pt-28 sm:pt-32">{children}</main>

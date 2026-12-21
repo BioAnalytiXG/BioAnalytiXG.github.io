@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 
 import { PressListing } from "@/components/press/press-listing";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/press/releases") },
   openGraph: {
     type: "website",
+    images: ["/share/press"],
     siteName: siteConfig.name,
     title: "Press Releases",
     description:
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/share/press"],
     title: "Press Releases",
     description:
       "Browse every BioAnalytiX press release — partnerships, awards, funding, and milestones.",
@@ -34,14 +37,17 @@ export const metadata: Metadata = {
 
 export default function PressReleasesPage() {
   return (
-    <PressListing
-      crumb="Press releases"
-      eyebrow="Press releases"
-      titleLead="All press"
-      titleAccent="releases."
-      subtitle="Announcements, partnerships, awards, and milestones from our work bringing AI into healthcare."
-      items={getReleaseItems()}
-      emptyLabel="No releases match your filters."
-    />
+    <>
+      <Breadcrumbs trail={[["Press", "/press"], ["Press releases", "/press/releases"]]} />
+      <PressListing
+        crumb="Press releases"
+        eyebrow="Press releases"
+        titleLead="All press"
+        titleAccent="releases."
+        subtitle="Announcements, partnerships, awards, and milestones from our work bringing AI into healthcare."
+        items={getReleaseItems()}
+        emptyLabel="No releases match your filters."
+      />
+    </>
   );
 }

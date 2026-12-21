@@ -30,7 +30,8 @@ export function OrasisDashboardPreview() {
             fill
             sizes="(max-width: 1024px) 100vw, 600px"
             className="object-cover"
-            priority
+            fetchPriority="high"
+            loading="eager"
           />
         </div>
       </div>

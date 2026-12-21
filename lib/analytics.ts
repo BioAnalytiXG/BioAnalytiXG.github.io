@@ -75,3 +75,35 @@ export function trackEvent(
 
   window.gtag!("event", name, params);
 }
+
+export const CONSENT_KEY = "ba-cookie-consent";
+
+// Only send provider names from a fixed list. Never forward a prompt or URL.
+export function aiReferrer(referrer: string): string | undefined {
+  if (!referrer) return;
+  const providers: Record<string, string> = {
+    "chatgpt.com": "ChatGPT",
+    "chat.openai.com": "ChatGPT",
+    "perplexity.ai": "Perplexity",
+    "gemini.google.com": "Gemini",
+    "claude.ai": "Claude",
+    "copilot.microsoft.com": "Copilot",
+  };
+  try {
+    const host = new URL(referrer).hostname;
+    return Object.entries(providers).find(([domain]) =>
+      host === domain || host.endsWith("." + domain)
+    )?.[1];
+  } catch {
+    return;
+  }
+}
+
+// GA may remain loaded after consent is withdrawn.
+export function trackWithConsent(name: string, params: Record<string, unknown>) {
+  try {
+    if (localStorage.getItem(CONSENT_KEY) === "granted") trackEvent(name, params);
+  } catch {
+    // Tracking must never interfere with a form confirmation.
+  }
+}
