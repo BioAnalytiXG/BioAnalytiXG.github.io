@@ -1,0 +1,48 @@
+.title {
+  display: grid;
+  grid-template: repeat(2, 1.02em) / 100%;
+  container-type: inline-size;
+  white-space: nowrap;
+}
+
+.lead {
+  grid-area: 1 / 1;
+}
+
+.first,
+.second {
+  grid-area: 2 / 1;
+}
+
+.second {
+  font-size: min(1em, 19cqi);
+  visibility: hidden;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .first,
+  .second {
+    visibility: visible;
+    animation: phrase 8s cubic-bezier(0.22, 0.72, 0.28, 1) infinite;
+  }
+
+  .second {
+    animation-delay: -4s;
+  }
+
+  .title[data-playing="false"] :is(.first, .second) {
+    animation-play-state: paused;
+  }
+}
+
+/* Allow 300ms to leave and 400ms to enter, with no overlapping text. */
+@keyframes phrase {
+  0%, 41.25% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  45% { opacity: 0; transform: translateY(-0.26em); }
+  45.1%, 95% { opacity: 0; transform: translateY(0.36em); }
+  100% { opacity: 1; transform: none; }
+}

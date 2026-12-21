@@ -1,0 +1,124 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 38fr 62fr;
+  padding: clamp(110px, 8.5vw, 165px) 3.5vw clamp(60px, 5vw, 100px) var(--side);
+  min-height: min(94svh, 84vw);
+  background: linear-gradient(155deg, #f8fcf6, #edf9f2 54%, #e8f6f7);
+}
+.copy {
+  width: 94%;
+  max-width: 30em;
+}
+.copy h1 {
+  margin: 24px 0 30px;
+  font-size: clamp(55px, 6.3vw, 120px);
+}
+.copy p {
+  max-width: 27em;
+  font-size: clamp(17px, 1.3vw, 23px);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.collage {
+  position: relative;
+  aspect-ratio: 1.26;
+  width: 100%;
+  pointer-events: none;
+}
+.collage video {
+  display: block;
+  position: absolute;
+  filter: saturate(1.09);
+  mask-image: radial-gradient(ellipse closest-side, black 80%, transparent);
+}
+.neuron {
+  top: 1%;
+  right: -2%;
+  width: 83%;
+  aspect-ratio: 4/3;
+}
+.helix,
+.cells {
+  aspect-ratio: 1;
+  animation: float 8s ease-in-out infinite;
+}
+.collage .helix {
+  top: 4%;
+  left: -2%;
+  width: 33%;
+  /* Keep the diagonal ends of the helix visible as it turns. */
+  mask-image:
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
+}
+.cells {
+  bottom: -4%;
+  right: 53%;
+  width: 32%;
+  animation-delay: -4s;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-5%);
+  }
+}
+@keyframes recede {
+  from {
+    scale: 1.045;
+  }
+  to {
+    scale: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  .hero .collage {
+    animation: recede linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+.hero[data-playing="false"] .collage,
+.hero[data-playing="false"] .collage * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .collage,
+  .hero .collage * {
+    animation: none;
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 100%;
+    padding: 120px var(--side) 52px;
+    min-height: 0;
+    gap: 48px;
+  }
+  .copy {
+    max-width: 38em;
+    width: 100%;
+  }
+  .copy h1 {
+    font-size: clamp(46px, 8vw, 65px);
+    margin: 20px 0;
+  }
+  .collage {
+    width: 101%;
+  }
+}
+@media (max-width: 540px) {
+  .hero {
+    padding-top: 105px;
+    padding-bottom: 65px;
+    gap: 40px;
+  }
+  .copy p {
+    font-size: 16px;
+  }
+}

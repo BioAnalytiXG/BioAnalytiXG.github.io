@@ -59,23 +59,19 @@ export const productNav: NavItem[] = [
   },
 ];
 
-/**
- * The single navigation-item source for the navbar and mobile drawer.
- * The primary CTA (see `mainNavCta`) is rendered separately and is NOT part of
- * this list, so the navbar shows exactly one CTA button (Requirement 2.1).
- */
+/** Primary links shared by the desktop and mobile menus. */
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Products", href: "/product", children: productNav },
-  { label: "Press", href: "/press" },
+  { label: "Our team", href: "/about" },
+  { label: "Orasis AI", href: "/product" },
+  { label: "Partnerships", href: "/data-partner" },
   { label: "Careers", href: "/careers" },
+  { label: "News", href: "/press" },
 ];
 
 /** The single primary CTA in the navbar / mobile drawer. */
 export const mainNavCta: NavCta = {
   label: "Contact Us",
-  href: "/#contact",
+  href: "/contact",
 };
 
 /** Footer link groups (legal links are surfaced separately, see `legalNav`). */
@@ -92,7 +88,7 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
       { label: "About", href: "/about" },
       { label: "Press", href: "/press" },
       { label: "Careers", href: "/careers" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
       { label: "Privacy", href: "/privacy-policy" },
       { label: "Terms", href: "/terms-conditions" },
     ],
@@ -189,6 +185,7 @@ export type RouteKey =
   | "dataPartner"
   | "press"
   | "careers"
+  | "contact"
   | "privacy"
   | "terms"
   | "notFound";
@@ -249,6 +246,14 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
       "Meet the team building Orasis AI and join the BioAnalytiX talent pool for future roles in medical imaging software.",
     path: "/careers",
     ogImage: "/share/careers",
+    ogType: "website",
+    twitterCard: "summary_large_image",
+  },
+  contact: {
+    title: "Contact BioAnalytiX",
+    description: "Contact our team in Thessaloniki about Orasis AI, hospital partnerships, careers and media inquiries.",
+    path: "/contact",
+    ogImage: "/share/contact",
     ogType: "website",
     twitterCard: "summary_large_image",
   },
@@ -369,7 +374,7 @@ export const pressArticles: PressArticle[] = [
       "",
       "## About BioAnalytiX",
       "",
-      "Founded in March 2024 and headquartered in Thessaloniki, Greece, BioAnalytiX builds AI products for healthcare. Our flagship product, **Orasis AI**, is an AI-assisted platform that helps radiologists analyze brain CT scans faster and with greater accuracy, reducing time-to-diagnosis for critical conditions.",
+      "Founded in March 2024 and headquartered in Thessaloniki, Greece, BioAnalytiX builds AI products for healthcare. We’re developing **Orasis AI** to support radiologists reviewing non-contrast head CT scans.",
       "",
       "BioAnalytiX has previously been recognized in the Forbes Greece \u201830 Under 30\u2019 list, won first place at Ennovation 2024 and YERAME 2024, and placed second at InnoHealth 2024. The company holds strategic partnerships with the General Hospital of Larissa and ACTA Lab.",
       "",
@@ -440,7 +445,7 @@ export const pressArticles: PressArticle[] = [
       "This honor celebrates our team's dedication to transforming healthcare through cutting-edge AI technology. Being named among Greece's most promising young innovators validates our mission to make advanced medical diagnostics accessible and accurate for healthcare professionals worldwide.",
       "",
       "## Our Journey So Far",
-      "Since our founding in March 2024, BioAnalytiX has been at the forefront of developing AI-powered solutions for medical imaging analysis. Our flagship product focuses on brain CT scan analysis, helping radiologists detect anomalies with unprecedented accuracy and speed.",
+      "Since our founding in March 2024, BioAnalytiX has been at the forefront of developing AI-powered solutions for medical imaging analysis. Our flagship product focuses on brain CT scan analysis, with the goal of helping radiologists review potential findings.",
       "",
       "## What This Means for Healthcare",
       "This recognition amplifies our commitment to:",

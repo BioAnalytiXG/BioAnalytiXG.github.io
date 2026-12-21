@@ -15,7 +15,7 @@ import { absoluteUrl, siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Press Releases",
   description:
-    "Browse every BioAnalytiX press release — partnerships, awards, funding, and milestones — filterable by category, type, and date.",
+    "Browse every BioAnalytiX press release — partnerships, awards, funding, and milestones — filterable by category and date.",
   alternates: { canonical: absoluteUrl("/press/releases") },
   openGraph: {
     type: "website",
@@ -38,16 +38,13 @@ export const metadata: Metadata = {
 export default function PressReleasesPage() {
   return (
     <>
-      <Breadcrumbs trail={[["Press", "/press"], ["Press releases", "/press/releases"]]} />
-      <PressListing
-        crumb="Press releases"
-        eyebrow="Press releases"
-        titleLead="All press"
-        titleAccent="releases."
-        subtitle="Announcements, partnerships, awards, and milestones from our work bringing AI into healthcare."
-        items={getReleaseItems()}
-        emptyLabel="No releases match your filters."
+      <Breadcrumbs
+        trail={[
+          ["Press", "/press"],
+          ["Press releases", "/press/releases"],
+        ]}
       />
+      <PressListing items={getReleaseItems()} />
     </>
   );
 }

@@ -1,12 +1,12 @@
 import { ArticleData, Breadcrumbs } from "@/components/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Dot, Sibling, TextLink } from "@/components/editorial/shared";
 
-import { CtaSection } from "@/components/sections/cta-section";
+import { Sources } from "@/components/press/story";
 import {
   absoluteUrl,
   getPressArticle,
@@ -65,9 +65,7 @@ function renderInline(text: string): ReactNode {
     <>
       {parts.map((part, i) =>
         part.startsWith("**") && part.endsWith("**") ? (
-          <strong key={i} className="font-semibold text-foreground">
-            {part.slice(2, -2)}
-          </strong>
+          <strong key={i}>{part.slice(2, -2)}</strong>
         ) : (
           part
         ),
@@ -84,10 +82,12 @@ function renderInline(text: string): ReactNode {
  * - `---` horizontal rule
  * - `**bold**` inline emphasis
  * - Plain paragraphs
- * - Lines containing only `FOR IMMEDIATE RELEASE` styled as an eyebrow label
+ * - The page header already supplies the release title and date.
  */
 function renderBody(body: string): ReactNode[] {
-  const lines = body.split("\n");
+  const lines = body
+    .replace(/^FOR IMMEDIATE RELEASE\n+## .+\n+/, "")
+    .split("\n");
   const blocks: ReactNode[] = [];
   let listItems: string[] = [];
   let quoteLines: string[] = [];
@@ -98,10 +98,7 @@ function renderBody(body: string): ReactNode[] {
     const items = listItems;
     listItems = [];
     blocks.push(
-      <ul
-        key={`ul-${key++}`}
-        className="my-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-muted marker:text-primary"
-      >
+      <ul key={`ul-${key++}`}>
         {items.map((it, i) => (
           <li key={i}>{renderInline(it)}</li>
         ))}
@@ -114,14 +111,9 @@ function renderBody(body: string): ReactNode[] {
     const content = quoteLines;
     quoteLines = [];
     blocks.push(
-      <blockquote
-        key={`bq-${key++}`}
-        className="my-6 border-l-4 border-primary pl-5"
-      >
+      <blockquote key={`bq-${key++}`}>
         {content.map((line, i) => (
-          <p key={i} className="text-base italic leading-relaxed text-muted">
-            {renderInline(line)}
-          </p>
+          <p key={i}>{renderInline(line)}</p>
         ))}
       </blockquote>,
     );
@@ -142,27 +134,19 @@ function renderBody(body: string): ReactNode[] {
 
     if (line === "---") {
       flushAll();
-      blocks.push(<hr key={`hr-${key++}`} className="my-8 border-border" />);
+      blocks.push(<hr key={`hr-${key++}`} />);
       continue;
     }
 
     if (line.startsWith("### ")) {
       flushAll();
-      blocks.push(
-        <h3 key={`h3-${key++}`} className="mt-8 text-foreground">
-          {renderInline(line.slice(4))}
-        </h3>,
-      );
+      blocks.push(<h3 key={`h3-${key++}`}>{renderInline(line.slice(4))}</h3>);
       continue;
     }
 
     if (line.startsWith("## ")) {
       flushAll();
-      blocks.push(
-        <h2 key={`h2-${key++}`} className="mt-10 text-foreground">
-          {renderInline(line.slice(3))}
-        </h2>,
-      );
+      blocks.push(<h2 key={`h2-${key++}`}>{renderInline(line.slice(3))}</h2>);
       continue;
     }
 
@@ -180,24 +164,7 @@ function renderBody(body: string): ReactNode[] {
 
     flushAll();
 
-    // "FOR IMMEDIATE RELEASE" eyebrow treatment
-    if (line === "FOR IMMEDIATE RELEASE") {
-      blocks.push(
-        <p
-          key={`eyebrow-${key++}`}
-          className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink"
-        >
-          {line}
-        </p>,
-      );
-      continue;
-    }
-
-    blocks.push(
-      <p key={`p-${key++}`} className="mt-4 text-base leading-relaxed text-muted">
-        {renderInline(line)}
-      </p>,
-    );
+    blocks.push(<p key={`p-${key++}`}>{renderInline(line)}</p>);
   }
   flushAll();
   return blocks;
@@ -214,78 +181,66 @@ export default async function PressReleasePage({
 
   const image = articleImage(article.slug);
 
+  const index = pressArticles.indexOf(article);
+  const next = pressArticles[(index + 1) % pressArticles.length];
   return (
     <>
-      <Breadcrumbs trail={[["Press", "/press"], ["Releases", "/press/releases"], [article.title, `/press/releases/${article.slug}`]]} />
-      <ArticleData article={article} image={image ?? `/share/${article.slug}`} />
-      <article className="py-16 md:py-24">
-        <div className="container">
-          <div className="mx-auto max-w-3xl">
-            <Link
-              href="/press/releases"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              <ArrowLeft aria-hidden className="size-4" />
-              All press releases
-            </Link>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.08em]">
-              <span className="text-brand-ink">{article.category}</span>
-              <span aria-hidden className="text-border">•</span>
-              <time dateTime={article.date} className="text-muted">
-                {article.dateLabel}
-              </time>
-            </div>
-
-            <h1 className="mt-4 text-foreground">{article.title}</h1>
-            <p className="mt-6 text-xl leading-relaxed text-muted">{article.excerpt}</p>
-
-            {image ? (
-              <div className="mt-8 relative overflow-hidden rounded-xl border border-border aspect-[4/3]">
-                <Image
-                  fill
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  src={image}
-                  alt={article.title}
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            ) : null}
-
-            <aside className="mt-6 rounded-xl bg-surface p-4 text-sm leading-relaxed">
-              This announcement reflects plans at the time of publication.{" "}
-              <Link href="/product#development" className="font-semibold text-brand-ink underline">Orasis AI is in development</Link>
-              {" "}and is not available for clinical use.
-            </aside>
-            <div className="mt-8 border-t border-border pt-8">{renderBody(article.body)}</div>
-
-            {article.sources && article.sources.length > 0 ? (
-              <div className="mt-10 border-t border-border pt-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                  Coverage
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                  {article.sources.map((s) => (
-                    <li key={s.href}>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline"
-                      >
-                        {s.label}
-                        <ArrowUpRight aria-hidden className="size-4" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+      <Breadcrumbs
+        trail={[
+          ["Press", "/press"],
+          ["Releases", "/press/releases"],
+          [article.title, `/press/releases/${article.slug}`],
+        ]}
+      />
+      <ArticleData
+        article={article}
+        image={image ?? `/share/${article.slug}`}
+      />
+      <section className="wash intro articlehead">
+        <TextLink href="/press/releases">Press releases</TextLink>
+        <h1>{article.title}</h1>
+        <Dot>
+          <time dateTime={article.date}>{article.dateLabel}</time> ·{" "}
+          {article.category}
+        </Dot>
+      </section>
+      <section className="reading pad">
+        <aside>
+          {image && (
+            <Image
+              src={image}
+              alt={article.title}
+              width={480}
+              height={550}
+              sizes="(max-width:850px) 80vw,25vw"
+            />
+          )}
+          {article.sources && (
+            <>
+              <Dot>Media coverage</Dot>
+              <Sources sources={article.sources} />
+            </>
+          )}
+          <TextLink href="/contact">Press inquiries</TextLink>
+        </aside>
+        <article>
+          {renderBody(article.body)}
+          <div className="note">
+            Orasis AI is in development and unavailable for clinical use.
+            <TextLink href="/product#development">
+              Current product status
+            </TextLink>
           </div>
-        </div>
-      </article>
-
-      <CtaSection />
+        </article>
+      </section>
+      <Sibling
+        label={
+          index === pressArticles.length - 1 ? "Latest release" : "Next release"
+        }
+        href={`/press/releases/${next.slug}`}
+      >
+        {next.title}
+      </Sibling>
     </>
   );
 }

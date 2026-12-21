@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 
-import PillNavbar from "@/components/navbar";
+import Navbar from "@/components/navbar";
+import { EditorialMain } from "@/components/editorial/editorial-main";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieConsent } from "@/components/cookie-consent";
 import { DEFAULT_OG_IMAGE, SITE_URL, siteConfig } from "@/lib/site-config";
 
 import "./globals.css";
+import "./editorial.css";
 
 /**
  * Manrope is self-hosted through the Next.js font pipeline: `next/font/google`
@@ -23,17 +25,18 @@ import "./globals.css";
 const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "variable",
   variable: "--font-sans",
-  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
-});
-
-const manropeDisplay = Manrope({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+  fallback: [
+    "ui-sans-serif",
+    "system-ui",
+    "-apple-system",
+    "Segoe UI",
+    "Roboto",
+    "Helvetica Neue",
+    "Arial",
+    "sans-serif",
+  ],
 });
 
 /**
@@ -55,9 +58,13 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   // Public ownership tags for the BioAnalytiX webmaster accounts.
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || "mHfs8lgFEw1mW1qRgrzOR2OSgRJYMCQXfyIJOiXd2h4",
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ||
+      "mHfs8lgFEw1mW1qRgrzOR2OSgRJYMCQXfyIJOiXd2h4",
     other: {
-      "msvalidate.01": process.env.BING_SITE_VERIFICATION || "0DEC22EE5E6A1ADB35CCD862FB74A14F",
+      "msvalidate.01":
+        process.env.BING_SITE_VERIFICATION ||
+        "0DEC22EE5E6A1ADB35CCD862FB74A14F",
     },
   },
   applicationName: siteConfig.name,
@@ -97,7 +104,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${manropeDisplay.variable}`}
+      data-scroll-behavior="smooth"
+      className={manrope.variable}
     >
       <head>
         <noscript>
@@ -108,9 +116,11 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
-        <PillNavbar />
-        <main id="main-content" className="pt-28 sm:pt-32">{children}</main>
-        <SiteFooter />
+        <div className="editorial" id="top">
+          <Navbar />
+          <EditorialMain>{children}</EditorialMain>
+          <SiteFooter />
+        </div>
 
         {/*
           Google Analytics is consent-gated: it loads only after the visitor

@@ -109,7 +109,7 @@ export function overview(full: boolean) {
     ["Press releases", "/press/releases"],
     ["Independent coverage", "/press/coverage"],
     ["Careers", "/careers"],
-    ["Contact", "/#contact"],
+    ["Contact", "/contact"],
     ["Privacy policy", "/privacy-policy"],
     ["Terms", "/terms-conditions"],
     ["Company JSON", "/company.json"],

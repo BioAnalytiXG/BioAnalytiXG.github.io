@@ -68,6 +68,7 @@ const pageMetadataByKey: Partial<Record<RouteKey, Metadata>> = {
   product: (await import("@/app/product/page")).metadata,
   dataPartner: (await import("@/app/data-partner/page")).metadata,
   press: (await import("@/app/press/page")).metadata,
+  contact: (await import("@/app/contact/page")).metadata,
   careers: (await import("@/app/careers/page")).metadata,
   privacy: (await import("@/app/privacy-policy/page")).metadata,
   terms: (await import("@/app/terms-conditions/page")).metadata,
@@ -109,7 +110,7 @@ function isRootedAbsoluteUrl(value: unknown): boolean {
 
 describe("Property 6: SEO completeness — title & description (Req 8.1)", () => {
   it("covers every current page and excludes retired product routes", () => {
-    expect(ALL_ROUTE_KEYS).toHaveLength(9);
+    expect(ALL_ROUTE_KEYS).toHaveLength(10);
     for (const { path } of Object.values(routeMetadata)) {
       expect(["/kipo", "/beta", "/products"]).not.toContain(path);
     }

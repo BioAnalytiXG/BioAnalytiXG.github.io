@@ -3,11 +3,15 @@
 import * as React from "react";
 import Link from "next/link";
 import Script from "next/script";
-import { Cookie } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useReportWebVitals } from "next/web-vitals";
-import { aiReferrer, CONSENT_KEY, GA_MEASUREMENT_ID, trackWithConsent } from "@/lib/analytics";
+import {
+  aiReferrer,
+  CONSENT_KEY,
+  GA_MEASUREMENT_ID,
+  trackWithConsent,
+} from "@/lib/analytics";
 
 /** Custom event other UI (e.g. a footer link) dispatches to re-open the banner. */
 export const COOKIE_SETTINGS_EVENT = "ba:cookie-settings";
@@ -76,7 +80,11 @@ export function CookieConsent() {
 }
 
 /** Loads GA only when consent is granted, with IP anonymization and no ad signals. */
-const reportVitals: Parameters<typeof useReportWebVitals>[0] = ({ name, value, rating }) => {
+const reportVitals: Parameters<typeof useReportWebVitals>[0] = ({
+  name,
+  value,
+  rating,
+}) => {
   if (name === "LCP" || name === "INP" || name === "CLS") {
     trackWithConsent("web_vital", {
       metric_name: name,
@@ -146,34 +154,29 @@ function ConsentBanner({
     <div
       role="dialog"
       aria-label="Cookie consent"
-      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-2xl rounded-2xl border border-border bg-background/95 p-5 shadow-lg backdrop-blur-sm"
+      className="fixed bottom-4 left-4 z-[70] w-[calc(100%-2rem)] max-w-sm rounded-xl border border-border bg-card/95 p-5 text-foreground shadow-lg backdrop-blur-md"
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <span
-          aria-hidden
-          className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
+      <p className="text-sm leading-relaxed">
+        We use optional analytics cookies to understand how visitors use the
+        site.{" "}
+        <Link href="/privacy-policy" className="underline underline-offset-4">
+          Privacy policy
+        </Link>
+      </p>
+      <div className="mt-4 flex gap-3">
+        <Button
+          variant="outline"
+          className="flex-1 rounded-md border-foreground bg-transparent"
+          onClick={onDecline}
         >
-          <Cookie className="size-5" />
-        </span>
-        <p className="flex-1 text-sm leading-relaxed text-muted">
-          We use cookies to understand site usage and improve your experience.
-          Analytics cookies are only set with your consent. Read our{" "}
-          <Link
-            href="/privacy-policy"
-            className="font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-        <div className="flex shrink-0 gap-2">
-          <Button variant="outline" size="sm" className="rounded-full" onClick={onDecline}>
-            Decline
-          </Button>
-          <Button size="sm" className="rounded-full" onClick={onAccept}>
-            Accept
-          </Button>
-        </div>
+          Decline
+        </Button>
+        <Button
+          className="flex-1 rounded-md bg-foreground text-background hover:bg-primary"
+          onClick={onAccept}
+        >
+          Accept
+        </Button>
       </div>
     </div>
   );

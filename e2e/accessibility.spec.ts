@@ -29,12 +29,19 @@ const WCAG_AA_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] as const;
 const SITE_ORIGIN = "https://www.bioanalytix.info";
 
 /**
- * Key routes scanned for accessibility. Covers the home page (which hosts the
- * `#contact` form area), the standalone marketing pages, and the careers page
+ * Key routes scanned for accessibility. Covers the home page, contact page, the standalone marketing pages, and the careers page
  * (which embeds the beta-application form). The contact area is additionally
  * scanned in isolation below.
  */
-const A11Y_ROUTES = ["/", "/about", "/product", "/press", "/careers"] as const;
+const A11Y_ROUTES = [
+  "/",
+  "/about",
+  "/product",
+  "/press",
+  "/contact",
+  "/data-partner",
+  "/careers",
+] as const;
 
 test.describe("accessibility (axe, WCAG A & AA)", () => {
   for (const route of A11Y_ROUTES) {
@@ -55,20 +62,20 @@ test.describe("accessibility (axe, WCAG A & AA)", () => {
     });
   }
 
-  test("the #contact form area has no automated WCAG A/AA violations", async ({
+  test("the #apply form area has no automated WCAG A/AA violations", async ({
     page,
   }) => {
-    await page.goto("/#contact");
+    await page.goto("/contact");
     await page.waitForLoadState("networkidle");
 
     const results = await new AxeBuilder({ page })
-      .include("#contact")
+      .include("#apply")
       .withTags([...WCAG_AA_TAGS])
       .analyze();
 
     expect(
       results.violations,
-      formatViolations("#contact", results.violations),
+      formatViolations("#apply", results.violations),
     ).toEqual([]);
   });
 });
@@ -80,6 +87,8 @@ const SEO_ROUTES = [
   "/product",
   "/press",
   "/careers",
+  "/contact",
+  "/data-partner",
   "/privacy-policy",
   "/terms-conditions",
 ] as const;
@@ -119,10 +128,7 @@ test.describe("SEO metadata presence (rendered <head>)", () => {
         "og:image",
         "og:url",
       ]) {
-        const content = await metaContent(
-          page,
-          `meta[property="${property}"]`,
-        );
+        const content = await metaContent(page, `meta[property="${property}"]`);
         expect(content, `${property} for ${route}`).not.toBeNull();
         expect(
           (content as string).length,
@@ -180,9 +186,7 @@ function formatViolations(
     (v) =>
       `  - [${v.id}] ${v.help} (${v.nodes.length} node${
         v.nodes.length === 1 ? "" : "s"
-      }: ${v.nodes
-        .map((n) => JSON.stringify(n.target))
-        .join(", ")})`,
+      }: ${v.nodes.map((n) => JSON.stringify(n.target)).join(", ")})`,
   );
   return `Accessibility violations on ${label}:\n${lines.join("\n")}`;
 }

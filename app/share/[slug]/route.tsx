@@ -13,11 +13,13 @@ const cards = [
     title: "Orasis AI for brain CT review",
     label: "MVP in development",
   },
-  ...(["about", "dataPartner", "press", "careers"] as const).map((slug) => ({
-    slug,
-    title: routeMetadata[slug].title,
-    label: "Medical imaging AI",
-  })),
+  ...(["about", "dataPartner", "press", "careers", "contact"] as const).map(
+    (slug) => ({
+      slug,
+      title: routeMetadata[slug].title,
+      label: "Medical imaging AI",
+    }),
+  ),
   ...pressArticles.map(({ slug, title, dateLabel }) => ({
     slug,
     title,

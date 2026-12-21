@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import {
+  ActionLink,
+  TextLink,
+  Dot,
+  Sibling,
+} from "@/components/editorial/shared";
 import { Breadcrumbs, TeamData } from "@/components/structured-data";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 import { teamMembers } from "@/lib/team";
@@ -42,8 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MemberPage({ params }: Props) {
   const member = await getMember(params);
+  const next =
+    teamMembers[(teamMembers.indexOf(member) + 1) % teamMembers.length];
   return (
-    <article className="container max-w-5xl py-12 md:py-24">
+    <>
       <Breadcrumbs
         trail={[
           ["About", "/about"],
@@ -51,56 +58,36 @@ export default async function MemberPage({ params }: Props) {
         ]}
       />
       <TeamData member={member} />
-      <Link
-        href="/about#team"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink hover:underline"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> Meet the team
-      </Link>
-      <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_1.7fr] md:gap-16">
-        <div className="relative aspect-[4/5] max-w-xs overflow-hidden rounded-2xl bg-surface">
-          <Image
-            src={member.image}
-            alt={member.name}
-            fill
-            priority
-            sizes="320px"
-            className="object-cover object-top"
-          />
-        </div>
+      <section className="wash person">
         <div>
-          <p className="text-sm font-semibold text-brand-ink">{member.role}</p>
-          <h1 className="mt-3 break-words text-4xl font-bold tracking-tight sm:text-5xl">
-            {member.name}
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted">
-            {member.bio}
-          </p>
-          <ul className="my-6 flex flex-wrap gap-2">
-            {member.expertise.map((area) => (
-              <li
-                key={area}
-                className="rounded-full bg-surface px-3 py-1 text-sm"
-              >
-                {area}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-5 text-sm font-semibold text-brand-ink">
-            <Link href="/product" className="hover:underline">
-              Explore Orasis AI
-            </Link>
-            {member.linkedin && (
-              <a
-                href={member.linkedin}
-                className="inline-flex items-center gap-1 hover:underline"
-              >
-                LinkedIn <ArrowUpRight aria-hidden className="size-4" />
-              </a>
-            )}
-          </div>
+          <TextLink href="/about#team">Our team</TextLink>
+          <h1>{member.name}</h1>
+          <p className="role">{member.role}</p>
+          <p>{member.bio}</p>
+          {member.linkedin && (
+            <ActionLink href={member.linkedin}>LinkedIn</ActionLink>
+          )}
         </div>
-      </div>
-    </article>
+        <Image
+          src={member.image}
+          alt={member.name}
+          width={600}
+          height={750}
+          sizes="(max-width:850px) 88vw,40vw"
+          preload
+        />
+      </section>
+      <section className="pad split">
+        <Dot>Areas of expertise</Dot>
+        <ul className="skills">
+          {member.expertise.map((area) => (
+            <li key={area}>{area}</li>
+          ))}
+        </ul>
+      </section>
+      <Sibling label="Next profile" href={`/about/${next.slug}`}>
+        {next.name}
+      </Sibling>
+    </>
   );
 }
