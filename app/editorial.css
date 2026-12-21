@@ -132,6 +132,8 @@
   /* Keep the hero background flush with the top of the viewport. */
   margin-bottom: calc(-1 * var(--nav-height));
   padding: 0 2.45vw;
+  /* iOS Safari uses the pinned header's own tint for the status bar. */
+  background-color: rgb(255 255 255 / 1%);
 }
 .editorial .nav-blur {
   position: absolute;
@@ -151,8 +153,7 @@
   }
   .editorial .nav-blur::after {
     content: "";
-    background: linear-gradient(rgb(255 255 255 / 5%), transparent)
-      rgb(255 255 255 / 1%);
+    background: linear-gradient(rgb(255 255 255 / 5%), transparent);
   }
   /* Overlap the blur bands so the lower edge fades into the page. */
   .editorial .nav-blur span {
@@ -642,6 +643,9 @@
     --nav-height: 70px;
   }
   .editorial header {
+    position: fixed;
+    inset-inline: 0;
+    margin-bottom: 0;
     padding: 0 var(--side);
   }
   .editorial .menu {
