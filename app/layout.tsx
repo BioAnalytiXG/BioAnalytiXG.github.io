@@ -53,11 +53,12 @@ export const metadata: Metadata = {
     template: siteConfig.titleTemplate,
   },
   description: siteConfig.description,
+  // Public ownership tags for the BioAnalytiX webmaster accounts.
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
-    other: process.env.BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
-      : undefined,
+    google: process.env.GOOGLE_SITE_VERIFICATION || "mHfs8lgFEw1mW1qRgrzOR2OSgRJYMCQXfyIJOiXd2h4",
+    other: {
+      "msvalidate.01": process.env.BING_SITE_VERIFICATION || "0DEC22EE5E6A1ADB35CCD862FB74A14F",
+    },
   },
   applicationName: siteConfig.name,
   alternates: {
