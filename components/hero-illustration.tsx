@@ -14,6 +14,12 @@
  * ~7% / ~14% and shifted down. UI content is drawn in each slab's local space
  * (x along the back edge, y down the left edge) so it sits flush on the glass.
  */
+const brainOutline =
+  "M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 " +
+  "C654 286 636 293 619 291 C611 309 589 317 573 309 Q565 313 557 309 " +
+  "C541 317 519 309 511 291 C494 293 476 286 464 270 C446 256 440 230 450 210 " +
+  "C444 182 462 152 486 134 C510 116 542 112 565 122 Z";
+
 export function HeroIllustration({ className }: { className?: string }) {
   return (
     <svg
@@ -30,11 +36,11 @@ export function HeroIllustration({ className }: { className?: string }) {
           <stop offset="1" stopColor="#e8f1ef" stopOpacity="0.74" />
         </linearGradient>
 
-        {/* Brain volume — medium base so the light gyri "worms" read as bumps */}
+        {/* Brain volume and soft mint tint */}
         <radialGradient id="brainBody" cx="0.4" cy="0.3" r="0.92">
-          <stop offset="0" stopColor="#e2eaea" />
-          <stop offset="0.55" stopColor="#d2dcdc" />
-          <stop offset="1" stopColor="#bac5c5" />
+          <stop offset="0" stopColor="#fbfdfd" />
+          <stop offset="0.55" stopColor="#ebf1f0" />
+          <stop offset="1" stopColor="#c1d2cf" />
         </radialGradient>
         <linearGradient id="brainShade" x1="0.2" y1="0.1" x2="0.85" y2="1">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
@@ -70,10 +76,38 @@ export function HeroIllustration({ className }: { className?: string }) {
           <feGaussianBlur stdDeviation="2" />
         </filter>
 
-        {/* Organic warp for the fold lines — breaks the regular striping */}
-        <filter id="brainWobble" x="-15%" y="-15%" width="130%" height="130%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="w" />
-          <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        {/* Short branching sulci follow the curvature of each hemisphere. */}
+        <path
+          id="brainFolds"
+          d="M518 116 C522 135 538 128 546 138 S549 155 540 160
+             M565 141 Q557 141 551 148
+             M483 134 C491 143 506 133 516 146 S521 169 535 176 Q544 181 552 175
+             M517 148 C507 156 496 151 490 160 S482 176 465 173
+             M450 201 C461 190 478 200 489 186 S498 170 507 170
+             M474 195 Q483 213 503 204 T535 202 Q544 210 555 200
+             M513 185 Q526 187 529 198
+             M443 232 C461 219 466 232 481 226 S495 217 504 222
+             M565 231 Q553 236 545 226 C536 214 520 221 518 235 S505 256 494 249
+             M459 263 C466 249 478 255 486 241
+             M488 287 C492 266 517 279 528 258 S544 249 550 252
+             M566 269 Q556 258 538 270
+             M596 117 C589 132 574 123 578 150 Q580 161 593 161
+             M635 126 C623 144 611 128 602 143 S605 172 590 181 Q582 187 575 182
+             M661 151 C647 154 639 143 625 155 Q617 163 621 174
+             M638 166 C638 185 660 173 673 192
+             M565 208 C578 197 590 212 602 199 S617 183 632 192 Q643 199 647 207
+             M682 208 C663 201 663 218 649 221 S629 209 615 216
+             M612 216 C599 235 587 214 577 229
+             M684 245 C666 251 664 233 647 239 Q631 244 635 256
+             M619 233 C616 245 624 250 615 260 S592 263 587 276
+             M565 255 C579 248 585 256 594 245
+             M656 282 C651 264 633 276 623 260"
+        />
+        <filter id="foldDepth">
+          <feGaussianBlur stdDeviation="3.3" />
+        </filter>
+        <filter id="foldEdge">
+          <feGaussianBlur stdDeviation="1.1" />
         </filter>
 
         {/* Procedural 3D bump shading: fractal noise lit from upper-left.
@@ -95,9 +129,37 @@ export function HeroIllustration({ className }: { className?: string }) {
           <feComposite in="sl" in2="SourceAlpha" operator="in" />
         </filter>
 
+        <filter id="cerebellarShadow" x="-20%" y="-100%" width="140%" height="300%">
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+        {/* Fine, curved folia sit underneath the larger cerebral folds. */}
+        <radialGradient id="cerebellarShade" cx=".49" cy=".52" r=".63">
+          <stop stopColor="#edf5f2" />
+          <stop offset=".65" stopColor="#d2e3df" />
+          <stop offset="1" stopColor="#9bafae" />
+        </radialGradient>
+        <path
+          id="cerebellarFolia"
+          d="M518 294 Q535 295 554 283
+             M521 299 C532 302 544 297 555 290
+             M527 304 Q540 308 555 297
+             M536 309 Q544 311 554 304"
+        />
+        <g id="cerebellarHalf">
+          <path
+            d="M511 291 C531 292 547 279 561 276 C554 285 561 300 557 309
+               C541 317 519 309 511 291Z"
+            fill="url(#cerebellarShade)"
+          />
+          <g fill="none" strokeLinecap="round" filter="url(#foldEdge)">
+            <use href="#cerebellarFolia" stroke="#688884" strokeWidth="2.3" opacity=".55" />
+            <use href="#cerebellarFolia" stroke="white" strokeWidth="2.2" opacity=".73" y="2.4" />
+          </g>
+        </g>
+
         {/* Brain silhouette (top view) — clips all interior detail */}
         <clipPath id="brainClip">
-          <path d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 C564 316 558 314 554 306 C540 312 524 304 518 290 C498 294 476 286 464 270 C446 256 440 230 450 210 C444 182 462 152 486 134 C510 116 542 112 565 122 Z" />
+          <path d={brainOutline} />
         </clipPath>
 
         {/* Reusable 4-point sparkle */}
@@ -240,161 +302,42 @@ export function HeroIllustration({ className }: { className?: string }) {
       <g transform="translate(0 -4)">
         {/* body base (medium tone) */}
         <path
-          d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 C564 316 558 314 554 306 C540 312 524 304 518 290 C498 294 476 286 464 270 C446 256 440 230 450 210 C444 182 462 152 486 134 C510 116 542 112 565 122 Z"
+          d={brainOutline}
           fill="url(#brainBody)"
           filter="url(#brainShadow)"
         />
 
         <g clipPath="url(#brainClip)">
-          {/* soft ambient occlusion where the cerebellum meets the cerebrum */}
+          {/* Subtle texture beneath the folds */}
           <path
-            d="M470 266 C520 280 612 280 664 264"
-            fill="none"
-            stroke="#8a9897"
-            strokeWidth="10"
-            strokeLinecap="round"
-            opacity="0.18"
-            filter="url(#blurSm)"
-          />
-
-          {/* Fold structure (worms + grooves), warped by turbulence for an
-              organic, irregular look; clipped, so strokes may overshoot. */}
-          <g filter="url(#brainWobble)">
-          <g stroke="#eef3f2" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none">
-            {/* right hemisphere — primary worms */}
-            <path d="M568 133 C590 129 604 140 620 138 C640 136 654 150 670 150" />
-            <path d="M568 144 C588 141 602 152 620 150 C640 148 656 160 672 162" />
-            <path d="M569 156 C590 153 606 163 622 162 C642 160 656 172 670 176" />
-            <path d="M569 168 C588 165 604 176 622 174 C642 172 658 184 672 188" />
-            <path d="M570 180 C590 177 606 187 624 186 C644 184 660 196 674 200" />
-            <path d="M571 192 C590 189 606 200 624 198 C644 197 660 208 676 212" />
-            <path d="M572 204 C592 201 608 211 626 210 C646 208 662 220 676 224" />
-            <path d="M573 216 C592 213 608 224 626 222 C646 221 662 232 674 236" />
-            <path d="M575 228 C594 225 610 235 628 234 C646 233 660 244 672 248" />
-            <path d="M577 240 C594 237 610 247 628 246 C644 245 658 254 668 258" />
-            <path d="M580 252 C596 250 610 259 626 258 C640 257 652 266 662 268" />
-            <path d="M584 264 C598 262 612 270 624 270 C636 269 646 276 654 278" />
-            <path d="M588 276 C600 274 612 281 622 281 C632 281 640 286 646 288" />
-            <path d="M580 128 C600 126 616 134 628 146" />
-            <path d="M598 132 C614 138 624 150 628 164" />
-            <path d="M612 150 C620 164 614 178 622 192" />
-            <path d="M640 170 C650 184 644 198 652 212" />
-            <path d="M626 200 C634 214 628 226 636 238" />
-            <path d="M600 218 C606 230 600 242 606 252" />
-            {/* left hemisphere — primary worms */}
-            <path d="M562 133 C540 129 526 140 510 138 C490 136 476 150 460 150" />
-            <path d="M562 144 C542 141 528 152 510 150 C490 148 474 160 458 162" />
-            <path d="M561 156 C540 153 524 163 508 162 C488 160 474 172 460 176" />
-            <path d="M561 168 C542 165 526 176 508 174 C488 172 472 184 458 188" />
-            <path d="M560 180 C540 177 524 187 506 186 C486 184 470 196 456 200" />
-            <path d="M559 192 C540 189 524 200 506 198 C486 197 470 208 454 212" />
-            <path d="M558 204 C538 201 522 211 504 210 C484 208 468 220 454 224" />
-            <path d="M557 216 C538 213 522 224 504 222 C484 221 468 232 456 236" />
-            <path d="M555 228 C536 225 520 235 502 234 C484 233 470 244 458 248" />
-            <path d="M553 240 C536 237 520 247 502 246 C486 245 472 254 462 258" />
-            <path d="M550 252 C534 250 520 259 504 258 C490 257 478 266 468 268" />
-            <path d="M546 264 C532 262 518 270 506 270 C494 269 484 276 476 278" />
-            <path d="M542 276 C530 274 518 281 508 281 C498 281 490 286 484 288" />
-            <path d="M550 128 C530 126 514 134 502 146" />
-            <path d="M532 132 C516 138 506 150 502 164" />
-            <path d="M518 150 C510 164 516 178 508 192" />
-            <path d="M490 170 C480 184 486 198 478 212" />
-            <path d="M504 200 C496 214 502 226 494 238" />
-            <path d="M530 218 C524 230 530 242 524 252" />
-          </g>
-
-          {/* finer secondary worms woven between primaries */}
-          <g stroke="#e7efed" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
-            <path d="M569 138 C590 135 606 146 624 144 C644 143 660 154 674 156" />
-            <path d="M570 162 C590 159 606 170 626 168 C646 167 662 178 676 180" />
-            <path d="M572 186 C592 183 608 194 628 192 C648 191 664 202 678 206" />
-            <path d="M574 210 C594 207 610 218 628 217 C648 216 662 226 674 230" />
-            <path d="M578 234 C596 231 612 241 630 240 C646 239 660 248 670 252" />
-            <path d="M584 258 C598 256 612 264 626 264 C638 263 648 270 656 272" />
-            <path d="M561 138 C540 135 524 146 506 144 C486 143 470 154 456 156" />
-            <path d="M560 162 C540 159 524 170 504 168 C484 167 468 178 454 180" />
-            <path d="M558 186 C538 183 522 194 502 192 C482 191 466 202 452 206" />
-            <path d="M556 210 C536 207 520 218 502 217 C482 216 468 226 456 230" />
-            <path d="M552 234 C534 231 518 241 500 240 C484 239 470 248 460 252" />
-            <path d="M546 258 C532 256 518 264 504 264 C492 263 482 270 474 272" />
-          </g>
-
-          {/* dark grooves carving the sulci */}
-          <g fill="none" stroke="#a4afae" strokeWidth="1.2" strokeLinecap="round" opacity="0.42">
-            <path d="M569 150 C590 147 606 158 626 156 C646 155 662 166 676 168" />
-            <path d="M571 174 C590 171 606 182 626 180 C646 179 662 190 676 194" />
-            <path d="M573 198 C592 195 608 206 628 204 C648 203 664 214 676 218" />
-            <path d="M576 222 C594 219 610 230 628 228 C646 227 660 238 670 242" />
-            <path d="M582 250 C598 248 612 256 626 256 C638 255 648 262 656 264" />
-            <path d="M561 150 C540 147 524 158 504 156 C484 155 468 166 454 168" />
-            <path d="M559 174 C540 171 524 182 504 180 C484 179 468 190 454 194" />
-            <path d="M557 198 C538 195 522 206 502 204 C482 203 466 214 454 218" />
-            <path d="M554 222 C536 219 520 230 502 228 C484 227 470 238 460 242" />
-            <path d="M548 250 C534 248 520 256 504 256 C492 255 482 262 474 264" />
-          </g>
-
-          </g>
-
-          {/* organic 3D bump shading (turbulence + diffuse lighting), multiplied
-              so the noise carves real relief / shadow into the valleys */}
-          <path
-            d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 C564 316 558 314 554 306 C540 312 524 304 518 290 C498 294 476 286 464 270 C446 256 440 230 450 210 C444 182 462 152 486 134 C510 116 542 112 565 122 Z"
+            d={brainOutline}
             fill="#000000"
             filter="url(#brainBump)"
-            opacity="0.6"
+            opacity="0.22"
             style={{ mixBlendMode: "multiply" }}
           />
 
           {/* glossy speckle highlights on the gyri tops */}
           <path
-            d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 C564 316 558 314 554 306 C540 312 524 304 518 290 C498 294 476 286 464 270 C446 256 440 230 450 210 C444 182 462 152 486 134 C510 116 542 112 565 122 Z"
+            d={brainOutline}
             fill="#000000"
             filter="url(#brainSpeck)"
-            opacity="0.5"
+            opacity="0.16"
             style={{ mixBlendMode: "screen" }}
           />
-
-          {/* lit ridge highlights on the upper-left worms */}
-          <g filter="url(#brainWobble)" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.45">
-            <path d="M562 144 C542 141 528 152 510 150 C490 148 474 160 458 162" />
-            <path d="M561 156 C540 153 524 163 508 162 C488 160 474 172 460 176" />
-            <path d="M560 180 C540 177 524 187 506 186 C486 184 470 196 456 200" />
-            <path d="M518 150 C510 164 516 178 508 192" />
-            <path d="M568 144 C588 141 602 152 620 150 C640 148 656 160 672 162" opacity="0.6" />
-          </g>
 
           {/* big soft top-left highlight */}
           <ellipse cx="514" cy="166" rx="62" ry="44" fill="#ffffff" opacity="0.42" filter="url(#blurSm)" />
 
           {/* lower-right volumetric shade */}
           <path
-            d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 C564 316 558 314 554 306 C540 312 524 304 518 290 C498 294 476 286 464 270 C446 256 440 230 450 210 C444 182 462 152 486 134 C510 116 542 112 565 122 Z"
+            d={brainOutline}
             fill="url(#brainShade)"
           />
 
-          {/* cerebellum — distinct, finely folded mass (thinner worms) */}
-          <g stroke="#e6edec" strokeWidth="5" strokeLinecap="round" fill="none">
-            <path d="M510 277 C526 280 540 280 552 277" />
-            <path d="M509 285 C525 289 541 289 553 285" />
-            <path d="M510 293 C526 296 542 296 552 293" />
-            <path d="M513 300 C527 303 541 303 550 300" />
-            <path d="M516 307 C528 309 540 309 548 307" />
-            <path d="M568 277 C584 280 600 280 614 277" />
-            <path d="M568 285 C584 289 602 289 615 285" />
-            <path d="M569 293 C585 296 603 296 614 293" />
-            <path d="M572 300 C586 303 601 303 611 300" />
-            <path d="M575 307 C587 309 599 309 607 307" />
-          </g>
-          <g fill="none" stroke="#9aa5a4" strokeWidth="1.2" strokeLinecap="round" opacity="0.45">
-            <path d="M509 281 C525 285 541 285 553 281" />
-            <path d="M510 289 C526 293 542 293 552 289" />
-            <path d="M568 281 C584 285 602 285 615 281" />
-            <path d="M569 289 C585 293 603 293 614 289" />
-          </g>
-
           {/* central longitudinal fissure — soft AO + crisp line */}
           <path
-            d="M565 124 C560 150 569 178 564 206 C559 234 567 260 565 306"
+            d="M565 124 C560 150 569 178 564 206 C559 234 567 256 565 279"
             fill="none"
             stroke="#7f8d8c"
             strokeWidth="7"
@@ -403,7 +346,7 @@ export function HeroIllustration({ className }: { className?: string }) {
             filter="url(#blurSm)"
           />
           <path
-            d="M565 124 C560 150 569 178 564 206 C559 234 567 260 565 306"
+            d="M565 124 C560 150 569 178 564 206 C559 234 567 256 565 279"
             fill="none"
             stroke="#7c8a89"
             strokeWidth="2.2"
@@ -413,14 +356,38 @@ export function HeroIllustration({ className }: { className?: string }) {
 
           {/* mint-green region overlay (tints the right hemisphere) */}
           <path
-            d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 Z"
+            d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 636 293 619 291 C611 309 589 317 573 309 Q569 311 565 311 Z"
             fill="url(#brainMint)"
           />
+
+          {/* Reuse the same curves for the soft recess and the lit edge. */}
+          <g fill="none" strokeLinecap="round">
+            <use href="#brainFolds" stroke="#47746e" strokeWidth="8" opacity=".29" filter="url(#foldDepth)" />
+            <use href="#brainFolds" stroke="white" strokeWidth="4" opacity=".68"
+              transform="translate(1 3.5)" filter="url(#foldEdge)" />
+            <use href="#brainFolds" stroke="#49736e" strokeWidth="2.4" opacity=".44" filter="url(#foldEdge)" />
+          </g>
+
+          {/* The central vermis connects the two rounded lobes. */}
+          <g>
+            <path d="M550 281 Q565 270 580 281 L573 309 Q565 313 557 309Z" fill="#b9cfca" />
+            <path d="M560 285 Q565 288 570 285 M559 292 Q565 295 571 292
+                     M559 299 Q565 302 571 299 M560 306 Q565 308 570 306"
+              fill="none" stroke="#edf6f2" strokeWidth="3" strokeLinecap="round" filter="url(#foldEdge)" />
+            <use href="#cerebellarHalf" />
+            <use href="#cerebellarHalf" transform="translate(1130 0) scale(-1 1)" />
+            <path
+              d="M512 296 Q537 322 565 308 Q593 322 618 296"
+              fill="none" stroke="#688884" strokeWidth="6" opacity=".24" filter="url(#cerebellarShadow)"
+            />
+            <path d="M509 291 C533 293 550 275 565 276 C580 275 597 293 621 291"
+              fill="none" stroke="#426960" strokeWidth="5" opacity=".48" filter="url(#cerebellarShadow)" />
+          </g>
         </g>
 
         {/* crisp outer rim */}
         <path
-          d="M565 122 C588 112 620 116 644 134 C668 152 686 182 680 210 C690 230 684 256 666 270 C654 286 632 294 612 290 C606 304 590 312 576 306 C572 314 566 316 565 308 C564 316 558 314 554 306 C540 312 524 304 518 290 C498 294 476 286 464 270 C446 256 440 230 450 210 C444 182 462 152 486 134 C510 116 542 112 565 122 Z"
+          d={brainOutline}
           fill="none"
           stroke="#b4c0bf"
           strokeWidth="1.4"

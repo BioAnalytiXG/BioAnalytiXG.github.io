@@ -151,6 +151,14 @@ export const siteConfig: SiteConfig = {
   ],
 };
 
+export const partners = [
+  {
+    name: "General Hospital of Larissa",
+    image: "/images/partners/general-hospital-larissa.jpg",
+  },
+  { name: "ACTA Lab", image: "/images/partners/acta-lab.png" },
+] as const;
+
 // ---------------------------------------------------------------------------
 // Per-route SEO metadata defaults
 // ---------------------------------------------------------------------------
@@ -218,9 +226,9 @@ export const routeMetadata: Record<RouteKey, PageMetadata> = {
     twitterCard: "summary_large_image",
   },
   product: {
-    title: "Orasis AI — Our Product",
+    title: "Orasis AI for brain CT review",
     description:
-      "Discover Orasis AI, the BioAnalytiX platform for fast, accurate AI-assisted analysis of brain CT scans and medical imaging.",
+      "AI-assisted triage, detection, and reporting for non-contrast head CT. In development with the General Hospital of Larissa.",
     path: "/product",
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "website",

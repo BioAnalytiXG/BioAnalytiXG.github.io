@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { routeMetadata, absoluteUrl, siteConfig } from "@/lib/site-config";
+import { routeMetadata, absoluteUrl, partners, siteConfig } from "@/lib/site-config";
 
 /**
  * About route (`/about`) — Requirements 1.1 (one route per page) and 1.2
@@ -101,7 +101,7 @@ interface Stat {
 
 const stats: Stat[] = [
   { icon: Award, value: "5+", label: "Awards & honors, incl. Forbes 30 Under 30" },
-  { icon: Building2, value: "3", label: "Clinical & academic partners" },
+  { icon: Building2, value: String(partners.length), label: "Clinical & academic partners" },
   { icon: ShieldCheck, value: "99%+", label: "Focus on data privacy & security" },
 ];
 

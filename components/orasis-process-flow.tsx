@@ -42,7 +42,7 @@ const STEPS: Step[] = [
     icon: ScanLine,
     short: "Analyze",
     title: "AI analysis",
-    description: "OrasisAI analyzes the scan and highlights key findings.",
+    description: "Orasis AI analyzes the scan and highlights key findings.",
     Scene: AnalyzeScene,
   },
   {
@@ -321,7 +321,7 @@ function AnalyzeScene({ reduced }: { reduced: boolean }) {
     <div className="relative h-full w-full overflow-hidden bg-[#05070b]">
       <Image
         src="/images/without-heatmap.jpg"
-        alt="Non-contrast head CT being analyzed by OrasisAI"
+        alt="Non-contrast head CT being analyzed by Orasis AI"
         fill
         sizes="(max-width: 768px) 90vw, 360px"
         className="object-contain"

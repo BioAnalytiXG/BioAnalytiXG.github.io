@@ -8,6 +8,7 @@ import {
 
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import MarqueeAwards from "@/components/marquee-awards";
+import { partners } from "@/lib/site-config";
 
 /**
  * "Our impact" section.
@@ -29,7 +30,7 @@ interface Stat {
 
 const stats: Stat[] = [
   {
-    value: "3",
+    value: String(partners.length),
     label: "Clinical & academic partners collaborating with us",
     Icon: Building2,
   },

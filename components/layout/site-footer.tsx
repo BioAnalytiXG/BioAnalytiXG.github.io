@@ -9,6 +9,7 @@ import {
   type NavItem,
 } from "@/lib/site-config";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
+import { ProductFooterLinks } from "@/components/layout/product-footer-links";
 
 // Inline SVG brand icons (lucide-react dropped brand icons in v1+)
 function LinkedInIcon({ className }: { className?: string }) {
@@ -151,6 +152,12 @@ export function SiteFooter() {
                       <FooterLink item={item} />
                     </li>
                   ))}
+                  {group.heading === "Platform" && (
+                    <ProductFooterLinks>
+                      <li><FooterLink item={{ label: "Research", href: "#research" }} /></li>
+                      <li><FooterLink item={{ label: "Partner with us", href: "/data-partner" }} /></li>
+                    </ProductFooterLinks>
+                  )}
                 </ul>
               </nav>
             ))}

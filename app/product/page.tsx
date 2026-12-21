@@ -95,7 +95,7 @@ function DevelopmentNotice() {
       <div className="container flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2.5 text-center text-xs font-medium text-brand-ink">
         <Construction aria-hidden="true" className="size-4 shrink-0" />
         <span>
-          <strong className="font-semibold">OrasisAI is in active MVP development.</strong>{" "}
+          <strong className="font-semibold">Orasis AI is in active MVP development.</strong>{" "}
           Features shown are in progress and not yet available for clinical use.
         </span>
       </div>
@@ -132,14 +132,13 @@ function OrasisHero() {
             </div>
 
             <h1 className="mt-5 max-w-xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl">
-              OrasisAI — AI support for{" "}
+              Orasis AI — AI support for{" "}
               <span className="text-brand-ink">brain CT</span> review
             </h1>
 
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
               AI-assisted triage, detection, and reporting for non-contrast head
-              CT. Fast insights. Clear findings. Currently in MVP development with
-              the General Hospital of Larissa.
+              CT. In development with the General Hospital of Larissa.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -192,7 +191,7 @@ const VALUE_ITEMS: ValueItem[] = [
   {
     icon: ShieldCheck,
     title: "Clinically guided",
-    description: "Built and tested with radiologists at our partner hospital.",
+    description: "In development with hospital radiologists.",
   },
   {
     icon: Gauge,
@@ -212,12 +211,12 @@ const VALUE_ITEMS: ValueItem[] = [
   {
     icon: Lock,
     title: "Privacy-first",
-    description: "Your data is encrypted and never shared.",
+    description: "Research focuses on de-identified studies.",
   },
   {
     icon: Workflow,
-    title: "Workflow-ready",
-    description: "Seamless integration with PACS & RIS.",
+    title: "Workflow design",
+    description: "PACS and RIS integration is a design goal.",
   },
 ];
 
@@ -265,7 +264,7 @@ function HowItWorks() {
             How it works
           </p>
           <h2 className="mt-3 text-foreground">
-            AI-powered support in 4 simple steps
+            A preview of the proposed workflow
           </h2>
         </ScrollReveal>
 
@@ -285,33 +284,30 @@ function CapabilityCards() {
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container">
+        <h2 className="mb-8 text-foreground">Capabilities in development</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           <CapabilityCard
             icon={ListChecks}
             title="Triage & prioritization"
-            description="Automatically flag high-risk cases to focus on what matters most."
-            cta="Open triage queue"
+            description="Explore priority flags in an example worklist."
             mock={<TriageDemo />}
           />
           <CapabilityCard
             icon={Brain}
             title="Hemorrhage detection"
-            description="Detect and localize acute hemorrhage with high sensitivity."
-            cta="View example"
+            description="Explore how a potential hemorrhage could be highlighted for review."
             mock={<HemorrhageDemo />}
           />
           <CapabilityCard
             icon={Ruler}
             title="Mass effect & shift"
-            description="Assess mass effect, edema, and midline shift."
-            cta="See details"
+            description="Preview tools for reviewing mass effect and midline shift."
             mock={<MassEffectDemo />}
           />
           <CapabilityCard
             icon={FileText}
             title="Structured reporting"
-            description="Auto-generate consistent reports aligned with best practices."
-            cta="View sample report"
+            description="Draft structured findings for radiologist review."
             mock={<ReportDemo />}
           />
         </div>
@@ -324,13 +320,11 @@ function CapabilityCard({
   icon: Icon,
   title,
   description,
-  cta,
   mock,
 }: {
   icon: LucideIcon;
   title: string;
   description: string;
-  cta: string;
   mock: React.ReactNode;
 }) {
   return (
@@ -346,7 +340,7 @@ function CapabilityCard({
           href={COLLAB_HREF}
           className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-ink/80"
         >
-          {cta}
+          Discuss a partnership
           <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </article>
@@ -363,7 +357,7 @@ const STATUS_CARDS: { icon: LucideIcon; title: string; description: string }[] =
     icon: FlaskConical,
     title: "MVP phase",
     description:
-      "We're building and refining the core OrasisAI experience with an initial set of head-CT capabilities.",
+      "We're building and refining the core Orasis AI experience with an initial set of head-CT capabilities.",
   },
   {
     icon: Building2,
@@ -381,7 +375,7 @@ const STATUS_CARDS: { icon: LucideIcon; title: string; description: string }[] =
 
 function StatusBand() {
   return (
-    <section className="bg-surface py-16 md:py-24">
+    <section id="research" className="scroll-mt-32 bg-surface py-16 md:py-24">
       <div className="container">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-ink">
@@ -389,10 +383,10 @@ function StatusBand() {
             Current status
           </span>
           <h2 className="mt-5 text-foreground">
-            OrasisAI is in active MVP development
+            Orasis AI is in active MVP development
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            We&apos;re building OrasisAI in close collaboration with the General
+            We&apos;re building Orasis AI in close collaboration with the General
             Hospital of Larissa, validating each feature with practicing
             radiologists in real clinical workflows. The entire platform is under
             active development — everything shown here is a work in progress and
@@ -554,13 +548,13 @@ function ClosingCta() {
 
             <Brain aria-hidden="true" className="mx-auto size-9 text-brand-ink" strokeWidth={1.75} />
             <h2 className="mx-auto mt-4 max-w-2xl text-balance text-foreground">
-              Advancing brain CT care with OrasisAI
+              Advancing brain CT care with Orasis AI
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
               Support faster decisions. Improve confidence. Enhance patient care.
             </p>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
-              We collaborate with radiology teams to develop and validate OrasisAI,
+              We collaborate with radiology teams to develop and validate Orasis AI,
               with partners first in line for the clinical pilot.
             </p>
             <div className="mt-9 flex justify-center">
