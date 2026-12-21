@@ -22,12 +22,12 @@ Only use job markup on real vacancy pages.
 ## After deployment
 
 1. Run `npm run check:seo` against production. The site uses
-   [www.bioanalytix.info](https://www.bioanalytix.info/) as the canonical host.
+   [bioanalytix.io](https://bioanalytix.io/) as the canonical host.
 2. Use the existing verified property in [Google Search Console](https://search.google.com/search-console)
    and [Bing Webmaster Tools](https://www.bing.com/webmasters/). If HTML verification
    is needed, set the public meta tag content values in Vercel as
    `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`, then redeploy.
-3. Submit [the sitemap](https://www.bioanalytix.info/sitemap.xml) to both.
+3. Submit [the sitemap](https://bioanalytix.io/sitemap.xml) to both.
    Request recrawls for the homepage, About, Orasis AI and Terms pages. Inspect
    the old products path for a 308 redirect and retired product paths for a 404.
    Check the chosen canonical and monitor stale snippets after recrawling.

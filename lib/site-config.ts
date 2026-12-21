@@ -17,7 +17,7 @@
  */
 
 /** Absolute production origin. All canonical URLs are rooted here. */
-export const SITE_URL = "https://www.bioanalytix.info" as const;
+export const SITE_URL = "https://bioanalytix.io" as const;
 
 /** Google Analytics measurement id (preserved from the legacy site). */
 export const GA_MEASUREMENT_ID = "G-J5QG3LXERQ" as const;
@@ -382,7 +382,7 @@ export const pressArticles: PressArticle[] = [
       "",
       "**Media Contact:**",
       "Email: info@bioanalytix.info",
-      "Website: https://www.bioanalytix.info",
+      "Website: https://bioanalytix.io",
       "LinkedIn: https://www.linkedin.com/company/bioanalytixinc/",
     ].join("\n"),
   },

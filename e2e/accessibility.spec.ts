@@ -14,7 +14,7 @@ import { expect, test } from "@playwright/test";
  * SEO metadata presence (Requirement 8.1):
  *  - Each indexable route is asserted to render, at the level of the actual
  *    server-rendered <head>, a non-empty <title>, a meta description of
- *    50–160 characters, an absolute https://www.bioanalytix.info canonical link,
+ *    50–160 characters, an absolute https://bioanalytix.io canonical link,
  *    Open Graph title/description/image/url tags, and a
  *    `summary_large_image` Twitter card.
  *
@@ -26,7 +26,7 @@ import { expect, test } from "@playwright/test";
 const WCAG_AA_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] as const;
 
 /** Production canonical origin every canonical/OG URL must be rooted at. */
-const SITE_ORIGIN = "https://www.bioanalytix.info";
+const SITE_ORIGIN = "https://bioanalytix.io";
 
 /**
  * Key routes scanned for accessibility. Covers the home page, contact page, the standalone marketing pages, and the careers page
@@ -114,7 +114,7 @@ test.describe("SEO metadata presence (rendered <head>)", () => {
         `description length for ${route} ("${description}")`,
       ).toBeLessThanOrEqual(160);
 
-      // Canonical link is an absolute https://www.bioanalytix.info URL.
+      // Canonical link is an absolute https://bioanalytix.io URL.
       const canonical = await attr(page, 'link[rel="canonical"]', "href");
       expect(canonical, `canonical link for ${route}`).not.toBeNull();
       expect(canonical as string).toMatch(

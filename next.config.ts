@@ -85,7 +85,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "bioanalytix.info",
+        hostname: "bioanalytix.io",
       },
     ],
   },

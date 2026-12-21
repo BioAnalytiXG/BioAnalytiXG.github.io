@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 
-const canonical = "https://www.bioanalytix.info";
+const canonical = "https://bioanalytix.io";
 const base = new URL(process.argv[2] || canonical);
 const read = async (path) => {
   const request = new URL(path, base);

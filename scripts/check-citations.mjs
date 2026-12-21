@@ -56,7 +56,7 @@ for (const prompt of prompts) {
   ];
   const mentioned = /bioanalytix|orasis ai/i.test(answer);
   const cited = citations.some((url) =>
-    ["bioanalytix.info", "www.bioanalytix.info"].includes(
+    ["bioanalytix.io", "www.bioanalytix.io"].includes(
       new URL(url).hostname,
     ),
   );

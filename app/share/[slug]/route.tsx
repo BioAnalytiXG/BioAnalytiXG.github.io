@@ -117,7 +117,7 @@ export async function GET(
           </div>
         </div>
         <div style={{ fontSize: 25, color: "#45576d" }}>
-          www.bioanalytix.info
+          bioanalytix.io
         </div>
       </div>
     ),

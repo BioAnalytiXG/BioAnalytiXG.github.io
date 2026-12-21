@@ -7,7 +7,7 @@ import sitemap from "@/app/sitemap";
 describe("Search and AI discovery", () => {
   it("uses the production host and only known modification dates", () => {
     for (const { url, lastModified } of sitemap()) {
-      expect(new URL(url).origin).toBe("https://www.bioanalytix.info");
+      expect(new URL(url).origin).toBe("https://bioanalytix.io");
       const release = pressArticles.find(a => url === absoluteUrl("/press/releases/" + a.slug));
       if (release) {
         expect(lastModified).toEqual(new Date(release.updated ?? release.date));

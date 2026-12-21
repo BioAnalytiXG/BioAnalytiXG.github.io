@@ -80,7 +80,7 @@ export async function sendContactEmail(
     `BioAnalytiX — New Contact Message`,
     `${"─".repeat(40)}`,
     ``,
-    `You have received a new message through the contact form on bioanalytix.info.`,
+    `You have received a new message through the contact form on bioanalytix.io.`,
     ``,
     `NAME`,
     `${name}`,
@@ -97,7 +97,7 @@ export async function sendContactEmail(
     `${"─".repeat(40)}`,
     `To reply, respond directly to this email or write to: ${data.email}`,
     ``,
-    `BioAnalytiX · Thessaloniki, Greece · bioanalytix.info`,
+    `BioAnalytiX · Thessaloniki, Greece · bioanalytix.io`,
     `© ${new Date().getFullYear()} BioAnalytiX. All rights reserved.`,
   ].join("\n");
 
@@ -194,7 +194,7 @@ export async function sendContactEmail(
             <td style="background-color:#f8fafc;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;padding:20px 40px;text-align:center;">
               <p style="margin:0 0 4px;font-size:12px;color:#5a687c;">
                 <strong style="color:#0f172a;">BioAnalytiX</strong> &nbsp;·&nbsp; Thessaloniki, Greece &nbsp;·&nbsp;
-                <a href="https://www.bioanalytix.info" style="color:#1f7a5a;text-decoration:none;">bioanalytix.info</a>
+                <a href="https://bioanalytix.io" style="color:#1f7a5a;text-decoration:none;">bioanalytix.io</a>
               </p>
               <p style="margin:6px 0 0;font-size:11px;color:#94a3b8;">
                 © ${new Date().getFullYear()} BioAnalytiX. This email was sent because someone submitted the contact form on your website.
@@ -236,12 +236,12 @@ export async function sendContactEmail(
           `Your message:`,
           `"${data.message}"`,
           ``,
-          `In the meantime, feel free to explore our work at https://www.bioanalytix.info`,
+          `In the meantime, feel free to explore our work at https://bioanalytix.io`,
           ``,
           `Best regards,`,
           `The BioAnalytiX Team`,
           ``,
-          `BioAnalytiX · Thessaloniki, Greece · bioanalytix.info`,
+          `BioAnalytiX · Thessaloniki, Greece · bioanalytix.io`,
           `© ${new Date().getFullYear()} BioAnalytiX. All rights reserved.`,
         ].join("\n"),
         html: `<!DOCTYPE html>
@@ -260,9 +260,9 @@ export async function sendContactEmail(
           <!-- Logo bar -->
           <tr>
             <td style="padding-bottom:24px;text-align:center;">
-              <a href="https://www.bioanalytix.info" style="text-decoration:none;">
+              <a href="https://bioanalytix.io" style="text-decoration:none;">
                 <img
-                  src="https://www.bioanalytix.info/images/complete-logo.svg"
+                  src="https://bioanalytix.io/images/complete-logo.svg"
                   alt="BioAnalytiX"
                   width="180"
                   height="64"
@@ -322,7 +322,7 @@ export async function sendContactEmail(
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:32px;">
                 <tr>
                   <td width="100%" style="vertical-align:top;">
-                    <a href="https://www.bioanalytix.info/product" style="display:block;text-decoration:none;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;transition:border-color 0.2s;">
+                    <a href="https://bioanalytix.io/product" style="display:block;text-decoration:none;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;transition:border-color 0.2s;">
                       <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:#0f172a;">Orasis AI</p>
                       <p style="margin:0;font-size:12px;color:#5a687c;line-height:1.4;">AI-powered brain CT analysis for radiologists</p>
                     </a>
@@ -334,9 +334,9 @@ export async function sendContactEmail(
               <table role="presentation" cellspacing="0" cellpadding="0">
                 <tr>
                   <td style="border-radius:8px;background-color:#7ccdb3;">
-                    <a href="https://www.bioanalytix.info"
+                    <a href="https://bioanalytix.io"
                        style="display:inline-block;padding:13px 32px;font-size:14px;font-weight:700;color:#0f3d2e;text-decoration:none;letter-spacing:-0.01em;">
-                      Visit bioanalytix.info →
+                      Visit bioanalytix.io →
                     </a>
                   </td>
                 </tr>
@@ -352,7 +352,7 @@ export async function sendContactEmail(
                 <strong style="color:#0f172a;">BioAnalytiX</strong>
                 &nbsp;·&nbsp; Thessaloniki, Greece
                 &nbsp;·&nbsp;
-                <a href="https://www.bioanalytix.info" style="color:#1f7a5a;text-decoration:none;font-weight:500;">bioanalytix.info</a>
+                <a href="https://bioanalytix.io" style="color:#1f7a5a;text-decoration:none;font-weight:500;">bioanalytix.io</a>
               </p>
               <p style="margin:4px 0 0;font-size:11px;color:#94a3b8;line-height:1.5;">
                 © ${new Date().getFullYear()} BioAnalytiX. You received this confirmation because you submitted the contact form on our website.
@@ -410,7 +410,7 @@ const SOURCE_COPY: Record<
     nextStepBody:
       "We're reviewing all beta requests personally. Once accepted, you'll receive access instructions and onboarding details by email.",
     ctaLabel: "Explore BioAnalytiX →",
-    ctaHref: "https://www.bioanalytix.info/",
+    ctaHref: "https://bioanalytix.io/",
   },
   careers: {
     subject: "We received your application — BioAnalytiX",
@@ -424,7 +424,7 @@ const SOURCE_COPY: Record<
     nextStepBody:
       "Our team will keep your details on file. When we're ready to hire, we'll reach out directly for an initial conversation.",
     ctaLabel: "Learn about our mission →",
-    ctaHref: "https://www.bioanalytix.info/about",
+    ctaHref: "https://bioanalytix.io/about",
   },
   collaboration: {
     subject: "We received your collaboration request — BioAnalytiX",
@@ -438,7 +438,7 @@ const SOURCE_COPY: Record<
     nextStepBody:
       "We'll evaluate the collaboration opportunity and reach out to schedule a call to discuss next steps. Expect to hear from us within a few business days.",
     ctaLabel: "Learn about our technology →",
-    ctaHref: "https://www.bioanalytix.info/product",
+    ctaHref: "https://bioanalytix.io/product",
   },
 };
 
@@ -486,8 +486,8 @@ export async function sendBetaConfirmationEmail(
           <!-- Logo bar -->
           <tr>
             <td style="padding-bottom:24px;text-align:center;">
-              <a href="https://www.bioanalytix.info" style="text-decoration:none;">
-                <img src="https://www.bioanalytix.info/images/complete-logo.svg" alt="BioAnalytiX" width="180" height="64" style="display:inline-block;width:180px;height:auto;border:0;" />
+              <a href="https://bioanalytix.io" style="text-decoration:none;">
+                <img src="https://bioanalytix.io/images/complete-logo.svg" alt="BioAnalytiX" width="180" height="64" style="display:inline-block;width:180px;height:auto;border:0;" />
               </a>
             </td>
           </tr>
@@ -558,7 +558,7 @@ export async function sendBetaConfirmationEmail(
             <td style="background-color:#f8fafc;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 16px 16px;padding:24px 48px;text-align:center;">
               <p style="margin:0 0 6px;font-size:13px;color:#5a687c;">
                 <strong style="color:#0f172a;">BioAnalytiX</strong> &nbsp;·&nbsp; Thessaloniki, Greece &nbsp;·&nbsp;
-                <a href="https://www.bioanalytix.info" style="color:#1f7a5a;text-decoration:none;font-weight:500;">bioanalytix.info</a>
+                <a href="https://bioanalytix.io" style="color:#1f7a5a;text-decoration:none;font-weight:500;">bioanalytix.io</a>
               </p>
               <p style="margin:4px 0 0;font-size:11px;color:#94a3b8;line-height:1.5;">
                 © ${year} BioAnalytiX. You received this because you submitted a form on our website.
@@ -592,7 +592,7 @@ export async function sendBetaConfirmationEmail(
     `Best regards,`,
     `The BioAnalytiX Team`,
     ``,
-    `BioAnalytiX · Thessaloniki, Greece · bioanalytix.info`,
+    `BioAnalytiX · Thessaloniki, Greece · bioanalytix.io`,
     `© ${year} BioAnalytiX. All rights reserved.`,
   ].filter((l) => l !== undefined).join("\n");
 

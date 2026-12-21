@@ -1,11 +1,7 @@
 # Deployment Guide — BioAnalytiX Website
 
-This document describes how the rebuilt Next.js site is deployed and how to cut
-the `bioanalytix.info` domain over from GitHub Pages to Vercel.
-
-Production deploys are performed by the site operator. This repository only
-contains the deployment configuration artifacts; nothing here triggers a live
-deploy on its own.
+The Next.js site uses Vercel for production and Cloudflare DNS for
+`bioanalytix.io`. Pushing to `main` triggers a production deployment.
 
 > Traceability: Requirements 15.1 (single deploy target), 15.2 (domain
 > repoint), 15.3 (Legacy exclusion).
@@ -107,39 +103,20 @@ Because `Legacy/` lives outside the `app/` tree, the App Router never maps a
 route to it. No real deploy is required to confirm the configuration: verifying
 the three settings above (plus a successful `next build`) is sufficient.
 
-## 4. Repointing `bioanalytix.info` from GitHub Pages to Vercel
+## 4. Domain migration
 
-The repository root currently contains a `CNAME` file with the contents
-`bioanalytix.info`. **That file is the GitHub Pages custom-domain marker** — it
-is only meaningful to GitHub Pages and has no effect on a Vercel deployment.
-
-After the Vercel cutover the `CNAME` file is **superseded** and can be removed.
-Recommended action: **delete the root `CNAME` file once the domain is fully
-serving from Vercel**, to avoid confusion and to prevent any accidental GitHub
-Pages re-association. It is intentionally left in place here so the operator can
-remove it as part of the cutover rather than ahead of it. (This task does not
-delete it.)
-
-### Cutover steps (operator)
-
-1. **Add the domain in Vercel:** Project → Settings → **Domains** → add
-   `bioanalytix.info` (and `www.bioanalytix.info` if used). Vercel will show the
-   exact DNS records required.
-2. **Update DNS at the registrar / DNS host:**
-   - Apex `bioanalytix.info`: replace the GitHub Pages `A` records
-     (`185.199.108–111.153`) with the record Vercel specifies — typically an
-     `A` record to `76.76.21.21`, or an `ALIAS`/`ANAME` to
-     `cname.vercel-dns.com` if the host supports apex aliasing.
-   - `www` subdomain: point the `CNAME` to `cname.vercel-dns.com`.
-   - Remove any GitHub Pages-specific DNS records that are no longer needed.
-3. **Disable the GitHub Pages custom domain:** in the GitHub repo Settings →
-   Pages, clear the custom domain so GitHub stops claiming `bioanalytix.info`.
-4. **Remove the root `CNAME` file** from the repository (it only mattered to
-   GitHub Pages) and commit the removal.
-5. **Verify:** wait for DNS propagation, then confirm `https://bioanalytix.info`
-   resolves to the Vercel deployment over HTTPS and is no longer served by
-   GitHub Pages (Requirement 15.2). Confirm Vercel has issued the TLS
-   certificate for the domain.
+1. Attach `bioanalytix.io` to the existing Vercel production project. Add
+   `www.bioanalytix.io` as a permanent redirect to the apex.
+2. In Cloudflare, use the project's recommended apex and www CNAME records
+   in DNS-only mode. Verify HTTPS for both hostnames before switching traffic.
+3. Verify the new domain in Zoho Mail and Resend. Confirm all four form
+   addresses can receive and send mail. Keep the previous inboxes active.
+4. Deploy the site and run `npm run check:seo`. Verify that the previous
+   apex and www hostnames redirect permanently to the corresponding paths
+   on `https://bioanalytix.io`, preserving query strings.
+5. Verify the new properties, submit the sitemap in Google Search Console
+   and Bing Webmaster Tools, and notify Google of the move. Keep the old
+   verification records and redirects in place.
 
 ## 5. Pre-deploy verification checklist
 
@@ -148,5 +125,5 @@ delete it.)
 - [ ] Server-only env vars configured in Vercel (no `NEXT_PUBLIC_` prefix).
 - [ ] `Legacy/` excluded via `.vercelignore`, `outputFileTracingExcludes`, and
       `tsconfig.json`.
-- [ ] DNS repointed and GitHub Pages custom domain cleared.
-- [ ] Root `CNAME` file removed after cutover.
+- [ ] HTTPS works on the new domain and its www redirect.
+- [ ] Zoho Mail and Resend are ready for all four addresses.

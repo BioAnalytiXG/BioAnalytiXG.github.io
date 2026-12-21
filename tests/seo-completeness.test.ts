@@ -14,7 +14,7 @@
  *      page modules actually export.
  *
  *  (2) Canonical (Req 8.2) — every indexable route exports an `alternates.
- *      canonical` that is an absolute URL rooted at `https://www.bioanalytix.info`.
+ *      canonical` that is an absolute URL rooted at `https://bioanalytix.io`.
  *
  *  (3) Open Graph / Twitter (Req 8.3) — every indexable route exports Open
  *      Graph metadata with a non-empty title, non-empty description, absolute
