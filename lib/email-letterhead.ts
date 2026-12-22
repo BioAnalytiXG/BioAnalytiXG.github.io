@@ -101,31 +101,54 @@ export function renderLetterhead(
     ? `<h2 style="margin:0 0 5px;font-size:29px;font-weight:400;line-height:1.12;letter-spacing:-1px">${escapeHtml(name)}</h2>
        <a href="${escapeHtml(mailto)}" style="color:#226554;text-decoration:underline;font-size:16px;word-break:break-all">${escapeHtml(record.email)}</a>`
     : `<p style="margin:0 0 12px">Hi ${escapeHtml(firstName)},</p><p style="margin:0">${copy.intro}</p>`;
-  const details = fields.length ? `<table ${table} style="margin-top:24px;table-layout:fixed;border-bottom:1px solid #c8d8d1">
+  const details = fields.length ? `<table ${table} class="details" style="margin-top:24px;table-layout:fixed;border-bottom:1px solid #c8d8d1">
     ${fields.map(([key, value]) => `<tr>
       <td width="38%" style="border-top:1px solid #c8d8d1;padding:11px 0;${labelStyle}">${key}</td>
       <td align="right" style="border-top:1px solid #c8d8d1;padding:11px 0;font-size:15px;line-height:1.4">${escapeHtml(value)}</td>
     </tr>`).join("")}
   </table>` : "";
   const message = record.message ? `<div style="border-left:2px solid #78b9a2;padding-left:18px;margin-top:26px">
-    <p style="margin:0 0 10px;${labelStyle}">${messageLabel}</p>
+    <p class="message-label" style="margin:0 0 10px;${labelStyle}">${messageLabel}</p>
     <p style="margin:0">${escapeHtml(record.message).replace(/\r\n?|\n/g, "<br>")}</p>
   </div>` : "";
   const actions = team
     ? action(`Reply to ${firstName}`, mailto, "→") + (cv ? action("View CV", cv, "↗") : "")
     : action(label, link, "→");
 
-  // Keep the baseline layout inline for clients that strip the mobile styles.
+  // The default wordmark includes its own paper backing for apps that invert
+  // the message background but discard media queries and leave images intact.
+  const logo = `<a href="${SITE_URL}" style="color:${ink};text-decoration:none">
+    <img class="paper-logo" src="${SITE_URL}/images/email/letterhead-paper.png" alt="BioAnalytiX — Rethink Intelligence" width="204" style="display:block;border:0;width:204px;max-width:100%;height:auto;margin-left:-8px">
+    <!--[if !mso]><!-->
+    <img class="white-logo" src="${SITE_URL}/images/email/letterhead-white.png" alt="BioAnalytiX — Rethink Intelligence" width="188" style="display:none;max-height:0;overflow:hidden;border:0;width:188px;max-width:100%;height:auto;mso-hide:all">
+    <!--<![endif]-->
+  </a>`;
+
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>${title}</title>
 <style>
+  :root {color-scheme:light dark;supported-color-schemes:light dark}
+  @media (prefers-color-scheme:dark) {
+    body, .canvas {background:#0d1918!important}
+    .sheet {background:#132725!important;color:#eff8f4!important}
+    .paper-logo {display:none!important}
+    .white-logo {display:block!important;max-height:none!important;overflow:visible!important}
+    .mast {border-color:#9bbcb2!important}
+    .date, .category, .category span, .details td:first-child, .message-label, .footer td {color:#abd5c8!important}
+    .details, .details td {border-color:#395752!important}
+    a {color:#a7e8d2!important;border-color:#a7e8d2!important}
+    .wave {filter:invert(1) hue-rotate(180deg) brightness(1.45);mix-blend-mode:screen}
+  }
   @media only screen and (max-width:480px) {
     .outer {padding:0!important}
     .body {padding:24px 6% 0!important;font-size:15px!important}
-    .logo {width:155px!important}
+    .paper-logo {width:168px!important;margin-left:-6px!important}
+    .white-logo {width:155px!important}
     .date {font-size:10px!important}
     .mast {padding-bottom:20px!important}
     .category {margin:24px 0 10px!important}
@@ -136,13 +159,13 @@ export function renderLetterhead(
   }
 </style></head>
 <body style="margin:0;padding:0;background:#e9efec;color:${ink};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
-<table ${table} bgcolor="#e9efec"><tr><td class="outer" align="center" style="padding:28px 0">
+<table ${table} class="canvas" bgcolor="#e9efec"><tr><td class="outer" align="center" style="padding:12px 0">
 <!--[if mso]><table role="presentation" width="600" cellspacing="0" cellpadding="0"><tr><td><![endif]-->
-<table ${table} bgcolor="#fcfdfb" style="max-width:600px;table-layout:fixed;color:${ink};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
-  <tr><td class="body" align="left" style="padding:34px 7% 0;font-size:17px;line-height:1.52;overflow-wrap:anywhere;word-break:break-word">
+<table ${table} class="sheet" bgcolor="#fcfdfb" style="max-width:600px;table-layout:fixed;color:${ink};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+  <tr><td class="body" align="left" style="padding:26px 7% 0;font-size:17px;line-height:1.52;overflow-wrap:anywhere;word-break:break-word">
     <table ${table}><tr>
       <td class="mast" style="padding-bottom:30px;border-bottom:1px solid ${ink}">
-        <a href="${SITE_URL}" style="color:${ink};text-decoration:none"><img class="logo" src="${SITE_URL}/images/email/letterhead.png" alt="BioAnalytiX — Rethink Intelligence" width="188" style="display:block;border:0;width:188px;max-width:100%;height:auto"></a>
+        ${logo}
       </td>
       <td class="mast date" align="right" style="padding:0 0 30px 6px;border-bottom:1px solid ${ink};white-space:nowrap;${labelStyle}">${date}</td>
     </tr></table>
@@ -153,7 +176,7 @@ export function renderLetterhead(
     ${message}
     <div style="margin:18px 0 24px">${actions}</div>
   </td></tr>
-  <tr><td><img src="${SITE_URL}/images/email/letterhead-wave.jpg" width="600" alt="" style="display:block;border:0;width:100%;height:auto"></td></tr>
+  <tr><td><img class="wave" src="${SITE_URL}/images/email/letterhead-wave.jpg" width="600" alt="" style="display:block;border:0;width:100%;height:auto"></td></tr>
   <tr><td class="footer" style="padding:10px 7% 20px">
     <table ${table}><tr>
       <td style="font-size:13px"><a href="${SITE_URL}" style="color:${ink};text-decoration:none">bioanalytix.io</a></td>

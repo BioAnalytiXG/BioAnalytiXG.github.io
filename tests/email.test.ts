@@ -38,7 +38,9 @@ describe("Letterhead form emails", () => {
     for (const mail of [team, visitor]) {
       expect(mail.text).toContain(contact.message);
       expect(mail.html).toContain("Hello<br>Second line");
-      expect(mail.html).toContain("https://bioanalytix.io/images/email/letterhead.png");
+      expect(mail.html).toContain("https://bioanalytix.io/images/email/letterhead-paper.png");
+      expect(mail.html).toContain("https://bioanalytix.io/images/email/letterhead-white.png");
+      expect(mail.html).toContain("prefers-color-scheme:dark");
       expect(mail.html).toContain("https://bioanalytix.io/images/email/letterhead-wave.jpg");
     }
   });
