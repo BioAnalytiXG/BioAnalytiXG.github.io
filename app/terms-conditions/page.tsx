@@ -337,7 +337,7 @@ export default function TermsConditionsPage() {
           <p>
             For questions about these Terms or our beta and pilot programs,
             email us at{" "}
-            <a href="mailto:info@bioanalytix.info">info@bioanalytix.info</a>.
+            <a href="mailto:info@bioanalytix.io">info@bioanalytix.io</a>.
             Our team is based in Greece (EU).
           </p>
         </LegalSection>

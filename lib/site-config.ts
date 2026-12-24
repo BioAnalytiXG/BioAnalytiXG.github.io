@@ -381,7 +381,7 @@ export const pressArticles: PressArticle[] = [
       "---",
       "",
       "**Media Contact:**",
-      "Email: info@bioanalytix.info",
+      "Email: info@bioanalytix.io",
       "Website: https://bioanalytix.io",
       "LinkedIn: https://www.linkedin.com/company/bioanalytixinc/",
     ].join("\n"),

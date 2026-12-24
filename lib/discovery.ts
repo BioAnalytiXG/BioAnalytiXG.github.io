@@ -12,7 +12,7 @@ export const company = {
   description: siteConfig.description,
   location: "Thessaloniki, Greece",
   founded: "2024",
-  email: "info@bioanalytix.info",
+  email: "info@bioanalytix.io",
   profiles: siteConfig.social.map(({ href }) => href),
   founders: founders.map(({ name, slug }) => ({
     name,

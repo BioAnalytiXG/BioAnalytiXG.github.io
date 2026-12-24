@@ -26,8 +26,8 @@ describe("Letterhead form emails", () => {
     expect(send).toHaveBeenCalledTimes(2);
     const [[team], [visitor]] = send.mock.calls;
     expect(team).toMatchObject({
-      from: "BioAnalytiX <info@bioanalytix.info>",
-      to: "info@bioanalytix.info",
+      from: "BioAnalytiX <info@bioanalytix.io>",
+      to: "info@bioanalytix.io",
       replyTo: contact.email,
       subject: "New contact message from Alex Morgan",
     });
@@ -48,7 +48,7 @@ describe("Letterhead form emails", () => {
   it.each([
     ["careers", "careers", "Meet our team"],
     ["collaboration", "partnerships", "Explore Orasis AI"],
-    ["beta", "beta", "Explore Orasis AI"],
+    ["beta", "info", "Explore Orasis AI"],
   ] as const)("keeps %s details and CV visibility specific to the recipient", async (source, box, action) => {
     const record = {
       source, fullName: contact.name, email: contact.email,
@@ -57,7 +57,7 @@ describe("Letterhead form emails", () => {
     expect(await sendBetaNotificationEmail(record)).toBe(true);
     expect(await sendBetaConfirmationEmail(record)).toBe(true);
     const [[team], [visitor]] = send.mock.calls;
-    expect(team.to).toBe(`${box}@bioanalytix.info`);
+    expect(team.to).toBe(`${box}@bioanalytix.io`);
     expect(team.replyTo).toBe(contact.email);
     expect(visitor.from).toBe(`BioAnalytiX <${team.to}>`);
     expect(visitor.to).toBe(contact.email);

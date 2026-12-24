@@ -7,10 +7,10 @@ import type { ContactValues } from "@/lib/schemas";
 import type { BetaSubmissionRecord } from "@/lib/submissions-store";
 
 const FORM_MAILBOX: Record<FormSubmission["source"], string> = {
-  contact: "info@bioanalytix.info",
-  careers: "careers@bioanalytix.info",
-  beta: "beta@bioanalytix.info",
-  collaboration: "partnerships@bioanalytix.info",
+  contact: "info@bioanalytix.io",
+  careers: "careers@bioanalytix.io",
+  beta: "info@bioanalytix.io",
+  collaboration: "partnerships@bioanalytix.io",
 };
 
 async function deliver(

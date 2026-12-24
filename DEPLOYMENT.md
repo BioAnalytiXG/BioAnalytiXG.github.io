@@ -49,17 +49,17 @@ See `.env.example` for the authoritative list and inline notes. Summary:
 ### Form delivery setup
 
 - **Contact / careers / beta / collaboration → email (Resend).** Create a
-  Resend account, verify the `bioanalytix.info` domain, and add `RESEND_API_KEY`.
+  Resend account, verify the `bioanalytix.io` domain, and add `RESEND_API_KEY`.
   Each form has its own mailbox (defined in `lib/email.ts` → `FORM_MAILBOX`): its
   internal notification is delivered there and its auto-confirmation is sent from
   that same address, with the visitor's address as reply-to.
 
   | Form | Internal notification → | Confirmation from |
   | --- | --- | --- |
-  | Contact | `info@bioanalytix.info` | `info@bioanalytix.info` |
-  | Careers | `careers@bioanalytix.info` | `careers@bioanalytix.info` |
-  | Gnosis AI beta | `beta@bioanalytix.info` | `beta@bioanalytix.info` |
-  | Orasis AI collaboration | `partnerships@bioanalytix.info` | `partnerships@bioanalytix.info` |
+  | Contact | `info@bioanalytix.io` | `info@bioanalytix.io` |
+  | Careers | `careers@bioanalytix.io` | `careers@bioanalytix.io` |
+  | Gnosis AI beta | `info@bioanalytix.io` | `info@bioanalytix.io` |
+  | Orasis AI collaboration | `partnerships@bioanalytix.io` | `partnerships@bioanalytix.io` |
 - **Beta / careers / collaboration → private Google Sheet.** All three intakes
   share one application form (`/beta`, `/careers`, `/data-partner`) and are
   appended as rows to a private Google Sheet, tagged by type (Beta access /

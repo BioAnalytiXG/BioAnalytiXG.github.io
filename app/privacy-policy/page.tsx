@@ -358,7 +358,7 @@ export default function PrivacyPolicyPage() {
         <LegalSection id="contact" title="Contact us">
           <p>
             For privacy questions or to exercise your rights, email us at{" "}
-            <a href="mailto:info@bioanalytix.info">info@bioanalytix.info</a>. We
+            <a href="mailto:info@bioanalytix.io">info@bioanalytix.io</a>. We
             aim to respond within 72 hours. Our team is based in Greece (EU).
           </p>
         </LegalSection>

@@ -32,7 +32,7 @@ export function Inquiry({
           ) : contact ? (
             <>
               For press, product or general inquiries, write to us here or email{" "}
-              <a href="mailto:info@bioanalytix.info">info@bioanalytix.info</a>.
+              <a href="mailto:info@bioanalytix.io">info@bioanalytix.io</a>.
               Please leave out patient information.
             </>
           ) : (

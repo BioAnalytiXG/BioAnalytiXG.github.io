@@ -215,7 +215,7 @@ export function BetaApplicationForm({
     <Form {...form}>
       <noscript>
         <p>
-          Email <a className="font-semibold underline" href="mailto:info@bioanalytix.info">info@bioanalytix.info</a> to contact our team.
+          Email <a className="font-semibold underline" href="mailto:info@bioanalytix.io">info@bioanalytix.io</a> to contact our team.
           Please leave out patient information.
         </p>
       </noscript>
