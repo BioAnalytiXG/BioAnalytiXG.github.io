@@ -1,5 +1,6 @@
 "use client";
 
+import { formMailboxes } from "@/lib/mailboxes";
 import { trackWithConsent } from "@/lib/analytics";
 import * as React from "react";
 import { useForm } from "react-hook-form";
@@ -215,7 +216,7 @@ export function BetaApplicationForm({
     <Form {...form}>
       <noscript>
         <p>
-          Email <a className="font-semibold underline" href="mailto:info@bioanalytix.io">info@bioanalytix.io</a> to contact our team.
+          Email <a className="font-semibold underline" href={`mailto:${formMailboxes[source]}`}>{formMailboxes[source]}</a> to contact our team.
           Please leave out patient information.
         </p>
       </noscript>

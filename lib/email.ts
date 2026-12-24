@@ -5,13 +5,7 @@ import { Resend } from "resend";
 import { renderLetterhead, type FormSubmission } from "@/lib/email-letterhead";
 import type { ContactValues } from "@/lib/schemas";
 import type { BetaSubmissionRecord } from "@/lib/submissions-store";
-
-const FORM_MAILBOX: Record<FormSubmission["source"], string> = {
-  contact: "info@bioanalytix.io",
-  careers: "careers@bioanalytix.io",
-  beta: "info@bioanalytix.io",
-  collaboration: "partnerships@bioanalytix.io",
-};
+import { formMailboxes } from "@/lib/mailboxes";
 
 async function deliver(
   record: FormSubmission,
@@ -21,7 +15,7 @@ async function deliver(
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
 
-  const mailbox = FORM_MAILBOX[record.source];
+  const mailbox = formMailboxes[record.source];
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
