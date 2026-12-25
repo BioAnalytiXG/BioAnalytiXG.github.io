@@ -59,6 +59,7 @@ export const contactSchema = z.object({
     .trim()
     .min(1, "Message is required")
     .max(5000, "Message must be at most 5000 characters"),
+  submittedAt: z.number().int().positive().max(8640000000000000).optional(),
   company: honeypotField,
 });
 

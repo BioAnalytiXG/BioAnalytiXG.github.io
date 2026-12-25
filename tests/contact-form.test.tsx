@@ -50,6 +50,27 @@ function fillField(label: RegExp, value: string) {
 }
 
 describe("ContactForm", () => {
+  it("blocks simultaneous submit events and preserves the attempt on retry", async () => {
+    const strategy = makeStrategy({ status: "error", message: "Retry test" });
+    render(<ContactForm strategy={strategy} />);
+    fillField(/name/i, "Ada");
+    fillField(/email/i, "ada@example.com");
+    fillField(/message/i, "Hello");
+    const button = screen.getByRole("button", { name: /send message/i });
+    const form = button.closest("form")!;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    await screen.findByText("Retry test");
+    expect(strategy.submit).toHaveBeenCalledTimes(1);
+    const first = strategy.submit.mock.calls[0][0];
+    expect(first.submittedAt).toEqual(expect.any(Number));
+    strategy.submit.mockResolvedValueOnce({ status: "success" });
+    fireEvent.click(button);
+    await screen.findByText(/message sent/i);
+    expect(strategy.submit).toHaveBeenCalledTimes(2);
+    expect(strategy.submit.mock.calls[1][0]).toEqual(first);
+  });
+
   it("shows inline errors and dispatches no request for invalid input", async () => {
     const strategy = makeStrategy({ status: "success" });
     render(<ContactForm strategy={strategy} />);

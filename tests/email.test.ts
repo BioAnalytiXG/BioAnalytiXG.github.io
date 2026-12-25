@@ -83,6 +83,30 @@ describe("Letterhead form emails", () => {
     expect(mail.html).toContain("21 Dec 2026, 22:15 UTC");
   });
 
+  it("replays identical sends across minute boundaries with separate keys for each audience", async () => {
+    const submittedAt = Date.parse("2026-12-24T23:59:55Z");
+    const now = vi.spyOn(Date, "now").mockReturnValue(submittedAt);
+    try {
+      const payload = { ...contact, submittedAt };
+      await sendContactEmail(payload);
+      now.mockReturnValue(submittedAt + 30000);
+      await sendContactEmail(payload);
+      const [team, visitor, retryTeam, retryVisitor] = send.mock.calls;
+      expect(team[1].idempotencyKey).toMatch(/^contact\/team\/[a-f0-9]{64}$/);
+      expect(visitor[1].idempotencyKey).toMatch(/^contact\/visitor\/[a-f0-9]{64}$/);
+      expect(retryTeam).toEqual(team);
+      expect(retryVisitor).toEqual(visitor);
+      await sendContactEmail({ ...payload, submittedAt: submittedAt + 1000 });
+      expect(send.mock.calls[4]).toEqual(team);
+      expect(send.mock.calls[5]).toEqual(visitor);
+      await sendContactEmail({ ...payload, message: "Another message" });
+      await sendContactEmail({ ...payload, submittedAt: submittedAt + 30000 });
+      expect(new Set(send.mock.calls.map(([, options]) => options.idempotencyKey)).size).toBe(6);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it("bases contact success on the team delivery even if confirmation fails", async () => {
     send.mockResolvedValueOnce({ error: null }).mockRejectedValueOnce(new Error("offline"));
     expect(await sendContactEmail(contact)).toBe(true);

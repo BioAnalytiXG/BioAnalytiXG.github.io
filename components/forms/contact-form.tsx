@@ -117,6 +117,8 @@ export function ContactForm({ strategy, className }: ContactFormProps) {
   });
 
   const isPending = form.formState.isSubmitting;
+  const sending = React.useRef(false);
+  const attempt = React.useRef<{ content: string; submittedAt: number } | null>(null);
 
   // Validated submit handler. react-hook-form only invokes this after the
   // client-side Zod validation passes, so no request is dispatched for invalid
@@ -124,17 +126,29 @@ export function ContactForm({ strategy, className }: ContactFormProps) {
   // (Requirements 3.6, 5.1).
   const onValid = React.useCallback(
     async (values: ContactValues) => {
+      // Block concurrent submit events even before React disables the button.
+      if (sending.current) return;
+      sending.current = true;
       setResult(null);
 
+      // A timeout does not cancel the original server action. Reuse its
+      // timestamp on retry so the letterhead and both delivery keys match.
+      const content = JSON.stringify([values.name, values.email, values.message]);
+      if (attempt.current?.content !== content) {
+        attempt.current = { content, submittedAt: Date.now() };
+      }
+      const payload = { ...values, submittedAt: attempt.current.submittedAt };
       const outcome = await submitWithTimeout(() =>
-        dispatchSubmit(values, submissionStrategy, { validate: contactSchema }),
+        dispatchSubmit(payload, submissionStrategy, { validate: contactSchema }),
       );
 
       if (outcome.status === "success") {
         if (!values.company) trackWithConsent("generate_lead", { form_type: "contact" });
         setResult({ status: "success" });
+        attempt.current = null;
         form.reset();
       } else {
+        sending.current = false;
         // Preserve the entered values and offer a retry (Requirements 3.10, 3.11).
         setResult({
           status: "error",
